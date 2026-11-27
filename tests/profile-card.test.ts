@@ -71,7 +71,9 @@ describe('profile card', () => {
     const card = await read('src/components/profile/ProfileCard.tsx')
     const img = card.match(/<img[\s\S]*?\/>/)?.[0] ?? ''
     expect(img).toContain('size-16 sm:size-20')
-    expect(card).toMatch(/text-sm font-medium text-foreground sm:text-base">\{renderRole\(role, roleLinks\)\}/)
+    expect(card).toMatch(
+      /text-sm font-medium text-foreground sm:text-base">\{renderRole\(role, roleLinks\)\}/,
+    )
     expect(card).toContain('my-3 h-px bg-border')
   })
 })

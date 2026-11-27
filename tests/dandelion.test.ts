@@ -1,5 +1,16 @@
 import { describe, it, expect } from 'bun:test'
-import { compose, groundField, headGeometry, seedAt, butterflyAt, BUTTERFLIES, BUTTERFLY_COUNT, PLANTS, SHAPES, SEED_COUNT } from '../src/lib/dandelion'
+import {
+  compose,
+  groundField,
+  headGeometry,
+  seedAt,
+  butterflyAt,
+  BUTTERFLIES,
+  BUTTERFLY_COUNT,
+  PLANTS,
+  SHAPES,
+  SEED_COUNT,
+} from '../src/lib/dandelion'
 
 const COLS = 150
 const ROWS = 40
@@ -16,7 +27,9 @@ describe('headGeometry', () => {
 describe('SHAPES', () => {
   it('gives each of the five plants its own head shape', () => {
     expect(SHAPES.length).toBe(PLANTS.length)
-    expect(new Set(SHAPES.map((s) => `${s.rx}/${s.ry}/${s.spokes}/${s.len}/${s.gapW}`)).size).toBe(SHAPES.length)
+    expect(new Set(SHAPES.map((s) => `${s.rx}/${s.ry}/${s.spokes}/${s.len}/${s.gapW}`)).size).toBe(
+      SHAPES.length,
+    )
   })
 })
 
@@ -27,12 +40,18 @@ describe('seedAt', () => {
     const moved = SEED_COUNT
     expect(b.x).toBeGreaterThan(a.x)
     expect(moved).toBeGreaterThanOrEqual(7)
-    const speeds = new Set(Array.from({ length: SEED_COUNT }, (_, i) => (seedAt(i, 1, COLS, ROWS).x - seedAt(i, 0, COLS, ROWS).x).toFixed(1)))
+    const speeds = new Set(
+      Array.from({ length: SEED_COUNT }, (_, i) =>
+        (seedAt(i, 1, COLS, ROWS).x - seedAt(i, 0, COLS, ROWS).x).toFixed(1),
+      ),
+    )
     expect(speeds.size).toBeGreaterThan(3)
   })
 
   it('shows several seeds in the air at the still frame and keeps them on screen', () => {
-    const live = Array.from({ length: SEED_COUNT }, (_, i) => seedAt(i, 2.4, COLS, ROWS)).filter((s) => s.alpha > 0.3)
+    const live = Array.from({ length: SEED_COUNT }, (_, i) => seedAt(i, 2.4, COLS, ROWS)).filter(
+      (s) => s.alpha > 0.3,
+    )
     expect(live.length).toBeGreaterThanOrEqual(5)
     for (let t = 0; t < 30; t += 0.7) {
       for (let i = 0; i < SEED_COUNT; i++) {
@@ -90,7 +109,8 @@ describe('compose', () => {
     const f = compose(COLS, ROWS, 0)
     expect(at(f, h.cx, h.cy)).toBe(0)
     let ring = 0
-    for (let a = 0; a < Math.PI * 2; a += 0.2) ring += at(f, h.cx + Math.cos(a) * h.r * 0.6, h.cy + Math.sin(a) * h.r * 0.6) > 0.3 ? 1 : 0
+    for (let a = 0; a < Math.PI * 2; a += 0.2)
+      ring += at(f, h.cx + Math.cos(a) * h.r * 0.6, h.cy + Math.sin(a) * h.r * 0.6) > 0.3 ? 1 : 0
     expect(ring).toBeGreaterThan(20)
   })
 
@@ -99,7 +119,11 @@ describe('compose', () => {
     const f = compose(COLS, ROWS, 0)
     let hit = 0
     for (let r = Math.ceil(h.cy + h.r + 2); r < ROWS - 1; r++) {
-      for (let c = Math.floor(h.cx - 6); c <= h.cx + 6; c++) if (at(f, c, r) > 0.3) { hit++; break }
+      for (let c = Math.floor(h.cx - 6); c <= h.cx + 6; c++)
+        if (at(f, c, r) > 0.3) {
+          hit++
+          break
+        }
     }
     expect(hit).toBeGreaterThanOrEqual(Math.floor(ROWS - 1 - (h.cy + h.r + 2)))
   })

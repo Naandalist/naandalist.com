@@ -1,5 +1,14 @@
 import { describe, it, expect } from 'bun:test'
-import { CYCLE, beats, blocks, compose, figureAt, groundField, groundRow, rigOf } from '../src/lib/skate'
+import {
+  CYCLE,
+  beats,
+  blocks,
+  compose,
+  figureAt,
+  groundField,
+  groundRow,
+  rigOf,
+} from '../src/lib/skate'
 
 const SIZES = [
   [150, 40],
@@ -57,7 +66,9 @@ describe('the frame', () => {
 describe('the skater', () => {
   it('enters from the left edge and leaves past the right edge, always moving forward', () => {
     for (const [cols, rows] of SIZES) {
-      const xs = times().map((t) => figureAt(t, cols, rows)?.x).filter((x): x is number => x !== undefined)
+      const xs = times()
+        .map((t) => figureAt(t, cols, rows)?.x)
+        .filter((x): x is number => x !== undefined)
       expect(xs[0]).toBeLessThan(0)
       expect(xs[xs.length - 1]).toBeGreaterThan(cols)
       for (let i = 1; i < xs.length; i++) expect(xs[i]).toBeGreaterThanOrEqual(xs[i - 1])
@@ -75,7 +86,17 @@ describe('the skater', () => {
         const fig = figureAt(t, cols, rows)
         if (!fig) continue
         const r = rigOf(fig, rows)
-        const all = [...r.deck, ...r.wheels, r.hip, r.shoulder, r.head, ...r.knees, ...r.feet, ...r.elbows, ...r.hands]
+        const all = [
+          ...r.deck,
+          ...r.wheels,
+          r.hip,
+          r.shoulder,
+          r.head,
+          ...r.knees,
+          ...r.feet,
+          ...r.elbows,
+          ...r.hands,
+        ]
         for (const [, y] of all) {
           expect(y).toBeLessThanOrEqual(g + 0.5)
           expect(y).toBeGreaterThanOrEqual(0)
@@ -99,7 +120,8 @@ describe('the skater', () => {
         const fig = figureAt(t, cols, rows)
         if (!fig) continue
         const r = rigOf(fig, rows)
-        for (const [x, y] of [r.hip, r.shoulder, r.head, ...r.hands]) expect(g - y).toBeGreaterThanOrEqual(top(x) + 1.5 * k)
+        for (const [x, y] of [r.hip, r.shoulder, r.head, ...r.hands])
+          expect(g - y).toBeGreaterThanOrEqual(top(x) + 1.5 * k)
       }
     }
   })
@@ -113,7 +135,8 @@ describe('the skater', () => {
         const r = rigOf(fig, rows)
         // Both wheels are above the pit: nothing rides across the gap.
         for (const [x, y] of r.wheels) {
-          if (x > pit.x + 0.5 && x < pit.x + pit.w - 0.5) expect(groundRow(rows) - y).toBeGreaterThan(2)
+          if (x > pit.x + 0.5 && x < pit.x + pit.w - 0.5)
+            expect(groundRow(rows) - y).toBeGreaterThan(2)
         }
       }
     }

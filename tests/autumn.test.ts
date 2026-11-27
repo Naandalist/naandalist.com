@@ -116,11 +116,14 @@ describe('burstAt', () => {
 
   it('sends a flurry of leaves racing right, some landing, none below the ground', () => {
     const t = STORM.start + STORM.blow * 0.8
-    const leaves = Array.from({ length: BURST_COUNT }, (_, j) => burstAt(j, t, 288, 48)).filter((l) => l !== null)
+    const leaves = Array.from({ length: BURST_COUNT }, (_, j) => burstAt(j, t, 288, 48)).filter(
+      (l) => l !== null,
+    )
     expect(leaves.length).toBeGreaterThan(BURST_COUNT / 2)
     expect(leaves.some((l) => l.x > 288 * 0.5)).toBe(true)
     for (const l of leaves) expect(l.y).toBeLessThanOrEqual(groundRow(48))
-    for (let s = 0; s < STORM.lasts; s += 0.25) expect(stormClock(STORM.start + s)).toBeCloseTo(s, 6)
+    for (let s = 0; s < STORM.lasts; s += 0.25)
+      expect(stormClock(STORM.start + s)).toBeCloseTo(s, 6)
   })
 })
 
@@ -198,7 +201,8 @@ describe('compose', () => {
     const g = groundField(COLS, ROWS)
     expect(Array.from(groundField(COLS, ROWS))).toEqual(Array.from(g))
     let right = 0
-    for (let c = Math.floor(COLS / 2); c < COLS; c++) if (at(g, c, groundRow(ROWS) - 1) > 0.5) right++
+    for (let c = Math.floor(COLS / 2); c < COLS; c++)
+      if (at(g, c, groundRow(ROWS) - 1) > 0.5) right++
     expect(right).toBeGreaterThan(3)
   })
 })

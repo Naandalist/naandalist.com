@@ -59,7 +59,7 @@ describe('signature in the header', () => {
   })
 
   it('draws on every full page load, and respects reduced motion', async () => {
-    expect(await read('src/components/Head.astro')).toContain("dataset.sign")
+    expect(await read('src/components/Head.astro')).toContain('dataset.sign')
     const css = await read('src/styles/global.css')
     expect(css).toMatch(/html\[data-sign\]\s+\.signature/)
     expect(css).toMatch(/prefers-reduced-motion[^}]*\{[^}]*\.signature/s)

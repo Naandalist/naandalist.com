@@ -1,5 +1,15 @@
 import { describe, it, expect } from 'bun:test'
-import { burstCount, burstLeafAt, compose, cycleOf, gustAt, groundField, hikersAt, progressAt, ridgeY } from '../src/lib/hike'
+import {
+  burstCount,
+  burstLeafAt,
+  compose,
+  cycleOf,
+  gustAt,
+  groundField,
+  hikersAt,
+  progressAt,
+  ridgeY,
+} from '../src/lib/hike'
 
 const SIZES = [
   [150, 40],
@@ -8,20 +18,25 @@ const SIZES = [
   [400, 48],
 ] as const
 
-const times = (cols: number, rows: number, n = 600) => Array.from({ length: n }, (_, i) => (i / n) * cycleOf(cols, rows))
+const times = (cols: number, rows: number, n = 600) =>
+  Array.from({ length: n }, (_, i) => (i / n) * cycleOf(cols, rows))
 
 describe('the trail', () => {
   it('rises from the left edge to the right edge, with no flat or downhill stretch', () => {
     for (const [cols, rows] of SIZES) {
       const k = rows / 48
       expect(ridgeY(cols, rows, 0) - ridgeY(cols, rows, cols - 1)).toBeGreaterThan(27 * k)
-      for (let x = 1; x < cols; x++) expect(ridgeY(cols, rows, x)).toBeLessThan(ridgeY(cols, rows, x - 1))
+      for (let x = 1; x < cols; x++)
+        expect(ridgeY(cols, rows, x)).toBeLessThan(ridgeY(cols, rows, x - 1))
     }
   })
 
   it('is steep in places: pitches well above its average, with easier stretches between', () => {
     for (const [cols, rows] of SIZES) {
-      const slopes = Array.from({ length: cols - 2 }, (_, i) => (ridgeY(cols, rows, i) - ridgeY(cols, rows, i + 2)) / 2)
+      const slopes = Array.from(
+        { length: cols - 2 },
+        (_, i) => (ridgeY(cols, rows, i) - ridgeY(cols, rows, i + 2)) / 2,
+      )
       const mean = slopes.reduce((a, b) => a + b, 0) / slopes.length
       expect(Math.max(...slopes)).toBeGreaterThan(mean * 1.6)
       expect(Math.min(...slopes)).toBeLessThan(mean * 0.4)
@@ -158,7 +173,9 @@ describe('the wind', () => {
     for (const [cols, rows] of SIZES) {
       const cycle = cycleOf(cols, rows)
       const peak = 0.2 * cycle + 2.5
-      const flying = Array.from({ length: burstCount(cols) }, (_, j) => burstLeafAt(j, peak, cols, rows)).filter((l) => l)
+      const flying = Array.from({ length: burstCount(cols) }, (_, j) =>
+        burstLeafAt(j, peak, cols, rows),
+      ).filter((l) => l)
       expect(flying.length).toBeGreaterThan(burstCount(cols) * 0.4)
       for (const l of flying) {
         expect(l?.y).toBeGreaterThanOrEqual(0)
@@ -197,7 +214,8 @@ describe('the wind against the hikers', () => {
   it('holds them back in a gust, and the loop still closes exactly', () => {
     for (const [cols, rows] of SIZES) {
       const cycle = cycleOf(cols, rows)
-      const rate = (t: number) => (progressAt(t + 0.05, cols, rows) - progressAt(t, cols, rows)) / 0.05
+      const rate = (t: number) =>
+        (progressAt(t + 0.05, cols, rows) - progressAt(t, cols, rows)) / 0.05
       const peak = rate(0.2 * cycle + 2.5)
       const calm = rate(0.5 * cycle)
       // Headway at the height of a gust is under half of what it is in calm, and calm is a little faster than 1/cycle.

@@ -1,25 +1,53 @@
 import { describe as suite, it, expect } from 'bun:test'
 import vercel from '../vercel.json'
 import { robotsTxt, TRAINING_BOTS } from '../src/lib/robots'
-import { sourcesFor, frontmatterDate, newestPostDate, fallbackDate, lastmodFor } from '../src/lib/lastmod'
-import { blogPostingLd, breadcrumbLd, collectionPageLd, creativeWorkLd, describe, softwareSourceCodeLd, personLd, plainText, serializeLd } from '../src/lib/jsonld'
+import {
+  sourcesFor,
+  frontmatterDate,
+  newestPostDate,
+  fallbackDate,
+  lastmodFor,
+} from '../src/lib/lastmod'
+import {
+  blogPostingLd,
+  breadcrumbLd,
+  collectionPageLd,
+  creativeWorkLd,
+  describe,
+  softwareSourceCodeLd,
+  personLd,
+  plainText,
+  serializeLd,
+} from '../src/lib/jsonld'
 import { llmsFullTxt, llmsTxt, stripMdx, type LlmsInput } from '../src/lib/llms'
 
 suite('robots', () => {
-  const txt = robotsTxt({ sitemapUrl: 'https://x.dev/sitemap-index.xml', llmsUrl: 'https://x.dev/llms.txt' })
+  const txt = robotsTxt({
+    sitemapUrl: 'https://x.dev/sitemap-index.xml',
+    llmsUrl: 'https://x.dev/llms.txt',
+  })
   it('lets everyone in, keeps the API private, and blocks every training bot', () => {
     expect(txt).toContain('User-agent: *\nAllow: /\nDisallow: /api/')
     for (const bot of TRAINING_BOTS) expect(txt).toContain(`User-agent: ${bot}\nDisallow: /`)
     expect(txt).toContain('Sitemap: https://x.dev/sitemap-index.xml')
   })
   it('never blocks search or answer bots', () => {
-    for (const bot of ['Googlebot', 'Bingbot', 'OAI-SearchBot', 'Claude-SearchBot', 'PerplexityBot']) expect(txt).not.toContain(`User-agent: ${bot}`)
+    for (const bot of [
+      'Googlebot',
+      'Bingbot',
+      'OAI-SearchBot',
+      'Claude-SearchBot',
+      'PerplexityBot',
+    ])
+      expect(txt).not.toContain(`User-agent: ${bot}`)
   })
 })
 
 suite('crawler redirects', () => {
   it('sends /sitemap.xml to the generated sitemap index', () => {
-    const hits = vercel.redirects.filter((r) => r.source === '/sitemap.xml' || r.source === '/sitemap.xml/')
+    const hits = vercel.redirects.filter(
+      (r) => r.source === '/sitemap.xml' || r.source === '/sitemap.xml/',
+    )
     expect(hits.length).toBe(2)
     for (const r of hits) {
       expect(r.destination).toBe('/sitemap-index.xml')
@@ -27,7 +55,9 @@ suite('crawler redirects', () => {
     }
   })
   it('sends /projects and /projects/ home, and leaves case-study URLs alone', () => {
-    const hits = vercel.redirects.filter((r) => r.source === '/projects' || r.source === '/projects/')
+    const hits = vercel.redirects.filter(
+      (r) => r.source === '/projects' || r.source === '/projects/',
+    )
     expect(hits.length).toBe(2)
     for (const r of hits) {
       expect(r.destination).toBe('/')
@@ -65,7 +95,10 @@ suite('lastmod sources', () => {
   it('maps pages to the content that feeds them', () => {
     expect(sourcesFor('/')).toContain('src/content/authors/naandalist.md')
     expect(sourcesFor('/about/')).toContain('src/pages/about.astro')
-    expect(sourcesFor('/contact/')).toEqual(['src/pages/contact.astro', 'src/content/authors/naandalist.md'])
+    expect(sourcesFor('/contact/')).toEqual([
+      'src/pages/contact.astro',
+      'src/content/authors/naandalist.md',
+    ])
     expect(sourcesFor('/blog/hello-world/')[0]).toBe('src/content/blog/hello-world')
     expect(sourcesFor('/blog/2/')).toEqual(['src/content/blog'])
     expect(sourcesFor('/unknown/')).toEqual([])
@@ -90,7 +123,15 @@ suite('lastmod sources', () => {
   it('writes ISO lastmod dates that are not in the future', () => {
     const iso = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/
     const latest = Date.now() + 86_400_000
-    for (const path of ['/', '/about/', '/blog/', '/blog/2/', '/contact/', '/projects/web-ringkaskata/', '/npmjs/blobmascot/']) {
+    for (const path of [
+      '/',
+      '/about/',
+      '/blog/',
+      '/blog/2/',
+      '/contact/',
+      '/projects/web-ringkaskata/',
+      '/npmjs/blobmascot/',
+    ]) {
       const date = lastmodFor(path)
       if (!date) throw new Error(`missing lastmod for ${path}`)
       expect(date.getTime()).toBeLessThanOrEqual(latest)
@@ -107,17 +148,36 @@ suite('jsonld', () => {
   })
   it('dates a post and falls back to the publish date', () => {
     const d = new Date('2026-01-02T00:00:00Z')
-    const ld = blogPostingLd({ url: 'https://x.dev/blog/a/', title: 'T', description: 'D', published: d, author: personLd({ name: 'A', url: 'https://x.dev/' }) })
+    const ld = blogPostingLd({
+      url: 'https://x.dev/blog/a/',
+      title: 'T',
+      description: 'D',
+      published: d,
+      author: personLd({ name: 'A', url: 'https://x.dev/' }),
+    })
     expect(ld.datePublished).toBe(d.toISOString())
     expect(ld.dateModified).toBe(d.toISOString())
     expect(ld.publisher).toEqual(ld.author)
     expect(ld.publisher).toMatchObject({ '@type': 'Person', name: 'A', url: 'https://x.dev/' })
   })
   it('numbers breadcrumbs from 1', () => {
-    expect(breadcrumbLd([{ name: 'a', url: 'u1' }, { name: 'b', url: 'u2' }]).itemListElement.map((i) => i.position)).toEqual([1, 2])
+    expect(
+      breadcrumbLd([
+        { name: 'a', url: 'u1' },
+        { name: 'b', url: 'u2' },
+      ]).itemListElement.map((i) => i.position),
+    ).toEqual([1, 2])
   })
   it('lists the entries of a collection page in order', () => {
-    const ld = collectionPageLd({ url: 'u', name: 'n', description: 'd', items: [{ name: 'a', url: 'u1' }, { name: 'b', url: 'u2' }] })
+    const ld = collectionPageLd({
+      url: 'u',
+      name: 'n',
+      description: 'd',
+      items: [
+        { name: 'a', url: 'u1' },
+        { name: 'b', url: 'u2' },
+      ],
+    })
     expect(ld['@type']).toBe('CollectionPage')
     expect(ld.mainEntity.itemListElement.map((i) => i.position)).toEqual([1, 2])
   })
@@ -136,7 +196,16 @@ suite('jsonld', () => {
     expect('image' in ld).toBe(false)
   })
   it('describes a package and drops the repository when there is none', () => {
-    const ld = softwareSourceCodeLd({ url: 'u', name: 'pkg', description: 'd', npm: 'https://npm/pkg', version: '1.0.0', license: 'MIT', published: new Date('2026-01-02T00:00:00Z'), author: personLd({ name: 'A', url: 'https://x.dev/' }) })
+    const ld = softwareSourceCodeLd({
+      url: 'u',
+      name: 'pkg',
+      description: 'd',
+      npm: 'https://npm/pkg',
+      version: '1.0.0',
+      license: 'MIT',
+      published: new Date('2026-01-02T00:00:00Z'),
+      author: personLd({ name: 'A', url: 'https://x.dev/' }),
+    })
     expect('codeRepository' in ld).toBe(false)
     expect(ld.dateModified).toBe(ld.datePublished)
   })
@@ -144,7 +213,9 @@ suite('jsonld', () => {
     expect(serializeLd({ a: '</script><b>' })).not.toContain('</script>')
   })
   it('makes short plain descriptions', () => {
-    expect(plainText('I am **bold** and [linked](https://x.dev) text.')).toBe('I am bold and linked text.')
+    expect(plainText('I am **bold** and [linked](https://x.dev) text.')).toBe(
+      'I am bold and linked text.',
+    )
     const long = describe('word '.repeat(80), 155)
     expect(long.length).toBeLessThanOrEqual(155)
     expect(long.endsWith('…')).toBe(true)
@@ -159,7 +230,15 @@ suite('llms', () => {
     role: 'Engineer',
     location: 'Bogor',
     aboutIntro: 'Hello.',
-    posts: [{ id: 'one', title: 'One', description: 'First post', date: new Date('2026-03-04'), body: "import X from 'x'\n\n\n\nBody text." }],
+    posts: [
+      {
+        id: 'one',
+        title: 'One',
+        description: 'First post',
+        date: new Date('2026-03-04'),
+        body: "import X from 'x'\n\n\n\nBody text.",
+      },
+    ],
     projects: [{ name: 'P', description: 'A project', url: 'https://github.com/a/p' }],
     links: [{ label: 'GitHub', url: 'https://github.com/a' }],
   }
@@ -174,7 +253,7 @@ suite('llms', () => {
     const t = llmsFullTxt(input)
     expect(t).toContain('## One')
     expect(t).toContain('Body text.')
-    expect(t).not.toContain("import X")
+    expect(t).not.toContain('import X')
     expect(stripMdx("import a from 'a'\nhi")).toBe('hi')
   })
 })

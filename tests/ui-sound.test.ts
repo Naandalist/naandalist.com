@@ -97,7 +97,11 @@ describe('ui sound', () => {
   it('ignores plays that come faster than the gap', () => {
     const { ctx } = fakeContext()
     let t = 1000
-    const s = createUiSound({ storage: fakeStorage(), createContext: () => ctx as never, now: () => t })
+    const s = createUiSound({
+      storage: fakeStorage(),
+      createContext: () => ctx as never,
+      now: () => t,
+    })
     expect(s.play()).toBe(true)
     t += 10
     expect(s.play()).toBe(false)
@@ -123,14 +127,20 @@ describe('ui sound', () => {
 })
 
 describe('shouldPlay', () => {
-  const el = (opts: { match?: boolean; disabled?: boolean; ariaDisabled?: boolean; optOut?: boolean }) =>
+  const el = (opts: {
+    match?: boolean
+    disabled?: boolean
+    ariaDisabled?: boolean
+    optOut?: boolean
+  }) =>
     ({
       closest: (sel: string) => {
         if (sel === '[data-no-sound]') return opts.optOut ? {} : null
         return opts.match
           ? {
               hasAttribute: (n: string) => n === 'disabled' && !!opts.disabled,
-              getAttribute: (n: string) => (n === 'aria-disabled' && opts.ariaDisabled ? 'true' : null),
+              getAttribute: (n: string) =>
+                n === 'aria-disabled' && opts.ariaDisabled ? 'true' : null,
             }
           : null
       },

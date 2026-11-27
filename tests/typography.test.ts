@@ -15,7 +15,7 @@ describe('Instrument Serif', () => {
   it('is self-hosted as a real woff2 file', async () => {
     const file = Bun.file('public/fonts/InstrumentSerif-Regular.woff2')
     expect(await file.exists()).toBe(true)
-    const magic = new TextDecoder().decode((await file.slice(0, 4).arrayBuffer()))
+    const magic = new TextDecoder().decode(await file.slice(0, 4).arrayBuffer())
     expect(magic).toBe('wOF2')
     expect(file.size).toBeLessThan(60_000)
   })
@@ -28,7 +28,9 @@ describe('Instrument Serif', () => {
   })
 
   it('is preloaded for the first title', async () => {
-    expect(await read('src/components/Head.astro')).toContain('/fonts/InstrumentSerif-Regular.woff2')
+    expect(await read('src/components/Head.astro')).toContain(
+      '/fonts/InstrumentSerif-Regular.woff2',
+    )
   })
 
   it('is used on page and section titles, never on blog pages', async () => {

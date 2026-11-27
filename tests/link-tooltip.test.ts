@@ -10,21 +10,36 @@ const link = (href: string, extra: Record<string, string> = {}, text = 'label') 
 
 describe('describeLink', () => {
   it('shows host and path for external links', () => {
-    expect(describeLink(link('https://ipb.ac.id/') as never, 'https://naandalist.com')).toBe('ipb.ac.id')
-    expect(describeLink(link('https://github.com/naandalist') as never, 'https://naandalist.com')).toBe('github.com/naandalist')
+    expect(describeLink(link('https://ipb.ac.id/') as never, 'https://naandalist.com')).toBe(
+      'ipb.ac.id',
+    )
+    expect(
+      describeLink(link('https://github.com/naandalist') as never, 'https://naandalist.com'),
+    ).toBe('github.com/naandalist')
   })
 
   it('shows the path for same-site links', () => {
-    expect(describeLink(link('https://naandalist.com/blog/post') as never, 'https://naandalist.com')).toBe('/blog/post')
+    expect(
+      describeLink(link('https://naandalist.com/blog/post') as never, 'https://naandalist.com'),
+    ).toBe('/blog/post')
   })
 
   it('shows the address for mailto links', () => {
-    expect(describeLink(link('mailto:me@naandalist.com') as never, 'https://naandalist.com')).toBe('me@naandalist.com')
+    expect(describeLink(link('mailto:me@naandalist.com') as never, 'https://naandalist.com')).toBe(
+      'me@naandalist.com',
+    )
   })
 
   it('prefers an explicit title or aria-label', () => {
-    expect(describeLink(link('https://a.com', { title: 'My site' }) as never, 'https://naandalist.com')).toBe('My site')
-    expect(describeLink(link('https://a.com', { 'aria-label': 'GitHub' }) as never, 'https://naandalist.com')).toBe('GitHub')
+    expect(
+      describeLink(link('https://a.com', { title: 'My site' }) as never, 'https://naandalist.com'),
+    ).toBe('My site')
+    expect(
+      describeLink(
+        link('https://a.com', { 'aria-label': 'GitHub' }) as never,
+        'https://naandalist.com',
+      ),
+    ).toBe('GitHub')
   })
 })
 

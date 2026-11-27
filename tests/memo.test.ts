@@ -26,7 +26,11 @@ describe('memo', () => {
 
   it('does not cache failures', async () => {
     let calls = 0
-    const load = () => memo('c', 1000, async () => { if (++calls === 1) throw new Error('boom'); return 'ok' })
+    const load = () =>
+      memo('c', 1000, async () => {
+        if (++calls === 1) throw new Error('boom')
+        return 'ok'
+      })
     await expect(load()).rejects.toThrow('boom')
     expect(await load()).toBe('ok')
   })
@@ -34,7 +38,9 @@ describe('memo', () => {
 
 describe('withTimeout', () => {
   it('returns the fallback when the work is too slow', async () => {
-    expect(await withTimeout(new Promise((r) => setTimeout(() => r('late'), 100)), 10, 'fallback')).toBe('fallback')
+    expect(
+      await withTimeout(new Promise((r) => setTimeout(() => r('late'), 100)), 10, 'fallback'),
+    ).toBe('fallback')
   })
   it('returns the value when it is fast enough', async () => {
     expect(await withTimeout(Promise.resolve('fast'), 50, 'fallback')).toBe('fast')

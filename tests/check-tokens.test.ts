@@ -10,12 +10,18 @@ describe('check-tokens', () => {
   })
 
   it('flags off-grid padding but not gap or margin', () => {
-    expect(rules(`class="p-1.5 px-2.5 py-3.5 gap-1.5 m-2.5"`)).toEqual(['p-1.5', 'px-2.5', 'py-3.5'])
+    expect(rules(`class="p-1.5 px-2.5 py-3.5 gap-1.5 m-2.5"`)).toEqual([
+      'p-1.5',
+      'px-2.5',
+      'py-3.5',
+    ])
   })
 
   it('flags arbitrary padding, but allows safe-area and token vars', () => {
     expect(rules(`class="py-[7px] px-[0.3rem]"`)).toEqual(['py-[7px]', 'px-[0.3rem]'])
-    expect(rules(`class="pb-[max(1.5rem,env(safe-area-inset-bottom))] px-(--space-card)"`)).toEqual([])
+    expect(rules(`class="pb-[max(1.5rem,env(safe-area-inset-bottom))] px-(--space-card)"`)).toEqual(
+      [],
+    )
   })
 
   it('flags removed text classes and arbitrary text sizes', () => {
@@ -38,11 +44,18 @@ describe('check-tokens', () => {
   })
 
   it('flags arbitrary radius but allows inherit', () => {
-    expect(rules(`class="rounded-[2px] rounded-t-[10px] rounded-[inherit]"`)).toEqual(['rounded-[2px]', 'rounded-t-[10px]'])
+    expect(rules(`class="rounded-[2px] rounded-t-[10px] rounded-[inherit]"`)).toEqual([
+      'rounded-[2px]',
+      'rounded-t-[10px]',
+    ])
   })
 
   it('flags removed shadow names and arbitrary shadow', () => {
-    expect(rules(`class="shadow shadow-sm shadow-md shadow-lg shadow-xl shadow-2xl shadow-[0_1px_2px_#000]"`)).toEqual([
+    expect(
+      rules(
+        `class="shadow shadow-sm shadow-md shadow-lg shadow-xl shadow-2xl shadow-[0_1px_2px_#000]"`,
+      ),
+    ).toEqual([
       'shadow',
       'shadow-sm',
       'shadow-md',
@@ -59,6 +72,10 @@ describe('check-tokens', () => {
   })
 
   it('ignores variants prefixes when matching', () => {
-    expect(rules(`class="md:p-1.5 hover:shadow-lg dark:rounded-2xl"`)).toEqual(['p-1.5', 'shadow-lg', 'rounded-2xl'])
+    expect(rules(`class="md:p-1.5 hover:shadow-lg dark:rounded-2xl"`)).toEqual([
+      'p-1.5',
+      'shadow-lg',
+      'rounded-2xl',
+    ])
   })
 })

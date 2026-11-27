@@ -1,5 +1,15 @@
 import { describe, it, expect } from 'bun:test'
-import { describeDay, levelFor, loadContributions, monthLabels, parseContributionsHtml, parseGraphQL, shapeWeeks, visibleWeeks, type Day } from '../src/lib/github'
+import {
+  describeDay,
+  levelFor,
+  loadContributions,
+  monthLabels,
+  parseContributionsHtml,
+  parseGraphQL,
+  shapeWeeks,
+  visibleWeeks,
+  type Day,
+} from '../src/lib/github'
 
 // Same structure as github.com/users/<name>/contributions: cells ordered by weekday row, then week.
 const cell = (row: number, col: number, date: string, tip: string) =>
@@ -16,7 +26,12 @@ const HTML = [
 describe('parseContributionsHtml', () => {
   it('reads date and count for every cell, sorted by date', () => {
     const days = parseContributionsHtml(HTML)
-    expect(days.map((d) => d.date)).toEqual(['2025-10-26', '2025-10-27', '2025-11-02', '2025-11-03'])
+    expect(days.map((d) => d.date)).toEqual([
+      '2025-10-26',
+      '2025-10-27',
+      '2025-11-02',
+      '2025-11-03',
+    ])
     expect(days.map((d) => d.count)).toEqual([0, 1, 0, 57])
   })
   it('returns nothing for unrelated html', () => {
@@ -27,10 +42,23 @@ describe('parseContributionsHtml', () => {
 describe('parseGraphQL', () => {
   it('flattens the calendar weeks', () => {
     const json = {
-      data: { user: { contributionsCollection: { contributionCalendar: { weeks: [
-        { contributionDays: [{ date: '2025-10-26', contributionCount: 3 }, { date: '2025-10-27', contributionCount: 0 }] },
-        { contributionDays: [{ date: '2025-11-02', contributionCount: 9 }] },
-      ] } } } },
+      data: {
+        user: {
+          contributionsCollection: {
+            contributionCalendar: {
+              weeks: [
+                {
+                  contributionDays: [
+                    { date: '2025-10-26', contributionCount: 3 },
+                    { date: '2025-10-27', contributionCount: 0 },
+                  ],
+                },
+                { contributionDays: [{ date: '2025-11-02', contributionCount: 9 }] },
+              ],
+            },
+          },
+        },
+      },
     }
     expect(parseGraphQL(json)).toEqual([
       { date: '2025-10-26', count: 3 },
@@ -90,9 +118,27 @@ describe('visibleWeeks', () => {
 })
 
 describe('loadContributions', () => {
-  const ok = (body: string, _json = false) => async () => ({ ok: true, status: 200, text: async () => body, json: async () => JSON.parse(body) }) as Response
+  const ok =
+    (body: string, _json = false) =>
+    async () =>
+      ({
+        ok: true,
+        status: 200,
+        text: async () => body,
+        json: async () => JSON.parse(body),
+      }) as Response
   it('uses GraphQL when a token is given', async () => {
-    const body = JSON.stringify({ data: { user: { contributionsCollection: { contributionCalendar: { weeks: [{ contributionDays: [{ date: '2025-10-26', contributionCount: 2 }] }] } } } } })
+    const body = JSON.stringify({
+      data: {
+        user: {
+          contributionsCollection: {
+            contributionCalendar: {
+              weeks: [{ contributionDays: [{ date: '2025-10-26', contributionCount: 2 }] }],
+            },
+          },
+        },
+      },
+    })
     const r = await loadContributions({ user: 'x', token: 't', fetchImpl: ok(body, true) as never })
     expect(r.source).toBe('graphql')
     expect(r.total).toBe(2)
@@ -116,7 +162,12 @@ describe('loadContributions', () => {
     expect(r.source).toBe('html')
   })
   it('returns an empty result and never throws when everything fails', async () => {
-    const r = await loadContributions({ user: 'x', fetchImpl: (async () => { throw new Error('down') }) as never })
+    const r = await loadContributions({
+      user: 'x',
+      fetchImpl: (async () => {
+        throw new Error('down')
+      }) as never,
+    })
     expect(r).toEqual({ weeks: [], total: 0, source: 'none' })
   })
 })
@@ -135,10 +186,22 @@ describe('describeDay', () => {
 describe('monthLabels', () => {
   const mk = (dates: string[]): Day[] => dates.map((date) => ({ date, count: 0 }))
   it('puts a label where a month starts and keeps them 3 columns apart', () => {
-    const weeks = shapeWeeks(mk(['2026-04-26', '2026-05-03', '2026-05-10', '2026-05-17', '2026-05-24', '2026-05-31', '2026-06-07', '2026-06-14']))
+    const weeks = shapeWeeks(
+      mk([
+        '2026-04-26',
+        '2026-05-03',
+        '2026-05-10',
+        '2026-05-17',
+        '2026-05-24',
+        '2026-05-31',
+        '2026-06-07',
+        '2026-06-14',
+      ]),
+    )
     const labels = monthLabels(weeks)
     expect(labels.map((l) => l.name)).toEqual(['May', 'Jun'])
-    for (let i = 1; i < labels.length; i++) expect(labels[i].col - labels[i - 1].col).toBeGreaterThanOrEqual(3)
+    for (let i = 1; i < labels.length; i++)
+      expect(labels[i].col - labels[i - 1].col).toBeGreaterThanOrEqual(3)
   })
   it('skips a label that would crowd the one before it', () => {
     const weeks = shapeWeeks(mk(['2026-05-31', '2026-06-07', '2026-06-14']))

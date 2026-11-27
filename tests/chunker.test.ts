@@ -19,7 +19,7 @@ Senior Full-stack Engineer working on modern web applications, distributed syste
 TypeScript, React, Astro, Next.js, Node.js, Python, PostgreSQL, Vector Databases.
 `
     const chunks = chunkDocument(markdown, 'profile.md', { chunkSize: 150, chunkOverlap: 20 })
-    
+
     expect(chunks.length).toBeGreaterThan(1)
     for (const chunk of chunks) {
       expect(chunk.source).toBe('profile.md')

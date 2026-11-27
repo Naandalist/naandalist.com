@@ -41,7 +41,8 @@ describe('interfaceAt', () => {
   it('rolls: the two ends rise and fall against each other', () => {
     const quarter = SLOSH.period / 4
     const left = interfaceAt(0, quarter, COLS, ROWS) - interfaceAt(0, 3 * quarter, COLS, ROWS)
-    const right = interfaceAt(COLS, quarter, COLS, ROWS) - interfaceAt(COLS, 3 * quarter, COLS, ROWS)
+    const right =
+      interfaceAt(COLS, quarter, COLS, ROWS) - interfaceAt(COLS, 3 * quarter, COLS, ROWS)
     expect(Math.sign(left)).toBe(-Math.sign(right))
     expect(Math.abs(left)).toBeGreaterThan(4)
   })

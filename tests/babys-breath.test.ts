@@ -1,5 +1,12 @@
 import { describe, it, expect } from 'bun:test'
-import { compose, groundField, plantGeometry, petalAt, PETAL_COUNT, PLANTS } from '../src/lib/babys-breath'
+import {
+  compose,
+  groundField,
+  plantGeometry,
+  petalAt,
+  PETAL_COUNT,
+  PLANTS,
+} from '../src/lib/babys-breath'
 
 const COLS = 140
 const ROWS = 44
@@ -15,7 +22,9 @@ describe('plantGeometry', () => {
     const g = plantGeometry(COLS, ROWS, 0)
     const stems = g.segs.filter((s) => s.depth === 0)
     // Each stem is drawn as several short segments, and a plant has at least five stems.
-    const bases = new Set(stems.filter((s) => s.y0 >= ROWS - 2).map((s) => `${Math.round(s.x0)}:${Math.round(s.y0)}`))
+    const bases = new Set(
+      stems.filter((s) => s.y0 >= ROWS - 2).map((s) => `${Math.round(s.x0)}:${Math.round(s.y0)}`),
+    )
     expect(bases.size).toBeGreaterThanOrEqual(PLANTS.length)
     const roots = stems.filter((s) => s.y0 >= ROWS - 2)
     expect(roots.length).toBeGreaterThanOrEqual(PLANTS.length * 5)
@@ -38,7 +47,10 @@ describe('plantGeometry', () => {
   it('stays inside the band and leaves the top rows empty', () => {
     for (const t of [0, 1.3, 4.7, 9]) {
       const g = plantGeometry(COLS, ROWS, t)
-      const topmost = Math.min(...g.segs.map((s) => Math.min(s.y0, s.y1)), ...g.flowers.map((f) => f.y))
+      const topmost = Math.min(
+        ...g.segs.map((s) => Math.min(s.y0, s.y1)),
+        ...g.flowers.map((f) => f.y),
+      )
       expect(topmost).toBeGreaterThan(ROWS * 0.04)
     }
   })
@@ -86,9 +98,14 @@ describe('petalAt', () => {
     expect(petalAt(2, 1.4, COLS, ROWS).x).toBeGreaterThan(petalAt(2, 1.0, COLS, ROWS).x)
   })
   it('flies at different heights and speeds', () => {
-    const ys = new Set(Array.from({ length: PETAL_COUNT }, (_, i) => Math.round(petalAt(i, 3, COLS, ROWS).y / 4)))
+    const ys = new Set(
+      Array.from({ length: PETAL_COUNT }, (_, i) => Math.round(petalAt(i, 3, COLS, ROWS).y / 4)),
+    )
     expect(ys.size).toBeGreaterThanOrEqual(4)
-    expect(petalAt(1, 2, COLS, ROWS).x - petalAt(1, 1, COLS, ROWS).x).not.toBeCloseTo(petalAt(4, 2, COLS, ROWS).x - petalAt(4, 1, COLS, ROWS).x, 1)
+    expect(petalAt(1, 2, COLS, ROWS).x - petalAt(1, 1, COLS, ROWS).x).not.toBeCloseTo(
+      petalAt(4, 2, COLS, ROWS).x - petalAt(4, 1, COLS, ROWS).x,
+      1,
+    )
   })
   it('stays on screen while visible', () => {
     for (let i = 0; i < PETAL_COUNT; i++) {
@@ -132,7 +149,8 @@ describe('compose', () => {
     const a = compose(COLS, ROWS, 0, ground)
     const b = compose(COLS, ROWS, 2, ground)
     let groundDiff = 0
-    for (let c = 0; c < COLS; c++) groundDiff += Math.abs(a[(ROWS - 1) * COLS + c] - b[(ROWS - 1) * COLS + c])
+    for (let c = 0; c < COLS; c++)
+      groundDiff += Math.abs(a[(ROWS - 1) * COLS + c] - b[(ROWS - 1) * COLS + c])
     expect(groundDiff).toBeLessThan(COLS * 0.25)
     let changed = 0
     for (let i = 0; i < a.length; i++) if (Math.abs(a[i] - b[i]) > 0.3) changed++

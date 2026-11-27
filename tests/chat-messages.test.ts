@@ -1,5 +1,9 @@
 import { describe, it, expect } from 'bun:test'
-import { sanitizeChatMessages, MAX_CHAT_MESSAGES, MAX_CHAT_MESSAGE_LENGTH } from '@/lib/chat-messages'
+import {
+  sanitizeChatMessages,
+  MAX_CHAT_MESSAGES,
+  MAX_CHAT_MESSAGE_LENGTH,
+} from '@/lib/chat-messages'
 
 describe('sanitizeChatMessages', () => {
   it('drops a system message sent by the client', () => {
@@ -29,7 +33,9 @@ describe('sanitizeChatMessages', () => {
   })
 
   it('caps the length of each message', () => {
-    const out = sanitizeChatMessages([{ role: 'user', content: 'a'.repeat(MAX_CHAT_MESSAGE_LENGTH + 500) }])
+    const out = sanitizeChatMessages([
+      { role: 'user', content: 'a'.repeat(MAX_CHAT_MESSAGE_LENGTH + 500) },
+    ])
     expect(out[0].content.length).toBe(MAX_CHAT_MESSAGE_LENGTH)
   })
 
