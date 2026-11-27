@@ -23,9 +23,14 @@ type Props = {
 const { author } = Astro.props
 
 let optimizedAvatar = author.data.avatar
-if (author.data.avatar && !author.data.avatar.startsWith("http")) {
+if (author.data.avatar && !author.data.avatar.startsWith('http')) {
   try {
-    const img = await getImage({ src: author.data.avatar, width: 256, format: "webp", inferSize: true })
+    const img = await getImage({
+      src: author.data.avatar,
+      width: 256,
+      format: 'webp',
+      inferSize: true,
+    })
     optimizedAvatar = img.src
   } catch (e) {}
 }

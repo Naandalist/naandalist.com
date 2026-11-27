@@ -10,7 +10,8 @@ const packages = (await getCollection('npmjs')).sort(
   (a, b) => (b.data.updated ?? b.data.date).valueOf() - (a.data.updated ?? a.data.date).valueOf(),
 )
 
-const description = 'Open source npm packages by Listiananda Apriliawan, for React Native, React, and Node.js.'
+const description =
+  'Open source npm packages by Listiananda Apriliawan, for React Native, React, and Node.js.'
 const siteUrl = new URL('/', Astro.site).href
 const pageUrl = new URL('/npmjs/', siteUrl).href
 const jsonLd = [
@@ -18,7 +19,10 @@ const jsonLd = [
     url: pageUrl,
     name: 'Packages',
     description,
-    items: packages.map((p) => ({ name: p.data.name, url: new URL(`/npmjs/${p.id}/`, siteUrl).href })),
+    items: packages.map((p) => ({
+      name: p.data.name,
+      url: new URL(`/npmjs/${p.id}/`, siteUrl).href,
+    })),
   }),
   breadcrumbLd([
     { name: 'Home', url: siteUrl },

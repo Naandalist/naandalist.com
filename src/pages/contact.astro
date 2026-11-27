@@ -22,18 +22,44 @@ const mail = author?.data.mail ?? 'dev@naandalist.com'
 
 const channels = [
   { label: 'Email', value: mail, href: `mailto:${mail}`, Icon: PiEnvelope },
-  { label: 'LinkedIn', value: 'naandalist', href: author?.data.linkedin ?? 'https://linkedin.com/in/naandalist', Icon: FaLinkedinIn },
-  { label: 'GitHub', value: 'naandalist', href: author?.data.github ?? 'https://github.com/naandalist', Icon: SiGithub },
+  {
+    label: 'LinkedIn',
+    value: 'naandalist',
+    href: author?.data.linkedin ?? 'https://linkedin.com/in/naandalist',
+    Icon: FaLinkedinIn,
+  },
+  {
+    label: 'GitHub',
+    value: 'naandalist',
+    href: author?.data.github ?? 'https://github.com/naandalist',
+    Icon: SiGithub,
+  },
   { label: 'X', value: '@nawndalist', href: 'https://x.com/nawndalist', Icon: SiX },
-  { label: 'Instagram', value: 'naandalist', href: author?.data.instagram ?? 'https://instagram.com/naandalist', Icon: SiInstagram },
+  {
+    label: 'Instagram',
+    value: 'naandalist',
+    href: author?.data.instagram ?? 'https://instagram.com/naandalist',
+    Icon: SiInstagram,
+  },
   { label: 'Telegram', value: 'naandalist', href: 'https://t.me/naandalist', Icon: SiTelegram },
-  { label: 'Facebook', value: 'naandalist', href: 'https://www.facebook.com/naandalist/', Icon: SiFacebook },
+  {
+    label: 'Facebook',
+    value: 'naandalist',
+    href: 'https://www.facebook.com/naandalist/',
+    Icon: SiFacebook,
+  },
   { label: 'Medium', value: '@naandalist', href: 'https://medium.com/@naandalist', Icon: SiMedium },
   { label: 'GitLab', value: 'Naandalist', href: 'https://gitlab.com/Naandalist', Icon: SiGitlab },
-  { label: 'Stack Overflow', value: 'naandalist', href: 'https://stackoverflow.com/users/13633973/naandalist', Icon: SiStackoverflow },
+  {
+    label: 'Stack Overflow',
+    value: 'naandalist',
+    href: 'https://stackoverflow.com/users/13633973/naandalist',
+    Icon: SiStackoverflow,
+  },
 ]
 
-const description = 'Ways to reach Naandalist for collaboration, freelance opportunities, or just to say hello.'
+const description =
+  'Ways to reach Naandalist for collaboration, freelance opportunities, or just to say hello.'
 const siteUrl = new URL('/', Astro.site).href
 const contactUrl = new URL('/contact/', siteUrl).href
 const jsonLd = [
@@ -45,7 +71,12 @@ const jsonLd = [
       name: author?.data.name ?? 'Listiananda Apriliawan',
       url: siteUrl,
       email: mail,
-      sameAs: [author?.data.github, author?.data.linkedin, author?.data.instagram, author?.data.twitter],
+      sameAs: [
+        author?.data.github,
+        author?.data.linkedin,
+        author?.data.instagram,
+        author?.data.twitter,
+      ],
     }),
   }),
   breadcrumbLd([

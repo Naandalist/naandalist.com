@@ -26,7 +26,12 @@ const jsonLd = [
       image: new URL('/static/profile/avatar.png', Astro.site).href,
       jobTitle: author?.data.home?.role ?? author?.data.role,
       description: aboutDescription,
-      sameAs: [author?.data.github, author?.data.linkedin, author?.data.instagram, author?.data.twitter],
+      sameAs: [
+        author?.data.github,
+        author?.data.linkedin,
+        author?.data.instagram,
+        author?.data.twitter,
+      ],
     }),
   }),
 ]

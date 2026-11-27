@@ -49,8 +49,7 @@ export const POST: APIRoute = async ({ request }) => {
       process.env.GOOGLE_GENERATIVE_AI_API_KEY ||
       import.meta.env.GOOGLE_GENERATIVE_AI_API_KEY ||
       process.env.GOOGLE_API_KEY
-    const openaiApiKey =
-      process.env.OPENAI_API_KEY || import.meta.env.OPENAI_API_KEY
+    const openaiApiKey = process.env.OPENAI_API_KEY || import.meta.env.OPENAI_API_KEY
     const hcApiKey = process.env.HC_API_KEY || import.meta.env.HC_API_KEY
     const hcBaseUrl = process.env.HC_BASE_URL || import.meta.env.HC_BASE_URL
     const hcModel = process.env.HC_AI_MODEL || import.meta.env.HC_AI_MODEL || 'openai/gpt-4o-mini'
@@ -62,9 +61,7 @@ export const POST: APIRoute = async ({ request }) => {
     try {
       const matches = await searchKnowledge(lastUserMessage.content, 4)
       if (matches.length > 0) {
-        contextText = matches
-          .map((m) => `[Source: ${m.source}]\n${m.text}`)
-          .join('\n\n')
+        contextText = matches.map((m) => `[Source: ${m.source}]\n${m.text}`).join('\n\n')
       }
     } catch (err) {
       console.warn('Knowledge retrieval skipped:', err)
@@ -138,7 +135,10 @@ ${contextText || 'No specific document context retrieved. Rely on core profile k
           maxOutputTokens: 200,
         })
       } catch (geminiError) {
-        console.warn('Google Gemini chat initialization failed, falling back to OpenAI:', geminiError)
+        console.warn(
+          'Google Gemini chat initialization failed, falling back to OpenAI:',
+          geminiError,
+        )
       }
     }
 
@@ -153,7 +153,9 @@ ${contextText || 'No specific document context retrieved. Rely on core profile k
     }
 
     if (!resultStream) {
-      throw new Error('No available LLM provider. Configure HC_API_KEY with HC_BASE_URL, GOOGLE_GENERATIVE_AI_API_KEY or OPENAI_API_KEY.')
+      throw new Error(
+        'No available LLM provider. Configure HC_API_KEY with HC_BASE_URL, GOOGLE_GENERATIVE_AI_API_KEY or OPENAI_API_KEY.',
+      )
     }
 
     // Stream out chunks in Vercel AI SDK text-delta protocol (consumed by ChatInterface.tsx)
@@ -187,12 +189,9 @@ ${contextText || 'No specific document context retrieved. Rely on core profile k
     })
   } catch (error) {
     console.error('Chat API Error:', error)
-    return new Response(
-      JSON.stringify({ error: 'Failed to process chat request' }),
-      {
-        status: 500,
-        headers: { 'Content-Type': 'application/json' },
-      }
-    )
+    return new Response(JSON.stringify({ error: 'Failed to process chat request' }), {
+      status: 500,
+      headers: { 'Content-Type': 'application/json' },
+    })
   }
 }

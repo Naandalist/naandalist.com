@@ -9,11 +9,7 @@ import type { PaginateFunction } from 'astro'
 import { breadcrumbLd, collectionPageLd } from '@/lib/jsonld'
 import { type CollectionEntry, getCollection } from 'astro:content'
 
-export async function getStaticPaths({
-  paginate,
-}: {
-  paginate: PaginateFunction
-}) {
+export async function getStaticPaths({ paginate }: { paginate: PaginateFunction }) {
   const allPosts = await getCollection('blog', ({ data }) => !data.draft)
   return paginate(
     allPosts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()),
@@ -23,15 +19,12 @@ export async function getStaticPaths({
 
 const { page } = Astro.props
 
-const postsByYear = page.data.reduce(
-  (acc: Record<string, CollectionEntry<'blog'>[]>, post) => {
-    const year = post.data.date.getFullYear().toString()
-    if (!acc[year]) acc[year] = []
-    acc[year].push(post)
-    return acc
-  },
-  {},
-)
+const postsByYear = page.data.reduce((acc: Record<string, CollectionEntry<'blog'>[]>, post) => {
+  const year = post.data.date.getFullYear().toString()
+  if (!acc[year]) acc[year] = []
+  acc[year].push(post)
+  return acc
+}, {})
 
 const years = Object.keys(postsByYear).sort((a, b) => parseInt(b, 10) - parseInt(a, 10))
 const pageTitle = page.currentPage > 1 ? `Blog · Page ${page.currentPage}` : 'Blog'
@@ -46,12 +39,22 @@ const jsonLd = [
     url: new URL(page.currentPage > 1 ? `/blog/${page.currentPage}/` : '/blog/', siteUrl).href,
     name: pageTitle,
     description: pageDescription,
-    items: page.data.map((post) => ({ name: post.data.title, url: new URL(`/blog/${post.id}/`, siteUrl).href })),
+    items: page.data.map((post) => ({
+      name: post.data.title,
+      url: new URL(`/blog/${post.id}/`, siteUrl).href,
+    })),
   }),
   breadcrumbLd([
     { name: 'Home', url: siteUrl },
     { name: 'Blog', url: blogUrl },
-    ...(page.currentPage > 1 ? [{ name: `Page ${page.currentPage}`, url: new URL(`/blog/${page.currentPage}/`, siteUrl).href }] : []),
+    ...(page.currentPage > 1
+      ? [
+          {
+            name: `Page ${page.currentPage}`,
+            url: new URL(`/blog/${page.currentPage}/`, siteUrl).href,
+          },
+        ]
+      : []),
   ]),
 ]
 ---

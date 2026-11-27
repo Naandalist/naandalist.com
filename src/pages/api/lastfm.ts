@@ -7,8 +7,7 @@ const USER = 'naandalist'
 
 // Fresh enough for the 20s client poll; short CDN cache cuts Last.fm rate use.
 export const GET: APIRoute = async () => {
-  const apiKey =
-    process.env.LASTFM_API_KEY || import.meta.env.LASTFM_API_KEY || ''
+  const apiKey = process.env.LASTFM_API_KEY || import.meta.env.LASTFM_API_KEY || ''
 
   if (!apiKey) {
     return Response.json(

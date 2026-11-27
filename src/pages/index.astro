@@ -25,9 +25,16 @@ import { join } from 'node:path'
 const author = await getEntry('authors', 'naandalist')
 const home = author?.data.home
 // Fetch the avatar at build time and serve it from this origin as webp (falls back to the remote URL).
-const avatarRemote = (author?.data.avatar ?? '/static/profile/avatar.png').replace('size=96', 'size=192')
+const avatarRemote = (author?.data.avatar ?? '/static/profile/avatar.png').replace(
+  'size=96',
+  'size=192',
+)
 const avatarSrc = await memo('home-avatar', 60 * 60 * 1000, () =>
-  withTimeout(getImage({ src: avatarRemote, width: 160, height: 160, format: 'webp' }).then((i) => i.src), 6000, avatarRemote),
+  withTimeout(
+    getImage({ src: avatarRemote, width: 160, height: 160, format: 'webp' }).then((i) => i.src),
+    6000,
+    avatarRemote,
+  ),
 ).catch(() => avatarRemote)
 
 // Fetched at build time and cached in memory, so dev navigation does not wait on GitHub each time.
@@ -42,13 +49,15 @@ const blog = (await getCollection('blog'))
   .slice(0, SITE.NUM_POSTS_ON_HOMEPAGE)
 
 const packages = (await getCollection('npmjs'))
-  .sort((a, b) => (b.data.updated ?? b.data.date).valueOf() - (a.data.updated ?? a.data.date).valueOf())
+  .sort(
+    (a, b) => (b.data.updated ?? b.data.date).valueOf() - (a.data.updated ?? a.data.date).valueOf(),
+  )
   .slice(0, SITE.NUM_PACKAGES_ON_HOMEPAGE)
 
 const rawProjects = (await getCollection('projects'))
   .sort((a, b) => {
     // date is 'Month Year' string e.g. 'May 2025'; parse to Date for comparison
-    const toDate = (d?: string) => d ? new Date(d) : new Date(0)
+    const toDate = (d?: string) => (d ? new Date(d) : new Date(0))
     return toDate(b.data.date).valueOf() - toDate(a.data.date).valueOf()
   })
   // Info Haji always goes last, whatever its date.
@@ -80,7 +89,12 @@ const skillIcons = [
 const siteUrl = new URL('/', Astro.site).href
 const homeDescription = describe(author?.data.home?.tagline ?? SITE.DESCRIPTION)
 const jsonLd = [
-  websiteLd({ name: SITE.TITLE, alternateName: ['naandalist'], url: siteUrl, description: homeDescription }),
+  websiteLd({
+    name: SITE.TITLE,
+    alternateName: ['naandalist'],
+    url: siteUrl,
+    description: homeDescription,
+  }),
   {
     '@context': 'https://schema.org',
     ...personLd({
@@ -91,7 +105,12 @@ const jsonLd = [
       jobTitle: author?.data.home?.role ?? author?.data.role,
       description: homeDescription,
       email: author?.data.mail,
-      sameAs: [author?.data.github, author?.data.linkedin, author?.data.instagram, author?.data.twitter],
+      sameAs: [
+        author?.data.github,
+        author?.data.linkedin,
+        author?.data.instagram,
+        author?.data.twitter,
+      ],
     }),
   },
 ]
