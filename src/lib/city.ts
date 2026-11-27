@@ -33,8 +33,28 @@ interface Layer {
   dim: number
 }
 
-const BACK: Layer = { seed: 11, minW: 6, maxW: 12, minH: 0.3, maxH: 0.7, edge: 0.4, wall: 0.08, lit: 0.4, dim: 0 }
-const FRONT: Layer = { seed: 3, minW: 8, maxW: 17, minH: 0.42, maxH: 0.96, edge: 0.9, wall: 0.2, lit: 0.8, dim: 0 }
+const BACK: Layer = {
+  seed: 11,
+  minW: 6,
+  maxW: 12,
+  minH: 0.3,
+  maxH: 0.7,
+  edge: 0.4,
+  wall: 0.08,
+  lit: 0.4,
+  dim: 0,
+}
+const FRONT: Layer = {
+  seed: 3,
+  minW: 8,
+  maxW: 17,
+  minH: 0.42,
+  maxH: 0.96,
+  edge: 0.9,
+  wall: 0.2,
+  lit: 0.8,
+  dim: 0,
+}
 
 function set(buf: Float32Array, cols: number, rows: number, x: number, y: number, v: number) {
   if (x < 0 || x >= cols || y < 0 || y >= rows) return
@@ -82,7 +102,12 @@ function skyline(buf: Float32Array, cols: number, rows: number, t: number, L: La
 }
 
 /** One frame: the road, the far row of towers, then the near row. Values are 0..1 per cell. */
-export function compose(cols: number, rows: number, t: number, ground?: Float32Array): Float32Array {
+export function compose(
+  cols: number,
+  rows: number,
+  t: number,
+  ground?: Float32Array,
+): Float32Array {
   const buf = ground ? Float32Array.from(ground) : groundField(cols, rows)
   skyline(buf, cols, rows, t, BACK)
   skyline(buf, cols, rows, t, FRONT)

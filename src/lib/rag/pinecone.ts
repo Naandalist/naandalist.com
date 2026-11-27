@@ -40,7 +40,9 @@ export function getIndexName(): string {
 }
 
 export function getNamespace(): string {
-  return process.env.PINECONE_NAMESPACE || import.meta.env.PINECONE_NAMESPACE || 'naandalist-knowledge'
+  return (
+    process.env.PINECONE_NAMESPACE || import.meta.env.PINECONE_NAMESPACE || 'naandalist-knowledge'
+  )
 }
 
 /**
@@ -65,10 +67,15 @@ export async function upsertKnowledge(chunks: RawKnowledgeChunk[]): Promise<void
       }))
       await index.upsertRecords({ records: batch })
     }
-    console.log(`[Pinecone] Successfully upserted ${chunks.length} records via Integrated Inference.`)
+    console.log(
+      `[Pinecone] Successfully upserted ${chunks.length} records via Integrated Inference.`,
+    )
     return
   } catch (integratedErr) {
-    console.warn('[Pinecone] Integrated inference upsert failed or not enabled. Falling back to vector upsert...', integratedErr)
+    console.warn(
+      '[Pinecone] Integrated inference upsert failed or not enabled. Falling back to vector upsert...',
+      integratedErr,
+    )
   }
 
   // 2. Fallback: Manual vector embeddings (Gemini/OpenAI)
@@ -130,10 +137,7 @@ export async function clearKnowledgeNamespace(): Promise<void> {
  * Automatically tries Integrated Inference (llama-text-embed-v2) searchRecords first.
  * Falls back to manual query vector search if needed.
  */
-export async function searchKnowledge(
-  queryText: string,
-  topK = 4
-): Promise<SearchMatch[]> {
+export async function searchKnowledge(queryText: string, topK = 4): Promise<SearchMatch[]> {
   const apiKey = process.env.PINECONE_API_KEY || import.meta.env.PINECONE_API_KEY
   if (!apiKey) {
     return []
@@ -165,7 +169,10 @@ export async function searchKnowledge(
       })
     }
   } catch (searchErr) {
-    console.warn('[Pinecone] searchRecords failed or not integrated, falling back to vector query...', searchErr)
+    console.warn(
+      '[Pinecone] searchRecords failed or not integrated, falling back to vector query...',
+      searchErr,
+    )
   }
 
   // 2. Fallback: Query by vector using Gemini or OpenAI embedding

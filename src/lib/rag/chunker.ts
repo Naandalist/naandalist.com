@@ -1,6 +1,6 @@
 /**
  * RAG Document Chunking Strategy
- * 
+ *
  * Uses recursive hierarchical splitting tailored for structured Markdown/Text documents.
  * Priority order preserves heading context, section integrity, and paragraph boundaries.
  */
@@ -44,10 +44,10 @@ function splitTextRecursively(
   text: string,
   delimiters: string[],
   chunkSize: number,
-  chunkOverlap: number
+  chunkOverlap: number,
 ): string[] {
   const finalChunks: string[] = []
-  
+
   if (text.length <= chunkSize) {
     const trimmed = text.trim()
     return trimmed ? [trimmed] : []
@@ -68,7 +68,7 @@ function splitTextRecursively(
 
   // Split text by chosen delimiter
   const parts = chosenDelimiter === '' ? Array.from(text) : text.split(chosenDelimiter)
-  
+
   let currentAccumulator: string[] = []
   let currentLength = 0
 
@@ -89,7 +89,7 @@ function splitTextRecursively(
       // Calculate overlap by taking recent tokens/parts
       currentAccumulator = []
       currentLength = 0
-      
+
       let overlapCount = 0
       for (let j = finalChunks.length - 1; j >= 0; j--) {
         const prev = finalChunks[j]
@@ -120,11 +120,7 @@ function splitTextRecursively(
 /**
  * Splits a document into chunks with source metadata and index.
  */
-export function chunkDocument(
-  text: string,
-  source: string,
-  options: ChunkOptions = {}
-): Chunk[] {
+export function chunkDocument(text: string, source: string, options: ChunkOptions = {}): Chunk[] {
   const chunkSize = options.chunkSize ?? DEFAULT_CHUNK_SIZE
   const chunkOverlap = options.chunkOverlap ?? DEFAULT_CHUNK_OVERLAP
   const delimiters = options.delimiters ?? DEFAULT_DELIMITERS

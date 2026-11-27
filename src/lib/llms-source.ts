@@ -19,18 +19,29 @@ export async function loadLlmsInput(site: URL | string | undefined): Promise<Llm
     location: a?.location,
     aboutIntro: a?.about?.intro,
     aboutBuild: a?.about?.buildBody,
-    posts: posts.map((p) => ({ id: p.id, title: p.data.title, description: p.data.description, date: p.data.date, body: p.body })),
+    posts: posts.map((p) => ({
+      id: p.id,
+      title: p.data.title,
+      description: p.data.description,
+      date: p.data.date,
+      body: p.body,
+    })),
     projects: projects.map((p) => ({
       name: p.data.name,
       description: p.data.description,
-      url: p.body?.trim() ? new URL(`/projects/${p.id}/`, base).href : (p.data.link ?? p.data.github ?? base),
+      url: p.body?.trim()
+        ? new URL(`/projects/${p.id}/`, base).href
+        : (p.data.link ?? p.data.github ?? base),
     })),
     links: [
       a?.github && { label: 'GitHub', url: a.github },
       a?.linkedin && { label: 'LinkedIn', url: a.linkedin },
       a?.instagram && { label: 'Instagram', url: a.instagram },
       a?.home?.galleryUrl && { label: 'Gallery', url: a.home.galleryUrl },
-      { label: 'RSS', url: new URL(SOCIAL_LINKS.find((l) => l.label === 'RSS')?.href ?? '/rss.xml', base).href },
+      {
+        label: 'RSS',
+        url: new URL(SOCIAL_LINKS.find((l) => l.label === 'RSS')?.href ?? '/rss.xml', base).href,
+      },
     ].filter((l): l is { label: string; url: string } => Boolean(l)),
   }
 }

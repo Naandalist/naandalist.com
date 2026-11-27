@@ -38,10 +38,23 @@ export function parseContributionsHtml(html: string): Day[] {
 
 /** Flattens the GraphQL calendar. Returns [] for errors or a missing user. */
 export function parseGraphQL(json: unknown): Day[] {
-  const weeks = (json as { data?: { user?: { contributionsCollection?: { contributionCalendar?: { weeks?: { contributionDays?: { date: string; contributionCount: number }[] }[] } } } | null } })
-    ?.data?.user?.contributionsCollection?.contributionCalendar?.weeks
+  const weeks = (
+    json as {
+      data?: {
+        user?: {
+          contributionsCollection?: {
+            contributionCalendar?: {
+              weeks?: { contributionDays?: { date: string; contributionCount: number }[] }[]
+            }
+          }
+        } | null
+      }
+    }
+  )?.data?.user?.contributionsCollection?.contributionCalendar?.weeks
   if (!Array.isArray(weeks)) return []
-  return weeks.flatMap((w) => (w.contributionDays ?? []).map((d) => ({ date: d.date, count: d.contributionCount })))
+  return weeks.flatMap((w) =>
+    (w.contributionDays ?? []).map((d) => ({ date: d.date, count: d.contributionCount })),
+  )
 }
 
 /** Groups days into weeks that start on Sunday. The first week is padded at the front. */
@@ -80,7 +93,20 @@ export function visibleWeeks(width: number, cell: number, gap: number, min = 13,
   return Math.max(min, Math.min(max, Math.floor((width + gap) / (cell + gap))))
 }
 
-const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+const MONTHS = [
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
+]
 
 function ordinal(n: number): string {
   if (n % 100 >= 11 && n % 100 <= 13) return `${n}th`
@@ -90,7 +116,8 @@ function ordinal(n: number): string {
 /** The tooltip text for one day, for example "57 contributions on July 4th." */
 export function describeDay(day: Day): string {
   const [, m, d] = day.date.split('-').map(Number)
-  const what = day.count === 0 ? 'No contributions' : `${day.count} contribution${day.count === 1 ? '' : 's'}`
+  const what =
+    day.count === 0 ? 'No contributions' : `${day.count} contribution${day.count === 1 ? '' : 's'}`
   return `${what} on ${MONTHS[m - 1]} ${ordinal(d)}.`
 }
 
@@ -130,9 +157,14 @@ const result = (days: Day[], source: Contributions['source']): Contributions => 
 })
 
 /** A slow or unreachable GitHub must not hold up rendering, so every request gives up after 5s. */
-const fetchWithTimeout = (input: string | URL | Request, init?: RequestInit): Promise<Response> => fetch(input, { ...init, signal: AbortSignal.timeout(5000) })
+const fetchWithTimeout = (input: string | URL | Request, init?: RequestInit): Promise<Response> =>
+  fetch(input, { ...init, signal: AbortSignal.timeout(5000) })
 
-export async function loadContributions({ user, token, fetchImpl = fetchWithTimeout }: LoadOptions): Promise<Contributions> {
+export async function loadContributions({
+  user,
+  token,
+  fetchImpl = fetchWithTimeout,
+}: LoadOptions): Promise<Contributions> {
   if (token) {
     try {
       const res = await fetchImpl('https://api.github.com/graphql', {

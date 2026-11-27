@@ -131,7 +131,16 @@ function plot(buf: Float32Array, cols: number, rows: number, x: number, y: numbe
   if (v > buf[i]) buf[i] = v
 }
 
-function line(buf: Float32Array, cols: number, rows: number, x0: number, y0: number, x1: number, y1: number, v: number) {
+function line(
+  buf: Float32Array,
+  cols: number,
+  rows: number,
+  x0: number,
+  y0: number,
+  x1: number,
+  y1: number,
+  v: number,
+) {
   const steps = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0) * 2))
   for (let k = 0; k <= steps; k++) {
     const u = k / steps
@@ -161,7 +170,10 @@ function head(buf: Float32Array, cols: number, rows: number, h: Head, t: number,
       if (d < 0.2 || d > 1) continue
       if (shape.gapW > 0 && Math.abs(Math.atan2(oy, ox)) < shape.gapW / 2 && d < 0.92) continue
       const spoke = (0.5 + 0.5 * Math.cos(Math.atan2(oy, ox) * spokes)) ** 2
-      const body = (0.5 + 0.45 * spoke) * (1 - smoothstep(0.82, 1, d)) * (0.55 + 0.45 * smoothstep(0.2, 0.55, d))
+      const body =
+        (0.5 + 0.45 * spoke) *
+        (1 - smoothstep(0.82, 1, d)) *
+        (0.55 + 0.45 * smoothstep(0.2, 0.55, d))
       plot(buf, cols, rows, c, r, body)
     }
   }
@@ -170,7 +182,14 @@ function head(buf: Float32Array, cols: number, rows: number, h: Head, t: number,
     const a = (k / spokes) * Math.PI * 2 + (hash(k, 8.2) - 0.5) * 0.08
     if (shape.gapW > 0 && Math.abs(Math.atan2(Math.sin(a), Math.cos(a))) < shape.gapW / 2) continue
     const len = h.r * (0.93 + hash(k, 3.3) * 0.1) * shape.len
-    plot(buf, cols, rows, cx + Math.cos(a) * rx * (len / h.r), cy + Math.sin(a) * ry * (len / h.r), 1)
+    plot(
+      buf,
+      cols,
+      rows,
+      cx + Math.cos(a) * rx * (len / h.r),
+      cy + Math.sin(a) * ry * (len / h.r),
+      1,
+    )
   }
 }
 
@@ -183,7 +202,8 @@ function stem(buf: Float32Array, cols: number, rows: number, h: Head, t: number,
   for (let y = top; y <= bottom; y += 0.5) {
     const u = (y - top) / (bottom - top)
     const bow = Math.sin(u * Math.PI) * -1.2
-    const x = lerp(h.cx + lean(h.cy, t, rows) + b.x, baseX, u) + bow + lean(y, t, rows) * (1 - u) * 0.2
+    const x =
+      lerp(h.cx + lean(h.cy, t, rows) + b.x, baseX, u) + bow + lean(y, t, rows) * (1 - u) * 0.2
     plot(buf, cols, rows, x, y, 0.85)
     plot(buf, cols, rows, x + 1, y, 0.55)
   }
@@ -194,7 +214,8 @@ function stem(buf: Float32Array, cols: number, rows: number, h: Head, t: number,
       const x = baseX + dir * u * length
       const y = bottom - u ** 1.5 * lift
       // Widest in the first half, pointed at the tip, with a tooth every few cells.
-      const width = Math.sin(Math.min(1, u * 1.15) * Math.PI) * (lift * 0.26) * (1 + 0.35 * Math.sin(u * 22))
+      const width =
+        Math.sin(Math.min(1, u * 1.15) * Math.PI) * (lift * 0.26) * (1 + 0.35 * Math.sin(u * 22))
       for (let w = 0; w <= width; w += 0.5) plot(buf, cols, rows, x, y - w, 0.72)
     }
   }
@@ -275,7 +296,12 @@ function grass(buf: Float32Array, cols: number, rows: number, t: number) {
 }
 
 /** One frame: ground, then leaves and stem, then the head, then the seeds in the air. Values are 0..1 per cell. */
-export function compose(cols: number, rows: number, t: number, ground?: Float32Array): Float32Array {
+export function compose(
+  cols: number,
+  rows: number,
+  t: number,
+  ground?: Float32Array,
+): Float32Array {
   const buf = ground ? Float32Array.from(ground) : groundField(cols, rows)
   grass(buf, cols, rows, t)
   PLANTS.forEach((plant, p) => {

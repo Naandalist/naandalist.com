@@ -15,7 +15,11 @@ const CONTEXT = 'https://schema.org'
 
 /** Drops empty fields so the output only has what we know. */
 const clean = <T extends Record<string, unknown>>(o: T): T =>
-  Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined && v !== '' && !(Array.isArray(v) && v.length === 0))) as T
+  Object.fromEntries(
+    Object.entries(o).filter(
+      ([, v]) => v !== undefined && v !== '' && !(Array.isArray(v) && v.length === 0),
+    ),
+  ) as T
 
 export function personLd(p: PersonInput) {
   return clean({
@@ -32,16 +36,52 @@ export function personLd(p: PersonInput) {
   })
 }
 
-export function websiteLd({ name, alternateName, url, description }: { name: string; alternateName?: string[]; url: string; description?: string }) {
-  return { '@context': CONTEXT, ...clean({ '@type': 'WebSite', '@id': `${url}#website`, name, alternateName, url, description, inLanguage: 'en' }) }
+export function websiteLd({
+  name,
+  alternateName,
+  url,
+  description,
+}: {
+  name: string
+  alternateName?: string[]
+  url: string
+  description?: string
+}) {
+  return {
+    '@context': CONTEXT,
+    ...clean({
+      '@type': 'WebSite',
+      '@id': `${url}#website`,
+      name,
+      alternateName,
+      url,
+      description,
+      inLanguage: 'en',
+    }),
+  }
 }
 
 /** The About page. Google reads ProfilePage with a Person as its main entity. */
-export function profilePageLd({ url, person }: { url: string; person: ReturnType<typeof personLd> }) {
+export function profilePageLd({
+  url,
+  person,
+}: {
+  url: string
+  person: ReturnType<typeof personLd>
+}) {
   return { '@context': CONTEXT, '@type': 'ProfilePage', url, mainEntity: person }
 }
 
-export function blogPostingLd(p: { url: string; title: string; description: string; published: Date; modified?: Date; image?: string; author: ReturnType<typeof personLd>; tags?: string[] }) {
+export function blogPostingLd(p: {
+  url: string
+  title: string
+  description: string
+  published: Date
+  modified?: Date
+  image?: string
+  author: ReturnType<typeof personLd>
+  tags?: string[]
+}) {
   return {
     '@context': CONTEXT,
     ...clean({
@@ -64,12 +104,23 @@ export function breadcrumbLd(items: { name: string; url: string }[]) {
   return {
     '@context': CONTEXT,
     '@type': 'BreadcrumbList',
-    itemListElement: items.map((item, i) => ({ '@type': 'ListItem', position: i + 1, name: item.name, item: item.url })),
+    itemListElement: items.map((item, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: item.name,
+      item: item.url,
+    })),
   }
 }
 
 /** A listing page such as the blog or packages index. The items become an ItemList of links to each entry. */
-export function collectionPageLd(p: { url: string; name: string; description: string; items: { name: string; url: string }[]; type?: 'CollectionPage' | 'Blog' }) {
+export function collectionPageLd(p: {
+  url: string
+  name: string
+  description: string
+  items: { name: string; url: string }[]
+  type?: 'CollectionPage' | 'Blog'
+}) {
   return {
     '@context': CONTEXT,
     '@type': p.type ?? 'CollectionPage',
@@ -79,7 +130,12 @@ export function collectionPageLd(p: { url: string; name: string; description: st
     inLanguage: 'en',
     mainEntity: {
       '@type': 'ItemList',
-      itemListElement: p.items.map((item, i) => ({ '@type': 'ListItem', position: i + 1, name: item.name, url: item.url })),
+      itemListElement: p.items.map((item, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: item.name,
+        url: item.url,
+      })),
     },
   }
 }
@@ -110,7 +166,17 @@ export function creativeWorkLd(p: {
   }
 }
 
-export function contactPageLd({ url, name, description, person }: { url: string; name: string; description: string; person: ReturnType<typeof personLd> }) {
+export function contactPageLd({
+  url,
+  name,
+  description,
+  person,
+}: {
+  url: string
+  name: string
+  description: string
+  person: ReturnType<typeof personLd>
+}) {
   return { '@context': CONTEXT, '@type': 'ContactPage', name, description, url, mainEntity: person }
 }
 

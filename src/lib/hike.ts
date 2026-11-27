@@ -40,19 +40,27 @@ export function ridgeY(cols: number, rows: number, x: number): number {
   const k = K(rows)
   const period = STEP_LEN * k
   // Height gained is steady on average, with the climb coming in bursts: the pitch is up to 1.9 times the average and never flat.
-  const rise = RISE * k * (x / cols + (0.95 * period * Math.sin((Math.PI * 2 * x) / period)) / (Math.PI * 2 * cols))
+  const rise =
+    RISE *
+    k *
+    (x / cols + (0.95 * period * Math.sin((Math.PI * 2 * x) / period)) / (Math.PI * 2 * cols))
   return groundRow(rows) - rise
 }
 
 /** How steep the slope is at x: rise over run, uphill positive. */
-const steepness = (cols: number, rows: number, x: number) => (ridgeY(cols, rows, x - 1) - ridgeY(cols, rows, x + 1)) / 2
+const steepness = (cols: number, rows: number, x: number) =>
+  (ridgeY(cols, rows, x - 1) - ridgeY(cols, rows, x + 1)) / 2
 
 type Pt = [number, number]
 
 /** The far ridge, behind the slope. */
 const farY = (rows: number, x: number, shift: number, lift: number) => {
   const k = K(rows)
-  return rows * lift + 5 * k * Math.sin((x / k) * 0.035 + shift) + 3 * k * Math.sin((x / k) * 0.09 + shift * 2.3)
+  return (
+    rows * lift +
+    5 * k * Math.sin((x / k) * 0.035 + shift) +
+    3 * k * Math.sin((x / k) * 0.09 + shift * 2.3)
+  )
 }
 
 /** Hikers on the line. */
@@ -80,7 +88,8 @@ function timeline(cols: number, rows: number) {
   const cum = new Float32Array(n + 1)
   for (let j = 0; j < n; j++) {
     const x = x0 + (j + 0.5) * step
-    cum[j + 1] = cum[j] + (step * (1 + 4 * Math.max(0, steepness(cols, rows, x)))) / (TRAIL_SPEED * k)
+    cum[j + 1] =
+      cum[j] + (step * (1 + 4 * Math.max(0, steepness(cols, rows, x)))) / (TRAIL_SPEED * k)
   }
   const made = { x0, step, cum }
   timelines.set(key, made)
@@ -134,7 +143,11 @@ export function gustAt(t: number, cols: number, rows: number): Gust | null {
     const g = GUSTS[index]
     const clock = frac(t / cycle - g.at) * cycle
     if (clock < g.dur + GUST_TAIL) {
-      return { index, clock, strength: smooth(0, 0.6, clock) * (1 - smooth(g.dur - 1.4, g.dur, clock)) }
+      return {
+        index,
+        clock,
+        strength: smooth(0, 0.6, clock) * (1 - smooth(g.dur - 1.4, g.dur, clock)),
+      }
     }
   }
   return null
@@ -153,7 +166,8 @@ function windTotal(cols: number, rows: number) {
   const n = Math.ceil(cycle / 0.05)
   const dt = cycle / n
   const cum = new Float32Array(n + 1)
-  for (let j = 0; j < n; j++) cum[j + 1] = cum[j] + (gustAt((j + 0.5) * dt, cols, rows)?.strength ?? 0) * dt
+  for (let j = 0; j < n; j++)
+    cum[j + 1] = cum[j] + (gustAt((j + 0.5) * dt, cols, rows)?.strength ?? 0) * dt
   const made = { dt, cum }
   windTotals.set(key, made)
   return made
@@ -313,7 +327,15 @@ function hiker(buf: Float32Array, cols: number, rows: number, h: Hiker) {
       end = [hand[0] + dx * m, hand[1] + dy * m]
       if (end[1] >= ridgeY(cols, rows, end[0])) break
     }
-    stroke(buf, cols, rows, [hand[0] - dx * 1.5 * s, hand[1] - dy * 1.5 * s], end, 0.5 * s, v * 0.85)
+    stroke(
+      buf,
+      cols,
+      rows,
+      [hand[0] - dx * 1.5 * s, hand[1] - dy * 1.5 * s],
+      end,
+      0.5 * s,
+      v * 0.85,
+    )
   }
   line(h.hip, h.shoulder, 2.6, 1)
 
@@ -326,12 +348,27 @@ function hiker(buf: Float32Array, cols: number, rows: number, h: Hiker) {
   for (let a = -3.3; a <= 3.3; a += 0.4) {
     const half = 2.1 * Math.sqrt(1 - (a / 3.3) ** 2)
     for (let c = -half; c <= half; c += 0.4) {
-      plot(buf, cols, rows, pack[0] + (sx * a - Math.cos(lean) * c * 0.5) * s, pack[1] + (sy * a - Math.sin(lean) * c * 0.5) * s, 1)
+      plot(
+        buf,
+        cols,
+        rows,
+        pack[0] + (sx * a - Math.cos(lean) * c * 0.5) * s,
+        pack[1] + (sy * a - Math.sin(lean) * c * 0.5) * s,
+        1,
+      )
     }
   }
   // Head and a cap with its brim out front.
   stroke(buf, cols, rows, h.head, h.head, 2 * HEAD_R * s, 1)
-  stroke(buf, cols, rows, [h.head[0] - 0.4 * s, h.head[1] - 1.2 * s], [h.head[0] + 2.8 * s, h.head[1] - 0.9 * s], 0.9 * s, 1)
+  stroke(
+    buf,
+    cols,
+    rows,
+    [h.head[0] - 0.4 * s, h.head[1] - 1.2 * s],
+    [h.head[0] + 2.8 * s, h.head[1] - 0.9 * s],
+    0.9 * s,
+    1,
+  )
 }
 
 /** The slope: a rising surface with a gradient under it, and gravel scattered along it. */
@@ -342,7 +379,8 @@ export function groundField(cols: number, rows: number): Float32Array {
   for (const [shift, lift, v] of [[1.3, 0.3, 0.035]] as const) {
     for (let x = 0; x < cols; x++) {
       const top = farY(rows, x, shift, lift)
-      for (let y = Math.max(0, Math.round(top)); y < rows; y++) plot(buf, cols, rows, x, y, y === Math.round(top) ? v + 0.045 : v)
+      for (let y = Math.max(0, Math.round(top)); y < rows; y++)
+        plot(buf, cols, rows, x, y, y === Math.round(top) ? v + 0.045 : v)
     }
   }
   for (let x = 0; x < cols; x++) {
@@ -385,14 +423,24 @@ function clouds(buf: Float32Array, cols: number, rows: number, t: number) {
 }
 
 /** A leaf: a small pointed oval growing out from its stem along its angle (y up). */
-function leafShape(buf: Float32Array, cols: number, rows: number, x: number, y: number, angle: number, size: number, v: number) {
+function leafShape(
+  buf: Float32Array,
+  cols: number,
+  rows: number,
+  x: number,
+  y: number,
+  angle: number,
+  size: number,
+  v: number,
+) {
   const ca = Math.cos(angle)
   const sa = Math.sin(angle)
   const mx = x + ca * size * 0.5
   const my = y - sa * size * 0.5
   for (let a = -size / 2; a <= size / 2; a += 0.35) {
     const half = size * 0.32 * Math.sqrt(Math.max(0, 1 - ((2 * a) / size) ** 2))
-    for (let c = -half; c <= half; c += 0.35) plot(buf, cols, rows, mx + a * ca - c * sa, my - a * sa - c * ca, v)
+    for (let c = -half; c <= half; c += 0.35)
+      plot(buf, cols, rows, mx + a * ca - c * sa, my - a * sa - c * ca, v)
   }
 }
 
@@ -405,10 +453,20 @@ function breeze(buf: Float32Array, cols: number, rows: number, t: number) {
     const h = (n: number) => hash(i * 3.17 + n, n * 7.3 + 1.1)
     // A whole number of falls per lap, so every leaf is back where it started.
     const q = frac((t * (2 + (i % 2))) / cycle + h(1))
-    const x = h(2) * (cols + 30 * k) - q * (8 + 14 * h(3)) * k + Math.sin(q * 16 + h(4) * 6) * 2.6 * k
+    const x =
+      h(2) * (cols + 30 * k) - q * (8 + 14 * h(3)) * k + Math.sin(q * 16 + h(4) * 6) * 2.6 * k
     const y = lerp(-2 * k, ridgeY(cols, rows, x) - 1, q ** 1.2)
     const fade = q < 0.05 ? q / 0.05 : q > 0.9 ? (1 - q) / 0.1 : 1
-    leafShape(buf, cols, rows, x, y, Math.sin(q * 16 + h(4) * 6) * 1.1 + h(5) * 3, 2.6 * k, 0.9 * fade)
+    leafShape(
+      buf,
+      cols,
+      rows,
+      x,
+      y,
+      Math.sin(q * 16 + h(4) * 6) * 1.1 + h(5) * 3,
+      2.6 * k,
+      0.9 * fade,
+    )
   }
 }
 
@@ -434,7 +492,10 @@ export function burstLeafAt(j: number, t: number, cols: number, rows: number): L
   if (age < 0) return null
   const x = cols + 8 * k - age * (55 + 55 * h(2)) * k
   if (x < -6 * k) return null
-  const y = lerp(2, ridgeY(cols, rows, x) - 1.5, 0.12 + 0.8 * h(3)) + Math.sin(age * (5 + 4 * h(4)) + h(5) * 6) * 3.5 * k - age * 1.2 * k
+  const y =
+    lerp(2, ridgeY(cols, rows, x) - 1.5, 0.12 + 0.8 * h(3)) +
+    Math.sin(age * (5 + 4 * h(4)) + h(5) * 6) * 3.5 * k -
+    age * 1.2 * k
   if (y < 0) return null
   return { x, y, angle: age * (6 + 6 * h(6)) }
 }
@@ -456,18 +517,37 @@ function windLines(buf: Float32Array, cols: number, rows: number, gust: Gust) {
     for (let d = 0; d <= len; d += 0.5) {
       const dash = Math.floor(d * 0.5) % 5 === 4
       if (dash) continue
-      plot(buf, cols, rows, head + d, y0 + Math.sin(d * 0.22 + i) * 1.1 * k, (0.95 - 0.5 * (d / len)) * fade)
+      plot(
+        buf,
+        cols,
+        rows,
+        head + d,
+        y0 + Math.sin(d * 0.22 + i) * 1.1 * k,
+        (0.95 - 0.5 * (d / len)) * fade,
+      )
     }
     // The curl at its head: a circle drawn up and round from where the line ends.
     const r = (1.2 + 0.8 * h(5)) * k
     for (let a = 0; a <= Math.PI * 1.6; a += 0.18) {
-      plot(buf, cols, rows, head - Math.sin(a) * r * (1 - a * 0.12), y0 - r + Math.cos(a) * r * (1 - a * 0.12), 0.95 * fade)
+      plot(
+        buf,
+        cols,
+        rows,
+        head - Math.sin(a) * r * (1 - a * 0.12),
+        y0 - r + Math.cos(a) * r * (1 - a * 0.12),
+        0.95 * fade,
+      )
     }
   }
 }
 
 /** One frame: faint sky, then the slope, then breeze and wind, then the hikers. Values are 0..1 per cell. */
-export function compose(cols: number, rows: number, t: number, ground?: Float32Array): Float32Array {
+export function compose(
+  cols: number,
+  rows: number,
+  t: number,
+  ground?: Float32Array,
+): Float32Array {
   const buf = new Float32Array(cols * rows)
   clouds(buf, cols, rows, t)
   const base = ground ?? groundField(cols, rows)

@@ -18,7 +18,14 @@ const K = (rows: number) => rows / 48
  * while the other goes down) and `hump` (a crest in the middle) are in rows at 48. `base` is where
  * the water rests, as a fraction of the band.
  */
-export const SLOSH = { period: 9, tilt: 7, hump: 2.5, humpRatio: 1.83, ripple: 0.35, base: 0.66 } as const
+export const SLOSH = {
+  period: 9,
+  tilt: 7,
+  hump: 2.5,
+  humpRatio: 1.83,
+  ripple: 0.35,
+  base: 0.66,
+} as const
 
 const OMEGA = (2 * Math.PI) / SLOSH.period
 
@@ -62,7 +69,8 @@ export function boatAt(cols: number, rows: number, t: number): Boat {
   const x = cols - (HULL.right + MOORING) * k
   const y = interfaceAt(x, t, cols, rows)
   const reach = 8 * k
-  const slope = (interfaceAt(x + reach, t, cols, rows) - interfaceAt(x - reach, t, cols, rows)) / (2 * reach)
+  const slope =
+    (interfaceAt(x + reach, t, cols, rows) - interfaceAt(x - reach, t, cols, rows)) / (2 * reach)
   return { x, y, tilt: -Math.atan(slope) * 0.7 }
 }
 
@@ -81,7 +89,15 @@ export const BITE = { every: 14, lasts: 0.14 } as const
  * tug of war, the fish yanked out and flung high into the sky, the reel in to his hand, holding
  * it up and dropping it in the crate, and the recast that sends the float back out.
  */
-export const CATCH = { every: 38, start: 24, fight: 5, fly: 2.5, reel: 2, hold: 2, recast: 2.5 } as const
+export const CATCH = {
+  every: 38,
+  start: 24,
+  fight: 5,
+  fly: 2.5,
+  reel: 2,
+  hold: 2,
+  recast: 2.5,
+} as const
 
 /** How many times the fish and the fisherman pull against each other during the fight. */
 export const TUGS = 3
@@ -190,8 +206,15 @@ export function fishingAt(cols: number, rows: number, t: number): Fishing {
         ? 2.5 * bite
         : 0
   const pull =
-    stage === 'fight' ? (0.6 + 0.4 * Math.abs(tug)) * (1 - yank * 0.5) : stage === 'fly' ? 0.5 * (1 - e) : stage === 'wait' ? bite : 0
-  const lean = stage === 'fight' ? Math.max(0.25, Math.max(0, -tug), yank) : stage === 'fly' ? 1 - e : 0
+    stage === 'fight'
+      ? (0.6 + 0.4 * Math.abs(tug)) * (1 - yank * 0.5)
+      : stage === 'fly'
+        ? 0.5 * (1 - e)
+        : stage === 'wait'
+          ? bite
+          : 0
+  const lean =
+    stage === 'fight' ? Math.max(0.25, Math.max(0, -tug), yank) : stage === 'fly' ? 1 - e : 0
   const tipU = lerp(ROD.tip[0], ROD.lifted[0], lift)
   const tipV = lerp(ROD.tip[1], ROD.lifted[1], lift) - dip
   const [tipX, tipY] = onBoat(b, k, tipU, tipV)
@@ -203,12 +226,26 @@ export function fishingAt(cols: number, rows: number, t: number): Fishing {
   const restY = water(restX) - 0.6
 
   const base = { stage, tipU, tipV, tipX, tipY, pull, lean, fish: null, reach: null, splash: null }
-  const head = (f: Fish): [number, number] => [f.x + Math.cos(f.angle) * L * 0.5, f.y + Math.sin(f.angle) * L * 0.5]
+  const head = (f: Fish): [number, number] => [
+    f.x + Math.cos(f.angle) * L * 0.5,
+    f.y + Math.sin(f.angle) * L * 0.5,
+  ]
   // He grips it just ahead of the tail.
-  const grip = (f: Fish): [number, number] => [f.x - Math.cos(f.angle) * L * 0.4, f.y - Math.sin(f.angle) * L * 0.4]
+  const grip = (f: Fish): [number, number] => [
+    f.x - Math.cos(f.angle) * L * 0.4,
+    f.y - Math.sin(f.angle) * L * 0.4,
+  ]
   const hooked = (f: Fish, reach: [number, number] | null = null): Fishing => {
     const [mx, my] = head(f)
-    return { ...base, fish: f, reach, lineX: mx, lineY: my, floatX: lerp(tipX, mx, 0.55), floatY: lerp(tipY, my, 0.55) }
+    return {
+      ...base,
+      fish: f,
+      reach,
+      lineX: mx,
+      lineY: my,
+      floatX: lerp(tipX, mx, 0.55),
+      floatY: lerp(tipY, my, 0.55),
+    }
   }
   // The fish hanging straight down from the rod tip, mouth on the hook.
   const hang = (): [number, number] => [tipX, tipY + 1.5 * k + L * 0.5]
@@ -222,7 +259,13 @@ export function fishingAt(cols: number, rows: number, t: number): Fishing {
     const breach = Math.max(0, -Math.sin(q * Math.PI * 2 * TUGS)) ** 6 * (q > 0.2 ? 1 : 0)
     const y = water(x) + lerp(3 * k, -0.5 * k, breach)
     const facing = g > 0 ? Math.PI : 0
-    return { x, y, angle: facing + Math.sin(tt * 9) * (0.3 + breach * 0.5), under: breach < 0.5, wag: Math.sin(tt * (16 + breach * 8)) }
+    return {
+      x,
+      y,
+      angle: facing + Math.sin(tt * 9) * (0.3 + breach * 0.5),
+      under: breach < 0.5,
+      wag: Math.sin(tt * (16 + breach * 8)),
+    }
   }
 
   if (stage === 'fight') {
@@ -245,7 +288,10 @@ export function fishingAt(cols: number, rows: number, t: number): Fishing {
     const to = hang()
     const apex: [number, number] = [lerp(from[0], to[0], 0.4), 1.5 + 2 * K(rows)]
     // A quadratic curve through the apex at its middle.
-    const ctrl: [number, number] = [2 * apex[0] - (from[0] + to[0]) / 2, 2 * apex[1] - (from[1] + to[1]) / 2]
+    const ctrl: [number, number] = [
+      2 * apex[0] - (from[0] + to[0]) / 2,
+      2 * apex[1] - (from[1] + to[1]) / 2,
+    ]
     const at = (q: number): [number, number] => [
       (1 - q) ** 2 * from[0] + 2 * (1 - q) * q * ctrl[0] + q * q * to[0],
       (1 - q) ** 2 * from[1] + 2 * (1 - q) * q * ctrl[1] + q * q * to[1],
@@ -254,22 +300,43 @@ export function fishingAt(cols: number, rows: number, t: number): Fishing {
     // Two full spins on the way, settling mouth up as it lands on the line.
     const angle = lerp(-Math.PI / 2 - 4 * Math.PI, -Math.PI / 2, ease(Math.min(1, p * 1.1)))
     const fish: Fish = { x, y, angle, under: false, wag: Math.sin(t * 22) }
-    return { ...hooked(fish), splash: p < 0.6 ? { x: from[0], y: from[1], p: p / 0.6, size: 3.2 } : null }
+    return {
+      ...hooked(fish),
+      splash: p < 0.6 ? { x: from[0], y: from[1], p: p / 0.6, size: 3.2 } : null,
+    }
   }
   if (stage === 'reel') {
     const [hx, hy] = hang()
-    const fish: Fish = { x: lerp(hx, heldX, e), y: lerp(hy, heldY, e), angle: lerp(-Math.PI / 2, -Math.PI, e), under: false, wag: Math.sin(t * 14) }
+    const fish: Fish = {
+      x: lerp(hx, heldX, e),
+      y: lerp(hy, heldY, e),
+      angle: lerp(-Math.PI / 2, -Math.PI, e),
+      under: false,
+      wag: Math.sin(t * 14),
+    }
     return hooked(fish, e > 0.6 ? grip(fish) : null)
   }
   if (stage === 'hold') {
     const dangle = { lineX: tipX, lineY: tipY + 4 * k, floatX: tipX, floatY: tipY + 4 * k }
     if (p < 0.6) {
-      const fish: Fish = { x: heldX, y: heldY, angle: -Math.PI + Math.sin(t * 14) * 0.15, under: false, wag: Math.sin(t * 20) }
+      const fish: Fish = {
+        x: heldX,
+        y: heldY,
+        angle: -Math.PI + Math.sin(t * 14) * 0.15,
+        under: false,
+        wag: Math.sin(t * 20),
+      }
       return { ...base, ...dangle, fish, reach: grip(fish) }
     }
     const q = ease((p - 0.6) / 0.4)
     const [cx, cy] = onBoat(b, k, (CRATE.left + CRATE.right) / 2, CRATE.top - 1.5)
-    const fish: Fish = { x: lerp(heldX, cx, q), y: lerp(heldY, cy, q), angle: lerp(-Math.PI, (-3 * Math.PI) / 2, q), under: false, wag: Math.sin(t * 20) }
+    const fish: Fish = {
+      x: lerp(heldX, cx, q),
+      y: lerp(heldY, cy, q),
+      angle: lerp(-Math.PI, (-3 * Math.PI) / 2, q),
+      under: false,
+      wag: Math.sin(t * 20),
+    }
     return { ...base, ...dangle, fish: q < 0.85 ? fish : null, reach: q < 0.85 ? grip(fish) : null }
   }
   if (stage === 'recast') {
@@ -374,7 +441,16 @@ function put(buf: Float32Array, cols: number, rows: number, x: number, y: number
   buf[yi * cols + xi] = v
 }
 
-function line(buf: Float32Array, cols: number, rows: number, x0: number, y0: number, x1: number, y1: number, v: number) {
+function line(
+  buf: Float32Array,
+  cols: number,
+  rows: number,
+  x0: number,
+  y0: number,
+  x1: number,
+  y1: number,
+  v: number,
+) {
   const steps = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0) * 2))
   for (let n = 0; n <= steps; n++) {
     const u = n / steps
@@ -389,7 +465,8 @@ function sea(buf: Float32Array, cols: number, rows: number, t: number) {
     plot(buf, cols, rows, c, y, 0.95)
     plot(buf, cols, rows, c, y + 1, 0.55)
     const depth = Math.max(1, rows - y)
-    for (let r = Math.round(y) + 2; r < rows; r++) plot(buf, cols, rows, c, r, lerp(0.22, 0.4, (r - y) / depth))
+    for (let r = Math.round(y) + 2; r < rows; r++)
+      plot(buf, cols, rows, c, r, lerp(0.22, 0.4, (r - y) / depth))
   }
 }
 
@@ -405,7 +482,15 @@ function boat(buf: Float32Array, cols: number, rows: number, t: number) {
   }
   // A solid band from v0 to v1 whose ends run from [a0, b0] at v0 to [a1, b1] at v1.
   const step = 0.35 / k
-  const slab = (v0: number, v1: number, a0: number, b0: number, a1: number, b1: number, val: number) => {
+  const slab = (
+    v0: number,
+    v1: number,
+    a0: number,
+    b0: number,
+    a1: number,
+    b1: number,
+    val: number,
+  ) => {
     for (let v = v0; v <= v1 + 1e-6; v += step) {
       const w = (v - v0) / (v1 - v0)
       const end = lerp(b0, b1, w)
@@ -465,12 +550,16 @@ function boat(buf: Float32Array, cols: number, rows: number, t: number) {
 
   // The rod, bowing as the fish pulls, then the line down to the float or the hooked fish.
   const tip: [number, number] = [f.tipU, f.tipV]
-  const bend: [number, number] = [lerp(ROD.hand[0], tip[0], 0.5), lerp(ROD.hand[1], tip[1], 0.5) + 1.2 - 1.8 * f.pull]
+  const bend: [number, number] = [
+    lerp(ROD.hand[0], tip[0], 0.5),
+    lerp(ROD.hand[1], tip[1], 0.5) + 1.2 - 1.8 * f.pull,
+  ]
   const n = 24
   for (let i = 0; i < n; i++) {
     const a = i / n
     const c = (i + 1) / n
-    const q = (s: number, i0: number) => (1 - s) ** 2 * ROD.hand[i0] + 2 * (1 - s) * s * bend[i0] + s * s * tip[i0]
+    const q = (s: number, i0: number) =>
+      (1 - s) ** 2 * ROD.hand[i0] + 2 * (1 - s) * s * bend[i0] + s * s * tip[i0]
     seg(q(a, 0), q(a, 1), q(c, 0), q(c, 1), lerp(0.9, 0.6, a))
   }
   seg(ROD.butt[0], ROD.butt[1], ROD.hand[0], ROD.hand[1], 0.9)
@@ -496,7 +585,10 @@ function fish(buf: Float32Array, cols: number, rows: number, f: Fish, k: number)
   // Keep the back on top whichever way it faces.
   const up = ca <= 0 ? 1 : -1
   // a: along the body toward the head, c: across it.
-  const P = (a: number, c: number): [number, number] => [f.x + a * ca - c * up * sa, f.y + a * sa + c * up * ca]
+  const P = (a: number, c: number): [number, number] => [
+    f.x + a * ca - c * up * sa,
+    f.y + a * sa + c * up * ca,
+  ]
   const val = f.under ? 0.6 : 0.85
   for (let a = -L / 2; a <= L / 2; a += 0.4) {
     const s = (2 * a) / L
@@ -555,7 +647,12 @@ export function groundField(cols: number, rows: number): Float32Array {
 }
 
 /** One frame: the sea, the boat with the fisherman, then any gulls passing over. Values are 0..1 per cell. */
-export function compose(cols: number, rows: number, t: number, ground?: Float32Array): Float32Array {
+export function compose(
+  cols: number,
+  rows: number,
+  t: number,
+  ground?: Float32Array,
+): Float32Array {
   const buf = ground ? Float32Array.from(ground) : groundField(cols, rows)
   sea(buf, cols, rows, t)
   boat(buf, cols, rows, t)

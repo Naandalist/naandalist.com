@@ -1,14 +1,22 @@
-import { useEffect, type RefObject } from 'react'
-import { bayer4 } from '@/lib/bayer'
+import { type RefObject, useEffect } from 'react'
 import * as autumn from '@/lib/autumn'
 import * as babysBreath from '@/lib/babys-breath'
+import { bayer4 } from '@/lib/bayer'
 import * as city from '@/lib/city'
 import * as dandelion from '@/lib/dandelion'
 import * as fishing from '@/lib/fishing'
 import * as hike from '@/lib/hike'
 import * as skate from '@/lib/skate'
 
-const SCENES = { 'babys-breath': babysBreath, city, dandelion, fishing, autumn, hike, skate } as const
+const SCENES = {
+  'babys-breath': babysBreath,
+  city,
+  dandelion,
+  fishing,
+  autumn,
+  hike,
+  skate,
+} as const
 export type Scene = keyof typeof SCENES
 
 interface Options {
@@ -34,7 +42,17 @@ interface Options {
  * starts after the page has loaded and the browser is idle. It stops offscreen,
  * on hidden tabs, and for reduced motion.
  */
-export function useBabysBreath(canvasRef: RefObject<HTMLCanvasElement | null>, { cell = 3, frameInterval = 40, still = 2.4, animate = true, perspective, scene = 'babys-breath' }: Options = {}) {
+export function useBabysBreath(
+  canvasRef: RefObject<HTMLCanvasElement | null>,
+  {
+    cell = 3,
+    frameInterval = 40,
+    still = 2.4,
+    animate = true,
+    perspective,
+    scene = 'babys-breath',
+  }: Options = {},
+) {
   const { compose, groundField } = SCENES[scene]
   useEffect(() => {
     const canvas = canvasRef.current
@@ -134,7 +152,11 @@ export function useBabysBreath(canvasRef: RefObject<HTMLCanvasElement | null>, {
       start()
     }
     const scheduleBegin = () => {
-      const idle = (window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback
+      const idle = (
+        window as Window & {
+          requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number
+        }
+      ).requestIdleCallback
       if (idle) idle(begin, { timeout: 1500 })
       else window.setTimeout(begin, 300)
     }

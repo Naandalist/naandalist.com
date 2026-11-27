@@ -15,12 +15,25 @@ const DAY_MS = 86_400_000
 export function sourcesFor(pathname: string): string[] {
   const path = pathname.replace(/\/+$/, '') || '/'
   const post = path.match(/^\/blog\/([^/]+)$/)
-  if (path === '/') return [`${CONTENT}/authors/naandalist.md`, `${PAGES}/index.astro`, `${CONTENT}/blog`, `${CONTENT}/projects`, `${CONTENT}/npmjs`]
-  if (path === '/about') return [`${CONTENT}/authors/naandalist.md`, `${PAGES}/about.astro`, `${CONTENT}/work`]
+  if (path === '/')
+    return [
+      `${CONTENT}/authors/naandalist.md`,
+      `${PAGES}/index.astro`,
+      `${CONTENT}/blog`,
+      `${CONTENT}/projects`,
+      `${CONTENT}/npmjs`,
+    ]
+  if (path === '/about')
+    return [`${CONTENT}/authors/naandalist.md`, `${PAGES}/about.astro`, `${CONTENT}/work`]
   if (path === '/chat') return [`${PAGES}/chat.astro`]
   if (path === '/contact') return [`${PAGES}/contact.astro`, `${CONTENT}/authors/naandalist.md`]
   if (path === '/privacy' || path === '/terms') return [`${PAGES}${path}.md`]
-  if (post && !/^\d+$/.test(post[1])) return [`${CONTENT}/blog/${post[1]}`, `${CONTENT}/blog/${post[1]}.md`, `${CONTENT}/blog/${post[1]}.mdx`]
+  if (post && !/^\d+$/.test(post[1]))
+    return [
+      `${CONTENT}/blog/${post[1]}`,
+      `${CONTENT}/blog/${post[1]}.md`,
+      `${CONTENT}/blog/${post[1]}.mdx`,
+    ]
   if (path.startsWith('/blog') || path.startsWith('/tags')) return [`${CONTENT}/blog`]
   if (path.startsWith('/authors')) return [`${CONTENT}/authors`]
   const pkg = path.match(/^\/npmjs\/([^/]+)$/)
@@ -33,7 +46,11 @@ export function sourcesFor(pathname: string): string[] {
 
 const git = (args: string[], timeout?: number): string => {
   try {
-    return execFileSync('git', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], timeout }).trim()
+    return execFileSync('git', args, {
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+      timeout,
+    }).trim()
   } catch {
     return ''
   }
@@ -61,10 +78,16 @@ export function gitDate(files: string[]): Date | undefined {
 
 /** `updated` or `date` from a post's frontmatter, for builds without full git history. */
 export function frontmatterDate(files: string[]): Date | undefined {
-  const file = files.find((f) => /\.mdx?$/.test(f) && existsSync(f)) ?? files.map((f) => `${f}/index.mdx`).concat(files.map((f) => `${f}/index.md`)).find((f) => existsSync(f))
+  const file =
+    files.find((f) => /\.mdx?$/.test(f) && existsSync(f)) ??
+    files
+      .map((f) => `${f}/index.mdx`)
+      .concat(files.map((f) => `${f}/index.md`))
+      .find((f) => existsSync(f))
   if (!file) return undefined
   const head = readFileSync(file, 'utf8').split(/^---\s*$/m)[1] ?? ''
-  const value = head.match(/^updated:\s*['"]?([^'"\n]+)/m)?.[1] ?? head.match(/^date:\s*['"]?([^'"\n]+)/m)?.[1]
+  const value =
+    head.match(/^updated:\s*['"]?([^'"\n]+)/m)?.[1] ?? head.match(/^date:\s*['"]?([^'"\n]+)/m)?.[1]
   const d = value ? new Date(value.trim()) : undefined
   return d && !Number.isNaN(d.valueOf()) ? d : undefined
 }
@@ -93,13 +116,16 @@ export function fallbackDate(pathname: string): Date | undefined {
   const post = path.match(/^\/blog\/([^/]+)$/)
   if (post && !/^\d+$/.test(post[1])) return frontmatterDate(sources)
   if (path === '/') {
-    const dates = [newestIn(`${CONTENT}/blog`), newestIn(`${CONTENT}/projects`), newestIn(`${CONTENT}/npmjs`)].filter(
-      (d): d is Date => d !== undefined,
-    )
+    const dates = [
+      newestIn(`${CONTENT}/blog`),
+      newestIn(`${CONTENT}/projects`),
+      newestIn(`${CONTENT}/npmjs`),
+    ].filter((d): d is Date => d !== undefined)
     return dates.length ? new Date(Math.max(...dates.map((d) => d.valueOf()))) : undefined
   }
   if (path.startsWith('/blog') || path.startsWith('/tags')) return newestPostDate()
-  if (path.match(/^\/projects\/[^/]+$/) || path.match(/^\/npmjs\/[^/]+$/)) return frontmatterDate(sources)
+  if (path.match(/^\/projects\/[^/]+$/) || path.match(/^\/npmjs\/[^/]+$/))
+    return frontmatterDate(sources)
   if (path === '/npmjs') return newestIn(`${CONTENT}/npmjs`)
   return undefined
 }

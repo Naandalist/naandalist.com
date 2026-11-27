@@ -38,7 +38,10 @@ export interface Block {
 }
 
 /** The course: cones to hop, a ledge to grind, a kicker to launch off, and a pit to clear. */
-export function blocks(cols: number, rows: number): { cones: Block; rail: Block; kicker: Block; pit: Block } {
+export function blocks(
+  cols: number,
+  rows: number,
+): { cones: Block; rail: Block; kicker: Block; pit: Block } {
   const k = K(rows)
   const kicker = { x: cols * 0.62, w: 16 * k, h: 7 * k }
   return {
@@ -197,10 +200,18 @@ export function rigOf(fig: Figure, rows: number): Rig {
   const sn = Math.sin(fig.pitch)
   const fc = Math.cos(fig.flip)
   // A point in the board's own frame (x forward, y down), turned by its pitch.
-  const onBoard = (lx: number, ly: number): Pt => [fig.x + lx * s * c + ly * s * sn, fig.y - lx * s * sn + ly * s * c]
+  const onBoard = (lx: number, ly: number): Pt => [
+    fig.x + lx * s * c + ly * s * sn,
+    fig.y - lx * s * sn + ly * s * c,
+  ]
   // A shove-it turns the board about a vertical axis: its length foreshortens.
   const sh = Math.cos(fig.shuv)
-  const deck = [onBoard(-6 * sh, -1.3 * fc), onBoard(-5 * sh, 0), onBoard(5 * sh, 0), onBoard(6 * sh, -1.3 * fc)]
+  const deck = [
+    onBoard(-6 * sh, -1.3 * fc),
+    onBoard(-5 * sh, 0),
+    onBoard(5 * sh, 0),
+    onBoard(6 * sh, -1.3 * fc),
+  ]
   const wheels = [onBoard(-TRUCK_X * sh, TRUCK_Y * fc), onBoard(TRUCK_X * sh, TRUCK_Y * fc)]
 
   // The body turns about its own spine: its width squashes as it comes round.
@@ -208,14 +219,20 @@ export function rigOf(fig: Figure, rows: number): Rig {
   const hip: Pt = [fig.x + fig.hipDx * s, fig.y - fig.hipH * s]
   const up: Pt = [Math.sin(fig.lean), -Math.cos(fig.lean)]
   const shoulder: Pt = [hip[0] + up[0] * TORSO * s * cx, hip[1] + up[1] * TORSO * s]
-  const head: Pt = [hip[0] + up[0] * (TORSO + NECK + HEAD_R) * s * cx, hip[1] + up[1] * (TORSO + NECK + HEAD_R) * s]
+  const head: Pt = [
+    hip[0] + up[0] * (TORSO + NECK + HEAD_R) * s * cx,
+    hip[1] + up[1] * (TORSO + NECK + HEAD_R) * s,
+  ]
 
   const feet = [onBoard(-3, -0.7 - fig.lift), onBoard(3.2, -0.7 - fig.lift)]
   const knees = feet.map((f) => bend(hip, f, LIMB1 * s, LIMB2 * s, FORWARD))
 
   const grab = onBoard(0, 0.5)
   const farCx = Math.cos(fig.spin + 0.6)
-  const targets: Pt[] = fig.hands.map(([hx, hy], i) => [shoulder[0] + hx * s * (i === 0 ? cx : farCx), shoulder[1] + hy * s])
+  const targets: Pt[] = fig.hands.map(([hx, hy], i) => [
+    shoulder[0] + hx * s * (i === 0 ? cx : farCx),
+    shoulder[1] + hy * s,
+  ])
   targets[0] = [lerp(targets[0][0], grab[0], fig.grab), lerp(targets[0][1], grab[1], fig.grab)]
   const elbows = targets.map((t) => bend(shoulder, t, ARM1 * s, ARM2 * s, DOWNWARD))
   const hands = targets.map((t, i) => {
@@ -273,7 +290,9 @@ export function figureAt(t: number, cols: number, rows: number): Figure | null {
       break
     case 'shuvit': {
       // A pop and a half-turn of the board under the feet, which stay still, over the cones.
-      fig.pitch = 0.4 * Math.sin(Math.PI * clamp01(p / 0.35)) - 0.1 * Math.sin(Math.PI * clamp01((p - 0.35) / 0.55))
+      fig.pitch =
+        0.4 * Math.sin(Math.PI * clamp01(p / 0.35)) -
+        0.1 * Math.sin(Math.PI * clamp01((p - 0.35) / 0.55))
       fig.shuv = Math.PI * smooth(0.2, 0.8, p)
       fig.hipH = lerp(6.4, 5.4, env)
       fig.lift = 1.4 * env
@@ -287,7 +306,9 @@ export function figureAt(t: number, cols: number, rows: number): Figure | null {
     }
     case 'ollie': {
       // The tail pops, the nose lifts, the board levels out over the rail, and lands flat on it.
-      fig.pitch = 0.55 * Math.sin(Math.PI * clamp01(p / 0.4)) - 0.2 * Math.sin(Math.PI * clamp01((p - 0.4) / 0.5))
+      fig.pitch =
+        0.55 * Math.sin(Math.PI * clamp01(p / 0.4)) -
+        0.2 * Math.sin(Math.PI * clamp01((p - 0.4) / 0.5))
       fig.hipH = lerp(6.4, 5.2, env)
       fig.lift = 0.6 * env
       fig.lean = 0.1
@@ -427,7 +448,8 @@ function speedLines(buf: Float32Array, cols: number, rows: number, fig: Figure, 
     const len = (5 + 9 * h(1)) * s
     const y = fig.y - 7 * s + i * 2.6 * s
     const head = fig.x - (8 + 3 * h(2)) * s
-    for (let x = head - len; x <= head; x += 0.5) plot(buf, cols, rows, x, y, 0.2 + 0.4 * ((x - head + len) / len))
+    for (let x = head - len; x <= head; x += 0.5)
+      plot(buf, cols, rows, x, y, 0.2 + 0.4 * ((x - head + len) / len))
   }
 }
 
@@ -480,7 +502,8 @@ export function groundField(cols: number, rows: number): Float32Array {
     for (let y = Math.round(g); y < rows; y++) plot(buf, cols, rows, x, y, 0.9)
   }
   for (let x = Math.round(pit.x) + 1; x < Math.round(pit.x + pit.w); x++) {
-    for (let y = Math.round(g) + 1; y < rows; y++) plot(buf, cols, rows, x, y, 0.3 + 0.2 * ((y - g) / (rows - g)))
+    for (let y = Math.round(g) + 1; y < rows; y++)
+      plot(buf, cols, rows, x, y, 0.3 + 0.2 * ((y - g) / (rows - g)))
   }
   // Cones: three little triangles in a row, each with a pale stripe.
   const k = K(rows)
@@ -515,7 +538,12 @@ export function groundField(cols: number, rows: number): Float32Array {
 }
 
 /** One frame: the course, speed lines, dust, sparks, the ghosts of a big trick, then the skater. Values are 0..1 per cell. */
-export function compose(cols: number, rows: number, t: number, ground?: Float32Array): Float32Array {
+export function compose(
+  cols: number,
+  rows: number,
+  t: number,
+  ground?: Float32Array,
+): Float32Array {
   const buf = ground ? Float32Array.from(ground) : groundField(cols, rows)
   const { list, cycle } = beats(cols, rows)
   const tc = ((t % cycle) + cycle) % cycle

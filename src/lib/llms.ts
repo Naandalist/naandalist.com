@@ -47,7 +47,10 @@ export function llmsTxt(i: LlmsInput): string {
   )
   if (i.posts.length) {
     out.push('## Blog')
-    for (const p of i.posts) out.push(`- [${p.title}](${abs(i.site, `/blog/${p.id}/`)}): ${plainText(p.description)} (${day(p.date)})`)
+    for (const p of i.posts)
+      out.push(
+        `- [${p.title}](${abs(i.site, `/blog/${p.id}/`)}): ${plainText(p.description)} (${day(p.date)})`,
+      )
     out.push('')
   }
   if (i.projects.length) {
@@ -55,12 +58,23 @@ export function llmsTxt(i: LlmsInput): string {
     for (const p of i.projects) out.push(`- [${p.name}](${p.url}): ${plainText(p.description)}`)
     out.push('')
   }
-  out.push('## Links', ...i.links.map((l) => `- [${l.label}](${l.url})`), '', '## Optional', `- [Full text of this site](${abs(i.site, '/llms-full.txt')}): About page and every blog post in one file.`, '')
+  out.push(
+    '## Links',
+    ...i.links.map((l) => `- [${l.label}](${l.url})`),
+    '',
+    '## Optional',
+    `- [Full text of this site](${abs(i.site, '/llms-full.txt')}): About page and every blog post in one file.`,
+    '',
+  )
   return out.join('\n')
 }
 
 /** MDX posts can start with import lines. They mean nothing outside the build, so drop them. */
-export const stripMdx = (body: string) => body.replace(/^import\s.+$/gm, '').replace(/\n{3,}/g, '\n\n').trim()
+export const stripMdx = (body: string) =>
+  body
+    .replace(/^import\s.+$/gm, '')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim()
 
 export function llmsFullTxt(i: LlmsInput): string {
   const out = [`# ${i.name}`, '', `> ${plainText(i.summary)}`, '']
@@ -70,7 +84,13 @@ export function llmsFullTxt(i: LlmsInput): string {
     if (i.aboutBuild) out.push(i.aboutBuild, '')
   }
   for (const p of i.posts) {
-    out.push(`## ${p.title}`, '', `URL: ${abs(i.site, `/blog/${p.id}/`)}`, `Published: ${day(p.date)}`, '')
+    out.push(
+      `## ${p.title}`,
+      '',
+      `URL: ${abs(i.site, `/blog/${p.id}/`)}`,
+      `Published: ${day(p.date)}`,
+      '',
+    )
     if (p.body) out.push(stripMdx(p.body), '')
   }
   return out.join('\n')

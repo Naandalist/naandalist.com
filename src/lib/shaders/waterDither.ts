@@ -4,7 +4,7 @@ void main() {
   vec2 p = vec2(float((gl_VertexID << 1) & 2), float(gl_VertexID & 2));
   gl_Position = vec4(p * 2.0 - 1.0, 0.0, 1.0);
 }
-`;
+`
 
 // Fragment: the photo's alpha is the water shape and its darkness sets dot
 // density. Bayer 4x4 turns density into dots. The photo is scaled so its water
@@ -119,4 +119,4 @@ void main() {
 
   fragColor = vec4(u_ink * ink, ink);   // premultiplied
 }
-`;
+`

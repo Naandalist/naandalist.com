@@ -5,12 +5,26 @@
  */
 
 /** Crawlers whose job is to gather training data. Search and retrieval bots are not in this list. */
-export const TRAINING_BOTS = ['GPTBot', 'ClaudeBot', 'Google-Extended', 'CCBot', 'Applebot-Extended', 'Bytespider', 'meta-externalagent'] as const
+export const TRAINING_BOTS = [
+  'GPTBot',
+  'ClaudeBot',
+  'Google-Extended',
+  'CCBot',
+  'Applebot-Extended',
+  'Bytespider',
+  'meta-externalagent',
+] as const
 
 /** Paths no crawler needs. The API only serves the page's own widgets. */
 export const PRIVATE_PATHS = ['/api/'] as const
 
-export function robotsTxt({ sitemapUrl, llmsUrl }: { sitemapUrl: string; llmsUrl?: string }): string {
+export function robotsTxt({
+  sitemapUrl,
+  llmsUrl,
+}: {
+  sitemapUrl: string
+  llmsUrl?: string
+}): string {
   const lines = ['User-agent: *', 'Allow: /', ...PRIVATE_PATHS.map((p) => `Disallow: ${p}`), '']
   for (const bot of TRAINING_BOTS) lines.push(`User-agent: ${bot}`, 'Disallow: /', '')
   lines.push(`Sitemap: ${sitemapUrl}`)

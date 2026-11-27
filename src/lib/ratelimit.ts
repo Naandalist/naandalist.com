@@ -106,7 +106,7 @@ export function checkRateLimit(request: Request): RateLimitResult {
     if (parsed && parsed.date === today) {
       count = parsed.count
     }
-    // If signature invalid or date changed, start fresh 
+    // If signature invalid or date changed, start fresh
   }
 
   // Check if already at limit before incrementing

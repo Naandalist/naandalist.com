@@ -69,7 +69,11 @@ export function stormAt(t: number): number {
 export function swayAt(t: number): number {
   const g = gustAt(t)
   const storm = stormAt(t)
-  return g * (1.6 + 2.2 * Math.sin(t * 2.4)) + storm * (6 + 1.2 * Math.sin(t * 6.5)) + 0.15 * Math.sin(t * 0.8)
+  return (
+    g * (1.6 + 2.2 * Math.sin(t * 2.4)) +
+    storm * (6 + 1.2 * Math.sin(t * 6.5)) +
+    0.15 * Math.sin(t * 0.8)
+  )
 }
 
 export interface Segment {
@@ -102,7 +106,15 @@ function grow(): { segments: Segment[]; leaves: TreeLeaf[]; height: number; reac
     const v = [0.6, 0.72, 0.84, 0.95][Math.floor(hash(id, 4.4) * 4)]
     leaves.push({ x, y, angle, v })
   }
-  const branch = (x: number, y: number, angle: number, len: number, w: number, depth: number, id: number) => {
+  const branch = (
+    x: number,
+    y: number,
+    angle: number,
+    len: number,
+    w: number,
+    depth: number,
+    id: number,
+  ) => {
     const x1 = x + Math.cos(angle) * len
     const y1 = y + Math.sin(angle) * len
     segments.push({ x0: x, y0: y, x1, y1, w0: w, w1: w * 0.75 })
@@ -241,9 +253,21 @@ export function burstAt(j: number, t: number, cols: number, rows: number): Leaf 
   const land = (ground - sy) / drop
   if (s < land) {
     const y = sy + s * drop + Math.sin(s * 6 + h(5) * 6) * 1.5 * k
-    return { x: sx + s * speed, y: Math.min(ground, y), angle: s * (6 + 6 * h(6)), alpha: fade, landed: false }
+    return {
+      x: sx + s * speed,
+      y: Math.min(ground, y),
+      angle: s * (6 + 6 * h(6)),
+      alpha: fade,
+      landed: false,
+    }
   }
-  return { x: sx + land * speed + Math.min(s - land, 0.6) * speed * 0.3, y: ground, angle: 0, alpha: fade, landed: true }
+  return {
+    x: sx + land * speed + Math.min(s - land, 0.6) * speed * 0.3,
+    y: ground,
+    angle: 0,
+    alpha: fade,
+    landed: true,
+  }
 }
 
 /** The streaks of the strong wind rushing left to right across the sky. */
@@ -290,7 +314,14 @@ export function childAt(cols: number, rows: number, t: number): Child {
   const lean = Math.min(1, 0.15 + stormAt(t) * 0.85 + gustAt(t) * 0.3)
   // The hand bobs as the child works the string.
   const tug = Math.sin(t * 1.6) * 0.35 + Math.sin(t * 4.1) * 0.15 * lean
-  return { x, y, handX: x + (3.2 + lean * 0.6) * c, handY: y - (5.9 + tug * 0.6) * c, lean, scale: c }
+  return {
+    x,
+    y,
+    handX: x + (3.2 + lean * 0.6) * c,
+    handY: y - (5.9 + tug * 0.6) * c,
+    lean,
+    scale: c,
+  }
 }
 
 export interface Kite {
@@ -308,7 +339,10 @@ export function kiteAt(cols: number, rows: number, t: number): Kite {
   const storm = stormAt(t)
   const size = 5.5 * k
   const x = cols * (0.76 + 0.03 * Math.sin(t * 0.45) + 0.08 * storm) + Math.sin(t * 1.3) * 1.5 * k
-  const y = Math.max(size + 1.5, rows * 0.22 + Math.sin(t * 0.9) * 2 * k + Math.sin(t * 2.3) * 0.6 * k - storm * 2 * k)
+  const y = Math.max(
+    size + 1.5,
+    rows * 0.22 + Math.sin(t * 0.9) * 2 * k + Math.sin(t * 2.3) * 0.6 * k - storm * 2 * k,
+  )
   const angle = 0.3 + 0.15 * Math.sin(t * 1.3 + 0.5) + storm * (0.35 + 0.12 * Math.sin(t * 7))
   return { x: Math.min(cols - size - 2, x), y, angle, size }
 }
@@ -349,14 +383,24 @@ function stroke(
 }
 
 /** A leaf: a small pointed oval growing out from its stem along its angle (y up). */
-function leafShape(buf: Float32Array, cols: number, rows: number, x: number, y: number, angle: number, size: number, v: number) {
+function leafShape(
+  buf: Float32Array,
+  cols: number,
+  rows: number,
+  x: number,
+  y: number,
+  angle: number,
+  size: number,
+  v: number,
+) {
   const ca = Math.cos(angle)
   const sa = Math.sin(angle)
   const mx = x + ca * size * 0.5
   const my = y - sa * size * 0.5
   for (let a = -size / 2; a <= size / 2; a += 0.35) {
     const half = size * 0.32 * Math.sqrt(Math.max(0, 1 - ((2 * a) / size) ** 2))
-    for (let c = -half; c <= half; c += 0.35) plot(buf, cols, rows, mx + a * ca - c * sa, my - a * sa - c * ca, v)
+    for (let c = -half; c <= half; c += 0.35)
+      plot(buf, cols, rows, mx + a * ca - c * sa, my - a * sa - c * ca, v)
   }
 }
 
@@ -386,8 +430,12 @@ function child(buf: Float32Array, cols: number, rows: number, t: number) {
   const ch = childAt(cols, rows, t)
   const c = ch.scale
   // Local point (x right, y up) in cells, leaning toward the kite from the feet up.
-  const P = (x: number, y: number): [number, number] => [ch.x + (x + y * ch.lean * 0.12) * c, ch.y - y * c]
-  const line = (a: [number, number], b: [number, number], w: number, v: number) => stroke(buf, cols, rows, a[0], a[1], b[0], b[1], w * c, w * c, v)
+  const P = (x: number, y: number): [number, number] => [
+    ch.x + (x + y * ch.lean * 0.12) * c,
+    ch.y - y * c,
+  ]
+  const line = (a: [number, number], b: [number, number], w: number, v: number) =>
+    stroke(buf, cols, rows, a[0], a[1], b[0], b[1], w * c, w * c, v)
   const hip = P(0, 3.6)
   line(hip, P(-1.5, 0), 1, 0.92)
   line(hip, P(1.5, 0), 1, 0.92)
@@ -411,7 +459,10 @@ function kite(buf: Float32Array, cols: number, rows: number, t: number) {
   const ca = Math.cos(kt.angle)
   const sa = Math.sin(kt.angle)
   // Local point (u across, v up) on the kite, rotated by its tilt.
-  const P = (u: number, v: number): [number, number] => [kt.x + u * ca + v * sa, kt.y + u * sa - v * ca]
+  const P = (u: number, v: number): [number, number] => [
+    kt.x + u * ca + v * sa,
+    kt.y + u * sa - v * ca,
+  ]
   const h = kt.size
   const w = h * 0.72
   const top = P(0, h)
@@ -426,7 +477,8 @@ function kite(buf: Float32Array, cols: number, rows: number, t: number) {
       plot(buf, cols, rows, x, y, 0.3)
     }
   }
-  const edge = (a: [number, number], b: [number, number], v: number) => stroke(buf, cols, rows, a[0], a[1], b[0], b[1], 0.6, 0.6, v)
+  const edge = (a: [number, number], b: [number, number], v: number) =>
+    stroke(buf, cols, rows, a[0], a[1], b[0], b[1], 0.6, 0.6, v)
   edge(top, right, 0.95)
   edge(right, bottom, 0.95)
   edge(bottom, left, 0.95)
@@ -493,7 +545,12 @@ export function groundField(cols: number, rows: number): Float32Array {
 }
 
 /** One frame: the ground, any wind streaks, the tree, the child and the kite, then the leaves in the air. Values are 0..1 per cell. */
-export function compose(cols: number, rows: number, t: number, ground?: Float32Array): Float32Array {
+export function compose(
+  cols: number,
+  rows: number,
+  t: number,
+  ground?: Float32Array,
+): Float32Array {
   const buf = ground ? Float32Array.from(ground) : groundField(cols, rows)
   streaks(buf, cols, rows, t)
   tree(buf, cols, rows, t)

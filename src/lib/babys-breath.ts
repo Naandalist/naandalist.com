@@ -41,7 +41,11 @@ function valueNoise(x: number, y: number): number {
   const fy = y - yi
   const sx = fx * fx * (3 - 2 * fx)
   const sy = fy * fy * (3 - 2 * fy)
-  return lerp(lerp(hash(xi, yi), hash(xi + 1, yi), sx), lerp(hash(xi, yi + 1), hash(xi + 1, yi + 1), sx), sy)
+  return lerp(
+    lerp(hash(xi, yi), hash(xi + 1, yi), sx),
+    lerp(hash(xi, yi + 1), hash(xi + 1, yi + 1), sx),
+    sy,
+  )
 }
 
 export interface Seg {
@@ -97,7 +101,7 @@ function skeleton(cols: number, rows: number): Geometry {
     for (let k = 0; k < stems; k++) {
       const sid = pi * 100 + k
       // Lean of this stem from the vertical, spread evenly to both sides.
-      const lean = ((k / (stems - 1)) - 0.5) * 1.3 + (hash(sid, 1.1) - 0.5) * 0.25
+      const lean = (k / (stems - 1) - 0.5) * 1.3 + (hash(sid, 1.1) - 0.5) * 0.25
       const reach = height * (0.72 + hash(sid, 2.2) * 0.28)
       let x = baseX + (hash(sid, 3.3) - 0.5) * 2
       let y = rows - 1
@@ -186,7 +190,8 @@ export function groundField(cols: number, rows: number): Float32Array {
   for (let r = 0; r < rows; r++) {
     const base = smoothstep(0.84, 1, r / rows)
     if (base === 0) continue
-    for (let c = 0; c < cols; c++) f[r * cols + c] = base * (0.15 + 0.25 * valueNoise(c * 0.35, r * 0.5))
+    for (let c = 0; c < cols; c++)
+      f[r * cols + c] = base * (0.15 + 0.25 * valueNoise(c * 0.35, r * 0.5))
   }
   return f
 }
@@ -213,12 +218,23 @@ function line(buf: Float32Array, cols: number, rows: number, s: Seg) {
 function flower(buf: Float32Array, cols: number, rows: number, f: Flower) {
   plot(buf, cols, rows, f.x, f.y, 1)
   if (f.size === 2) {
-    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) plot(buf, cols, rows, f.x + dx, f.y + dy, 0.85)
+    for (const [dx, dy] of [
+      [1, 0],
+      [-1, 0],
+      [0, 1],
+      [0, -1],
+    ])
+      plot(buf, cols, rows, f.x + dx, f.y + dy, 0.85)
   }
 }
 
 /** One frame: ground, then stems, then flowers, then the petals in the air. Values are 0..1 per cell. */
-export function compose(cols: number, rows: number, t: number, ground?: Float32Array): Float32Array {
+export function compose(
+  cols: number,
+  rows: number,
+  t: number,
+  ground?: Float32Array,
+): Float32Array {
   const buf = ground ? Float32Array.from(ground) : groundField(cols, rows)
   const g = plantGeometry(cols, rows, t)
   for (const s of g.segs) line(buf, cols, rows, s)
@@ -230,7 +246,8 @@ export function compose(cols: number, rows: number, t: number, ground?: Float32A
     plot(buf, cols, rows, p.x - 1, p.y, p.alpha * 0.6)
     plot(buf, cols, rows, p.x - 2, p.y, p.alpha * 0.3)
     // Some petals tumble: a second cell flips above and below the head.
-    if (hash(i, 5.5) > 0.5) plot(buf, cols, rows, p.x - 1, p.y + (Math.sin(t * 4 + i) > 0 ? -1 : 1), p.alpha * 0.55)
+    if (hash(i, 5.5) > 0.5)
+      plot(buf, cols, rows, p.x - 1, p.y + (Math.sin(t * 4 + i) > 0 ? -1 : 1), p.alpha * 0.55)
   }
   return buf
 }

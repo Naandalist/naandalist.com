@@ -18,7 +18,10 @@ export function sanitizeChatMessages(input: unknown): ChatMessage[] {
   const cleaned = input
     .filter((m): m is { role: string; content: string } => Boolean(m) && typeof m === 'object')
     .filter((m) => (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string')
-    .map((m) => ({ role: m.role as ChatMessage['role'], content: m.content.trim().slice(0, MAX_CHAT_MESSAGE_LENGTH) }))
+    .map((m) => ({
+      role: m.role as ChatMessage['role'],
+      content: m.content.trim().slice(0, MAX_CHAT_MESSAGE_LENGTH),
+    }))
     .filter((m) => m.content.length > 0)
     .slice(-MAX_CHAT_MESSAGES)
   const firstUser = cleaned.findIndex((m) => m.role === 'user')

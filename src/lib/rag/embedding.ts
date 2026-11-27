@@ -14,7 +14,10 @@ export const EMBEDDING_DIMENSION = 768
  * Fallback: OpenAI text-embedding-3-small with dimensions set to 768.
  */
 export async function getEmbedding(text: string): Promise<number[]> {
-  const googleApiKey = process.env.GOOGLE_GENERATIVE_AI_API_KEY || import.meta.env.GOOGLE_GENERATIVE_AI_API_KEY || process.env.GOOGLE_API_KEY
+  const googleApiKey =
+    process.env.GOOGLE_GENERATIVE_AI_API_KEY ||
+    import.meta.env.GOOGLE_GENERATIVE_AI_API_KEY ||
+    process.env.GOOGLE_API_KEY
   const openaiApiKey = process.env.OPENAI_API_KEY || import.meta.env.OPENAI_API_KEY
 
   if (googleApiKey) {
@@ -42,7 +45,9 @@ export async function getEmbedding(text: string): Promise<number[]> {
     return embedding
   }
 
-  throw new Error('No embedding API key found (neither GOOGLE_GENERATIVE_AI_API_KEY nor OPENAI_API_KEY).')
+  throw new Error(
+    'No embedding API key found (neither GOOGLE_GENERATIVE_AI_API_KEY nor OPENAI_API_KEY).',
+  )
 }
 
 /**
@@ -51,7 +56,10 @@ export async function getEmbedding(text: string): Promise<number[]> {
  * Fallback: OpenAI text-embedding-3-small.
  */
 export async function getEmbeddings(texts: string[]): Promise<number[][]> {
-  const googleApiKey = process.env.GOOGLE_GENERATIVE_AI_API_KEY || import.meta.env.GOOGLE_GENERATIVE_AI_API_KEY || process.env.GOOGLE_API_KEY
+  const googleApiKey =
+    process.env.GOOGLE_GENERATIVE_AI_API_KEY ||
+    import.meta.env.GOOGLE_GENERATIVE_AI_API_KEY ||
+    process.env.GOOGLE_API_KEY
   const openaiApiKey = process.env.OPENAI_API_KEY || import.meta.env.OPENAI_API_KEY
 
   if (googleApiKey) {
@@ -79,5 +87,7 @@ export async function getEmbeddings(texts: string[]): Promise<number[][]> {
     return embeddings
   }
 
-  throw new Error('No embedding API key found (neither GOOGLE_GENERATIVE_AI_API_KEY nor OPENAI_API_KEY).')
+  throw new Error(
+    'No embedding API key found (neither GOOGLE_GENERATIVE_AI_API_KEY nor OPENAI_API_KEY).',
+  )
 }

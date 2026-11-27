@@ -25,10 +25,7 @@ const LASTFM_API = 'https://ws.audioscrobbler.com/2.0/'
 const hasCover = (images: LastfmImage[] | undefined): boolean =>
   Boolean(images?.some((img) => Boolean(img['#text'])))
 
-async function lastfmGet(
-  apiKey: string,
-  params: Record<string, string>,
-): Promise<unknown> {
+async function lastfmGet(apiKey: string, params: Record<string, string>): Promise<unknown> {
   const url = new URL(LASTFM_API)
   url.searchParams.set('api_key', apiKey)
   url.searchParams.set('format', 'json')
@@ -80,13 +77,9 @@ export async function loadLatestTrack(options: {
   if (!track?.name) return null
 
   const artist =
-    typeof track.artist === 'string'
-      ? String(track.artist)
-      : track.artist?.['#text'] ?? ''
+    typeof track.artist === 'string' ? String(track.artist) : (track.artist?.['#text'] ?? '')
   const albumText =
-    typeof track.album === 'string'
-      ? String(track.album)
-      : track.album?.['#text'] ?? ''
+    typeof track.album === 'string' ? String(track.album) : (track.album?.['#text'] ?? '')
 
   const normalized: LastfmTrack = {
     name: track.name,

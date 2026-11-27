@@ -48,7 +48,12 @@ function loadAssets() {
 }
 
 type El = { type: string; props: Record<string, unknown> }
-const el = (type: string, style: Record<string, unknown>, children?: unknown, extra: Record<string, unknown> = {}): El => ({
+const el = (
+  type: string,
+  style: Record<string, unknown>,
+  children?: unknown,
+  extra: Record<string, unknown> = {},
+): El => ({
   type,
   props: { style, children, ...extra },
 })
@@ -89,23 +94,65 @@ export async function renderOg(card: OgCard): Promise<Buffer> {
       fontFamily: 'Geist',
     },
     [
-      el('div', { display: 'flex', fontSize: 28, fontWeight: 600, color: muted, letterSpacing: 4, textTransform: 'uppercase' }, card.eyebrow),
+      el(
+        'div',
+        {
+          display: 'flex',
+          fontSize: 28,
+          fontWeight: 600,
+          color: muted,
+          letterSpacing: 4,
+          textTransform: 'uppercase',
+        },
+        card.eyebrow,
+      ),
       el('div', { display: 'flex', flexDirection: 'column', gap: 28, width: INNER }, [
-        el('div', { display: 'flex', fontFamily: 'Instrument Serif', fontSize: titleSize(card.title), lineHeight: 1.05, color: ink }, clip(card.title, 90)),
+        el(
+          'div',
+          {
+            display: 'flex',
+            fontFamily: 'Instrument Serif',
+            fontSize: titleSize(card.title),
+            lineHeight: 1.05,
+            color: ink,
+          },
+          clip(card.title, 90),
+        ),
         card.description
-          ? el('div', { display: 'flex', fontSize: 32, lineHeight: 1.35, color: muted }, clip(card.description, 120))
+          ? el(
+              'div',
+              { display: 'flex', fontSize: 32, lineHeight: 1.35, color: muted },
+              clip(card.description, 120),
+            )
           : el('div', { display: 'flex' }, ''),
       ]),
-      el('div', { display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: INNER }, [
-        el('div', { display: 'flex', alignItems: 'center', gap: 20 }, [
-          el('img', { width: 64, height: 64, borderRadius: 32, backgroundColor: '#fafafa' }, undefined, { src: avatar, width: 64, height: 64 }),
-          el('div', { display: 'flex', flexDirection: 'column' }, [
-            el('div', { display: 'flex', fontSize: 28, fontWeight: 600 }, 'Listiananda Apriliawan'),
-            el('div', { display: 'flex', fontSize: 24, color: muted }, 'naandalist.com'),
+      el(
+        'div',
+        { display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: INNER },
+        [
+          el('div', { display: 'flex', alignItems: 'center', gap: 20 }, [
+            el(
+              'img',
+              { width: 64, height: 64, borderRadius: 32, backgroundColor: '#fafafa' },
+              undefined,
+              { src: avatar, width: 64, height: 64 },
+            ),
+            el('div', { display: 'flex', flexDirection: 'column' }, [
+              el(
+                'div',
+                { display: 'flex', fontSize: 28, fontWeight: 600 },
+                'Listiananda Apriliawan',
+              ),
+              el('div', { display: 'flex', fontSize: 24, color: muted }, 'naandalist.com'),
+            ]),
           ]),
-        ]),
-        el('div', { display: 'flex', fontSize: 24, color: muted }, card.meta ? clip(card.meta, 48) : ''),
-      ]),
+          el(
+            'div',
+            { display: 'flex', fontSize: 24, color: muted },
+            card.meta ? clip(card.meta, 48) : '',
+          ),
+        ],
+      ),
     ],
   )
 
