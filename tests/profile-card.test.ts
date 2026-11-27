@@ -13,7 +13,7 @@ describe('profile card', () => {
   it('sits on the glass surface and keeps the border glint as the only hover flourish', async () => {
     const css = await read('src/styles/global.css')
     expect(css).toContain('.glass-card')
-    expect(css).toMatch(/\.glint:hover::after \{ animation: metal-glint/)
+    expect(css).toMatch(/\.glint:hover::after \{\s*animation: metal-glint/)
     const card = await read('src/components/profile/ProfileCard.tsx')
     expect(card).toMatch(/className="glass-card glint /)
   })
@@ -72,7 +72,7 @@ describe('profile card', () => {
     const img = card.match(/<img[\s\S]*?\/>/)?.[0] ?? ''
     expect(img).toContain('size-16 sm:size-20')
     expect(card).toMatch(
-      /text-sm font-medium text-foreground sm:text-base">\{renderRole\(role, roleLinks\)\}/,
+      /text-sm font-medium text-foreground sm:text-base">\s*\{renderRole\(role, roleLinks\)\}/,
     )
     expect(card).toContain('my-3 h-px bg-border')
   })
