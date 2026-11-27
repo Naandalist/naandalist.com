@@ -20,10 +20,7 @@ const MobileMenu = () => {
     document.addEventListener('astro:before-swap', handleViewTransitionStart)
 
     return () => {
-      document.removeEventListener(
-        'astro:before-swap',
-        handleViewTransitionStart,
-      )
+      document.removeEventListener('astro:before-swap', handleViewTransitionStart)
     }
   }, [])
 
@@ -40,7 +37,10 @@ const MobileMenu = () => {
           <span className="sr-only">Toggle menu</span>
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="glass-card backdrop-blur-md pb-safe min-w-[200px]">
+      <DropdownMenuContent
+        align="end"
+        className="glass-card backdrop-blur-md pb-safe min-w-[200px]"
+      >
         {NAV_LINKS.map((item) => (
           <DropdownMenuItem key={item.href} asChild>
             <a

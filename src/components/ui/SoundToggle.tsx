@@ -30,7 +30,11 @@ export function SoundToggle() {
       data-no-sound
       onClick={toggle}
     >
-      {muted ? <VolumeOff className="size-4" aria-hidden="true" /> : <Volume2 className="size-4" aria-hidden="true" />}
+      {muted ? (
+        <VolumeOff className="size-4" aria-hidden="true" />
+      ) : (
+        <Volume2 className="size-4" aria-hidden="true" />
+      )}
       <span className="sr-only">{muted ? 'Turn on click sound' : 'Turn off click sound'}</span>
     </Button>
   )

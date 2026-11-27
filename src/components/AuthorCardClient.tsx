@@ -1,13 +1,7 @@
 'use client'
 
 import { motion } from 'motion/react'
-import {
-  PiEnvelope,
-  PiGithubLogo,
-  PiGlobe,
-  PiInstagramLogo,
-  PiLinkedinLogo,
-} from 'react-icons/pi'
+import { PiEnvelope, PiGithubLogo, PiGlobe, PiInstagramLogo, PiLinkedinLogo } from 'react-icons/pi'
 import AvatarComponent from '@/components/ui/Avatar'
 import { buttonVariants } from '@/components/ui/Button'
 import { cn } from '@/lib/utils'
@@ -57,7 +51,11 @@ export function AuthorCardClient({
     website && { href: website, label: 'Website', icon: <PiGlobe className="size-4" /> },
     github && { href: github, label: 'GitHub', icon: <PiGithubLogo className="size-4" /> },
     linkedin && { href: linkedin, label: 'LinkedIn', icon: <PiLinkedinLogo className="size-4" /> },
-    instagram && { href: instagram, label: 'Instagram', icon: <PiInstagramLogo className="size-4" /> },
+    instagram && {
+      href: instagram,
+      label: 'Instagram',
+      icon: <PiInstagramLogo className="size-4" />,
+    },
     mail && { href: `mailto:${mail}`, label: 'Email', icon: <PiEnvelope className="size-4" /> },
   ].filter(Boolean) as { href: string; label: string; icon: React.ReactNode }[]
 
@@ -104,9 +102,7 @@ export function AuthorCardClient({
             <motion.div variants={childVariants}>
               <div className="flex flex-wrap items-center gap-x-2">
                 <h3 className="text-lg font-semibold">{name}</h3>
-                {pronouns && (
-                  <span className="text-sm text-muted-foreground">({pronouns})</span>
-                )}
+                {pronouns && <span className="text-sm text-muted-foreground">({pronouns})</span>}
               </div>
               <p className="text-sm text-muted-foreground">{bio}</p>
             </motion.div>

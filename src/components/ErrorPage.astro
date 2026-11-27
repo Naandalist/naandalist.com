@@ -24,7 +24,19 @@ interface Props {
   hideCrumb?: boolean
 }
 
-const { crumb, icon, code, codeLabel, title, text, bubbles, plant, animate, hideScene = false, hideCrumb = false } = Astro.props
+const {
+  crumb,
+  icon,
+  code,
+  codeLabel,
+  title,
+  text,
+  bubbles,
+  plant,
+  animate,
+  hideScene = false,
+  hideCrumb = false,
+} = Astro.props
 ---
 
 <Container class="flex w-full grow flex-col gap-y-6">

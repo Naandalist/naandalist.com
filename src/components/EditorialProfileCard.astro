@@ -55,7 +55,10 @@ const escapeRe = (t: string) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 const roleParts = (role: string): { text: string; href?: string }[] => {
   if (roleLinks.length === 0) return [{ text: role }]
   const pattern = new RegExp(`(${roleLinks.map((l) => escapeRe(l.text)).join('|')})`)
-  return role.split(pattern).filter(Boolean).map((text) => ({ text, href: roleLinks.find((l) => l.text === text)?.href }))
+  return role
+    .split(pattern)
+    .filter(Boolean)
+    .map((text) => ({ text, href: roleLinks.find((l) => l.text === text)?.href }))
 }
 
 const socialLinks = [

@@ -56,12 +56,12 @@ export default function ChatInterface() {
       timestamp: new Date(),
     }
 
-    setMessages(prev => [...prev, userMessage])
+    setMessages((prev) => [...prev, userMessage])
     if (!preset) setInputValue('')
     setIsLoading(true)
 
     try {
-      const apiMessages = [...messages, userMessage].map(msg => ({
+      const apiMessages = [...messages, userMessage].map((msg) => ({
         role: msg.sender === 'user' ? 'user' : 'assistant',
         content: msg.content,
       }))
@@ -79,11 +79,14 @@ export default function ChatInterface() {
           const data = await response.json()
           const botMessage: Message = {
             id: (Date.now() + 1).toString(),
-            content: typeof data?.message === 'string' ? data.message : 'You have reached the daily chat limit (30 per day). Try again tomorrow.',
+            content:
+              typeof data?.message === 'string'
+                ? data.message
+                : 'You have reached the daily chat limit (30 per day). Try again tomorrow.',
             sender: 'bot',
             timestamp: new Date(),
           }
-          setMessages(prev => [...prev, botMessage])
+          setMessages((prev) => [...prev, botMessage])
           setRateLimited(true)
           return
         } catch {
@@ -93,7 +96,7 @@ export default function ChatInterface() {
             sender: 'bot',
             timestamp: new Date(),
           }
-          setMessages(prev => [...prev, botMessage])
+          setMessages((prev) => [...prev, botMessage])
           setRateLimited(true)
           return
         }
@@ -118,7 +121,7 @@ export default function ChatInterface() {
         sender: 'bot',
         timestamp: new Date(),
       }
-      setMessages(prev => [...prev, initialBotMessage])
+      setMessages((prev) => [...prev, initialBotMessage])
 
       let buffer = ''
       while (true) {
@@ -136,8 +139,8 @@ export default function ChatInterface() {
               const data = JSON.parse(jsonStr)
               if (data.type === 'text-delta' && data.textDelta) {
                 botContent += data.textDelta
-                setMessages(prev =>
-                  prev.map(msg =>
+                setMessages((prev) =>
+                  prev.map((msg) =>
                     msg.id === botMessageId ? { ...msg, content: botContent } : msg,
                   ),
                 )
@@ -156,7 +159,7 @@ export default function ChatInterface() {
         sender: 'bot',
         timestamp: new Date(),
       }
-      setMessages(prev => [...prev, errorMessage])
+      setMessages((prev) => [...prev, errorMessage])
     } finally {
       setIsLoading(false)
     }
@@ -175,11 +178,11 @@ export default function ChatInterface() {
         <CardContent className="flex-1 flex flex-col p-4 sm:p-6 min-h-0">
           {/* Messages */}
           <div className="flex-1 overflow-y-auto space-y-4 pr-1 sm:pr-2">
-            {messages.map(message => (
+            {messages.map((message) => (
               <div
                 key={message.id}
                 className={`flex ${message.sender === 'user' ? 'justify-end' : 'justify-start'}`}
-             >
+              >
                 <div
                   className={`max-w-[92%] sm:max-w-[80%] rounded-xl px-4 py-3 shadow-1 border-1 ${
                     message.sender === 'user'
@@ -200,15 +203,27 @@ export default function ChatInterface() {
                     <div className="flex-1 min-w-0">
                       {message.sender === 'bot' ? (
                         <div className="text-sm leading-relaxed prose dark:prose-invert max-w-none wrap-break-word **:my-0 [&_p]:my-0 [&_p:first-child]:mt-0 [&_p+p]:mt-2 [&_ul]:my-1.5 [&_ul]:list-disc [&_ul]:pl-4 [&_ol]:my-1.5 [&_ol]:list-decimal [&_ol]:pl-4 [&_pre]:bg-muted [&_pre]:p-2 [&_pre]:rounded-md [&_pre]:overflow-x-auto [&_code]:bg-muted/80 [&_code]:px-1 [&_code]:py-0.5 [&_code]:rounded-sm [&_code]:text-xs">
-                          <Streamdown mode={isLoading && message.id === messages[messages.length - 1]?.id ? 'streaming' : 'static'}>
+                          <Streamdown
+                            mode={
+                              isLoading && message.id === messages[messages.length - 1]?.id
+                                ? 'streaming'
+                                : 'static'
+                            }
+                          >
                             {message.content}
                           </Streamdown>
                         </div>
                       ) : (
-                        <p className="text-sm whitespace-pre-wrap leading-relaxed wrap-break-word">{message.content}</p>
+                        <p className="text-sm whitespace-pre-wrap leading-relaxed wrap-break-word">
+                          {message.content}
+                        </p>
                       )}
                       <p className="text-xs sm:text-xs opacity-70 mt-1">
-                        {mounted && message.timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                        {mounted &&
+                          message.timestamp.toLocaleTimeString([], {
+                            hour: '2-digit',
+                            minute: '2-digit',
+                          })}
                       </p>
                     </div>
                   </div>
@@ -260,7 +275,7 @@ export default function ChatInterface() {
           <div className="mt-4 flex gap-2 items-end">
             <textarea
               value={inputValue}
-              onChange={e => setInputValue(e.target.value)}
+              onChange={(e) => setInputValue(e.target.value)}
               onKeyUp={handleKeyPress}
               placeholder="Write your message..."
               className="flex-1 min-h-[44px] max-h-10 px-3 py-2 text-base border-1 glass-card [--border-glass:var(--foreground)_/_0.3] [--border-glass-hover:var(--foreground)_/_0.5] backdrop-blur-md rounded-md resize-y focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"

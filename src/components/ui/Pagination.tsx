@@ -12,24 +12,16 @@ const Pagination = ({ className, ...props }: React.ComponentProps<'nav'>) => (
 )
 Pagination.displayName = 'Pagination'
 
-const PaginationContent = React.forwardRef<
-  HTMLUListElement,
-  React.ComponentProps<'ul'>
->(({ className, ...props }, ref) => (
-  <ul
-    ref={ref}
-    className={cn('flex flex-row items-center gap-1', className)}
-    {...props}
-  />
-))
+const PaginationContent = React.forwardRef<HTMLUListElement, React.ComponentProps<'ul'>>(
+  ({ className, ...props }, ref) => (
+    <ul ref={ref} className={cn('flex flex-row items-center gap-1', className)} {...props} />
+  ),
+)
 PaginationContent.displayName = 'PaginationContent'
 
-const PaginationItem = React.forwardRef<
-  HTMLLIElement,
-  React.ComponentProps<'li'>
->(({ className, ...props }, ref) => (
-  <li ref={ref} className={cn('', className)} {...props} />
-))
+const PaginationItem = React.forwardRef<HTMLLIElement, React.ComponentProps<'li'>>(
+  ({ className, ...props }, ref) => <li ref={ref} className={cn('', className)} {...props} />,
+)
 PaginationItem.displayName = 'PaginationItem'
 
 type PaginationLinkProps = {
@@ -99,10 +91,7 @@ const PaginationNext = ({
 )
 PaginationNext.displayName = 'PaginationNext'
 
-const PaginationEllipsis = ({
-  className,
-  ...props
-}: React.ComponentProps<'span'>) => (
+const PaginationEllipsis = ({ className, ...props }: React.ComponentProps<'span'>) => (
   <span
     aria-hidden
     className={cn('flex h-9 w-9 items-center justify-center', className)}
@@ -120,11 +109,7 @@ interface PaginationProps {
   baseUrl: string
 }
 
-const PaginationComponent: React.FC<PaginationProps> = ({
-  currentPage,
-  totalPages,
-  baseUrl,
-}) => {
+const PaginationComponent: React.FC<PaginationProps> = ({ currentPage, totalPages, baseUrl }) => {
   const pages = Array.from({ length: totalPages }, (_, i) => i + 1)
 
   const getPageUrl = (page: number) => {
@@ -144,10 +129,7 @@ const PaginationComponent: React.FC<PaginationProps> = ({
 
         {pages.map((page) => (
           <PaginationItem key={page}>
-            <PaginationLink
-              href={getPageUrl(page)}
-              isActive={page === currentPage}
-            >
+            <PaginationLink href={getPageUrl(page)} isActive={page === currentPage}>
               {page}
             </PaginationLink>
           </PaginationItem>
@@ -161,9 +143,7 @@ const PaginationComponent: React.FC<PaginationProps> = ({
 
         <PaginationItem>
           <PaginationNext
-            href={
-              currentPage < totalPages ? getPageUrl(currentPage + 1) : undefined
-            }
+            href={currentPage < totalPages ? getPageUrl(currentPage + 1) : undefined}
             isDisabled={currentPage === totalPages}
           />
         </PaginationItem>

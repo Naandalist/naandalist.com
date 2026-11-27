@@ -15,7 +15,14 @@ interface Props {
   animate?: boolean
 }
 
-const { label, nickname, bubbles, class: className, plant = 'babys-breath', animate = false } = Astro.props
+const {
+  label,
+  nickname,
+  bubbles,
+  class: className,
+  plant = 'babys-breath',
+  animate = false,
+} = Astro.props
 const dandelion = plant === 'dandelion'
 ---
 

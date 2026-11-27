@@ -1,14 +1,9 @@
-"use client";
+'use client'
 
-import { useEffect, useState } from "react";
-import { motion } from "motion/react";
-import { SiWakatime } from "react-icons/si";
-import {
-  getCachedData,
-  setCachedData,
-  CACHE_TTL,
-  CACHE_KEYS,
-} from "@/lib/cache";
+import { useEffect, useState } from 'react'
+import { motion } from 'motion/react'
+import { SiWakatime } from 'react-icons/si'
+import { getCachedData, setCachedData, CACHE_TTL, CACHE_KEYS } from '@/lib/cache'
 
 /**
  * All-time coding activity from Wakatime, laid out like the waka-readme block on my
@@ -16,90 +11,82 @@ import {
  */
 
 interface Language {
-  name: string;
-  seconds: number;
-  percent: number;
+  name: string
+  seconds: number
+  percent: number
 }
 
 interface Stats {
-  totalSeconds: number;
-  languages: Language[];
+  totalSeconds: number
+  languages: Language[]
 }
 
 interface Props {
-  omitLanguages?: string[];
+  omitLanguages?: string[]
 }
 
-const ROWS = 5;
-const BAR_LENGTH = 25;
-const BLOCKS = ["░", "▒", "▓", "█"];
+const ROWS = 5
+const BAR_LENGTH = 25
+const BLOCKS = ['░', '▒', '▓', '█']
 
 /** Same shape as waka-readme: full blocks, one partial block for the remainder, light shade after. */
 export function blockBar(percent: number, length = BAR_LENGTH): string {
-  const filled = (Math.min(Math.max(percent, 0), 100) / 100) * length;
-  const full = Math.floor(filled);
-  if (full >= length) return BLOCKS[3].repeat(length);
-  const partial = BLOCKS[Math.round((filled - full) * (BLOCKS.length - 1))];
-  return BLOCKS[3].repeat(full) + partial + BLOCKS[0].repeat(length - full - 1);
+  const filled = (Math.min(Math.max(percent, 0), 100) / 100) * length
+  const full = Math.floor(filled)
+  if (full >= length) return BLOCKS[3].repeat(length)
+  const partial = BLOCKS[Math.round((filled - full) * (BLOCKS.length - 1))]
+  return BLOCKS[3].repeat(full) + partial + BLOCKS[0].repeat(length - full - 1)
 }
 
 /** "5 hrs 36 mins", "51 mins", "0 mins", like WakaTime. */
 export function humanTime(seconds: number): string {
-  const hrs = Math.floor(seconds / 3600);
-  const mins = Math.floor((seconds % 3600) / 60);
-  const h = hrs > 0 ? `${hrs} hr${hrs === 1 ? "" : "s"} ` : "";
-  return `${h}${mins} min${mins === 1 ? "" : "s"}`;
+  const hrs = Math.floor(seconds / 3600)
+  const mins = Math.floor((seconds % 3600) / 60)
+  const h = hrs > 0 ? `${hrs} hr${hrs === 1 ? '' : 's'} ` : ''
+  return `${h}${mins} min${mins === 1 ? '' : 's'}`
 }
 
-const WAKATIME_API_URL = import.meta.env.PUBLIC_WAKATIME_API_URL;
+const WAKATIME_API_URL = import.meta.env.PUBLIC_WAKATIME_API_URL
 
 // Earliest date the stats endpoint should count from. Hackatime defaults to 10 years back, so pass an explicit start.
-const ALL_TIME_START = "1970-01-01";
+const ALL_TIME_START = '1970-01-01'
 
 const WakatimeBox = ({ omitLanguages = [] }: Props) => {
-  const [stats, setStats] = useState<Stats | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState(false);
+  const [stats, setStats] = useState<Stats | null>(null)
+  const [isLoading, setIsLoading] = useState(true)
+  const [error, setError] = useState(false)
 
   useEffect(() => {
-    const cached = getCachedData<Stats>(CACHE_KEYS.WAKATIME);
+    const cached = getCachedData<Stats>(CACHE_KEYS.WAKATIME)
     if (cached) {
-      setStats(cached);
-      setIsLoading(false);
-      return;
+      setStats(cached)
+      setIsLoading(false)
+      return
     }
 
     fetch(`${WAKATIME_API_URL}/stats?start_date=${ALL_TIME_START}`)
       .then((response) => {
-        if (!response.ok) throw new Error("Failed to fetch data");
-        return response.json();
+        if (!response.ok) throw new Error('Failed to fetch data')
+        return response.json()
       })
       .then((data) => {
         const next: Stats = {
           totalSeconds: data.data.total_seconds ?? 0,
           languages: (data.data.languages ?? [])
-            .filter(
-              (lang: { name: string }) => !omitLanguages.includes(lang.name),
-            )
+            .filter((lang: { name: string }) => !omitLanguages.includes(lang.name))
             .slice(0, ROWS)
-            .map(
-              (lang: {
-                name: string;
-                total_seconds: number;
-                percent: number;
-              }) => ({
-                name: lang.name,
-                seconds: lang.total_seconds,
-                percent: lang.percent,
-              }),
-            ),
-        };
-        setCachedData(CACHE_KEYS.WAKATIME, next, CACHE_TTL.WAKATIME);
-        setStats(next);
+            .map((lang: { name: string; total_seconds: number; percent: number }) => ({
+              name: lang.name,
+              seconds: lang.total_seconds,
+              percent: lang.percent,
+            })),
+        }
+        setCachedData(CACHE_KEYS.WAKATIME, next, CACHE_TTL.WAKATIME)
+        setStats(next)
       })
       .catch(() => setError(true))
-      .finally(() => setIsLoading(false));
-  }, [omitLanguages]);
+      .finally(() => setIsLoading(false))
+  }, [omitLanguages])
 
   const header = (total: string) => (
     <div className="flex flex-col gap-1">
@@ -113,27 +100,23 @@ const WakatimeBox = ({ omitLanguages = [] }: Props) => {
         WakaTime
       </a>
       <p className="text-lg font-bold leading-tight text-foreground">
-        {total}{" "}
-        <span className="text-sm font-normal">of coding, all time</span>
+        {total} <span className="text-sm font-normal">of coding, all time</span>
       </p>
       <p className="text-sm text-muted-foreground">
         Recorded automatically by WakaTime while I write code.
       </p>
     </div>
-  );
+  )
 
-  const wrap = "flex size-full flex-col gap-4";
+  const wrap = 'flex size-full flex-col gap-4'
 
   if (isLoading)
     return (
       <div className={wrap}>
-        {header("…")}
+        {header('…')}
         <ul className="flex flex-col gap-2">
-          {(["sk-0", "sk-1", "sk-2", "sk-3", "sk-4"] as const).map((id, i) => (
-            <li
-              key={id}
-              className={i < ROWS - 1 ? "block" : "hidden sm:block"}
-            >
+          {(['sk-0', 'sk-1', 'sk-2', 'sk-3', 'sk-4'] as const).map((id, i) => (
+            <li key={id} className={i < ROWS - 1 ? 'block' : 'hidden sm:block'}>
               <div
                 className="h-4 animate-pulse rounded-full bg-foreground/10"
                 style={{ width: `${90 - i * 12}%` }}
@@ -142,17 +125,15 @@ const WakatimeBox = ({ omitLanguages = [] }: Props) => {
           ))}
         </ul>
       </div>
-    );
+    )
 
   if (error || !stats)
     return (
       <div className={wrap}>
-        {header("—")}
-        <p className="text-sm text-muted-foreground">
-          Couldn't reach WakaTime. Check back later.
-        </p>
+        {header('—')}
+        <p className="text-sm text-muted-foreground">Couldn't reach WakaTime. Check back later.</p>
       </div>
-    );
+    )
 
   return (
     <motion.div
@@ -168,10 +149,7 @@ const WakatimeBox = ({ omitLanguages = [] }: Props) => {
         <ul className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 text-xs">
           {stats.languages.map((lang, i) => (
             // The phone card is shorter, so it shows one row fewer.
-            <li
-              key={lang.name}
-              className={i < ROWS - 1 ? "contents" : "hidden sm:contents"}
-            >
+            <li key={lang.name} className={i < ROWS - 1 ? 'contents' : 'hidden sm:contents'}>
               <span className="truncate text-foreground">{lang.name}</span>
               <span
                 aria-hidden="true"
@@ -190,7 +168,7 @@ const WakatimeBox = ({ omitLanguages = [] }: Props) => {
         </ul>
       )}
     </motion.div>
-  );
-};
+  )
+}
 
-export default WakatimeBox;
+export default WakatimeBox

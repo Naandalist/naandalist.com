@@ -8,10 +8,7 @@ const Avatar = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <AvatarPrimitive.Root
     ref={ref}
-    className={cn(
-      'relative flex h-10 w-10 shrink-0 overflow-hidden',
-      className,
-    )}
+    className={cn('relative flex h-10 w-10 shrink-0 overflow-hidden', className)}
     {...props}
   />
 ))
@@ -35,10 +32,7 @@ const AvatarFallback = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <AvatarPrimitive.Fallback
     ref={ref}
-    className={cn(
-      'flex size-full items-center justify-center bg-muted',
-      className,
-    )}
+    className={cn('flex size-full items-center justify-center bg-muted', className)}
     {...props}
   />
 ))
@@ -51,12 +45,7 @@ interface AvatarComponentProps {
   className?: string
 }
 
-const AvatarComponent: React.FC<AvatarComponentProps> = ({
-  src,
-  alt,
-  fallback,
-  className,
-}) => {
+const AvatarComponent: React.FC<AvatarComponentProps> = ({ src, alt, fallback, className }) => {
   return (
     <Avatar className={className}>
       <AvatarImage src={src} alt={alt} />

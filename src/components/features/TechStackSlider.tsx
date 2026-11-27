@@ -156,7 +156,11 @@ function StackTile({
         <div className="absolute h-12 w-14 rounded-md border-2 border-b-0 border-r-0 border-white dark:hidden pointer-events-none" />
         <span className="h-full w-full select-none flex items-center justify-center transition-all duration-150 text-neutral-900 dark:text-white">
           {hovered ? (
-            <ExternalLink size="1.6em" className="text-neutral-800 dark:text-white/80" aria-hidden="true" />
+            <ExternalLink
+              size="1.6em"
+              className="text-neutral-800 dark:text-white/80"
+              aria-hidden="true"
+            />
           ) : (
             <StackIcon name={stack.name} className="flex" />
           )}
@@ -195,7 +199,6 @@ export default function TechStackSlider({ icons }: { icons: string[] }) {
       window.removeEventListener('astro:page-load', rerun)
     }
   }, [])
-
 
   return (
     <div

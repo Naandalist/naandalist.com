@@ -1,6 +1,14 @@
 'use client'
 
-import { ArrowRight, ArrowUpRight, ChevronDown, SlidersHorizontal, Link2, Check, X } from 'lucide-react'
+import {
+  ArrowRight,
+  ArrowUpRight,
+  ChevronDown,
+  SlidersHorizontal,
+  Link2,
+  Check,
+  X,
+} from 'lucide-react'
 import { AnimatePresence, motion, useInView } from 'motion/react'
 import { useState, useRef, useEffect, useCallback } from 'react'
 import { Badge } from '@/components/ui/Badge'
@@ -93,9 +101,7 @@ export function ProjectsShowcase({ projects }: Props) {
   ]
 
   const filtered =
-    activeType === 'All'
-      ? projects
-      : projects.filter((p) => p.type.includes(activeType))
+    activeType === 'All' ? projects : projects.filter((p) => p.type.includes(activeType))
 
   const visibleProjects = filtered.slice(0, visibleCount)
   const hasMore = visibleCount < filtered.length
@@ -111,7 +117,7 @@ export function ProjectsShowcase({ projects }: Props) {
     const projectSlug = searchParams.get('project')
 
     if (projectSlug) {
-      const found = projects.find(p => p.slug === projectSlug)
+      const found = projects.find((p) => p.slug === projectSlug)
       if (found) {
         setActiveType('All')
         const index = projects.indexOf(found)
@@ -180,10 +186,7 @@ export function ProjectsShowcase({ projects }: Props) {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.2 }}
               >
-                <ProjectCard 
-                  project={project} 
-                  onOpenModal={() => setSelectedProject(project)}
-                />
+                <ProjectCard project={project} onOpenModal={() => setSelectedProject(project)} />
               </motion.div>
             ))}
           </motion.div>
@@ -202,9 +205,7 @@ export function ProjectsShowcase({ projects }: Props) {
             )}
           >
             Load more stuff that i've built
-            <span className="ml-1.5 transition-transform group-hover:translate-y-0.5">
-              &darr;
-            </span>
+            <span className="ml-1.5 transition-transform group-hover:translate-y-0.5">&darr;</span>
           </button>
         </div>
       )}
@@ -212,14 +213,14 @@ export function ProjectsShowcase({ projects }: Props) {
       {/* Modal */}
       <AnimatePresence>
         {selectedProject && (
-          <ProjectModal 
-            project={selectedProject} 
+          <ProjectModal
+            project={selectedProject}
             onClose={() => {
               setSelectedProject(null)
               const url = new URL(window.location.href)
               url.searchParams.delete('project')
               window.history.replaceState({}, '', url)
-            }} 
+            }}
           />
         )}
       </AnimatePresence>
@@ -227,9 +228,17 @@ export function ProjectsShowcase({ projects }: Props) {
   )
 }
 
-function CopyLinkButton({ slug, className = "h-7 w-7", glass = false }: { slug: string; className?: string; glass?: boolean }) {
+function CopyLinkButton({
+  slug,
+  className = 'h-7 w-7',
+  glass = false,
+}: {
+  slug: string
+  className?: string
+  glass?: boolean
+}) {
   const [copied, setCopied] = useState(false)
-  
+
   const handleCopy = (e: React.MouseEvent) => {
     e.preventDefault()
     e.stopPropagation()
@@ -246,12 +255,18 @@ function CopyLinkButton({ slug, className = "h-7 w-7", glass = false }: { slug: 
       type="button"
       onClick={handleCopy}
       className={`flex items-center justify-center transition-all active:scale-95 shadow-1 ${
-        glass ? 'rounded-full border-1 glass-card [--border-glass:var(--foreground)_/_0.3] bg-foreground/10 text-foreground backdrop-blur-md hover:bg-foreground/20' : 'rounded-md border border-border bg-background text-foreground hover:bg-secondary'
+        glass
+          ? 'rounded-full border-1 glass-card [--border-glass:var(--foreground)_/_0.3] bg-foreground/10 text-foreground backdrop-blur-md hover:bg-foreground/20'
+          : 'rounded-md border border-border bg-background text-foreground hover:bg-secondary'
       } ${className}`}
       aria-label="Copy project link"
       title="Copy Link"
     >
-      {copied ? <Check size={iconSize} className="text-additive" aria-hidden="true" /> : <Link2 size={iconSize} aria-hidden="true" />}
+      {copied ? (
+        <Check size={iconSize} className="text-additive" aria-hidden="true" />
+      ) : (
+        <Link2 size={iconSize} aria-hidden="true" />
+      )}
     </button>
   )
 }
@@ -379,7 +394,6 @@ function ProjectCard({ project, onOpenModal }: { project: ProjectItem; onOpenMod
             }`}
           />
         ) : assetSrc ? (
-
           <img
             key={assetSrc}
             ref={(el) => {
@@ -393,9 +407,7 @@ function ProjectCard({ project, onOpenModal }: { project: ProjectItem; onOpenMod
             onError={handleError}
             className={`h-full w-full object-cover transition-all duration-200 ease-out image-blur-load ${
               imgLoaded ? 'loaded' : ''
-            } ${
-              hovered ? 'scale-[1.02] grayscale-0' : 'scale-100 grayscale'
-            }`}
+            } ${hovered ? 'scale-[1.02] grayscale-0' : 'scale-100 grayscale'}`}
           />
         ) : (
           <div className="flex h-full w-full items-center justify-center bg-muted text-muted-foreground text-sm">
@@ -420,7 +432,12 @@ function ProjectCard({ project, onOpenModal }: { project: ProjectItem; onOpenMod
         {project.tags && project.tags.length > 0 && (
           <div className="flex flex-wrap gap-2">
             {project.tags.map((tag) => (
-              <Badge key={tag} variant="secondary" showHash={false} className="border-1 bg-foreground/10 text-foreground hover:bg-foreground/15">
+              <Badge
+                key={tag}
+                variant="secondary"
+                showHash={false}
+                className="border-1 bg-foreground/10 text-foreground hover:bg-foreground/15"
+              >
                 {tag}
               </Badge>
             ))}
@@ -444,7 +461,11 @@ function ProjectCard({ project, onOpenModal }: { project: ProjectItem; onOpenMod
                     title={tech}
                     className="flex text-foreground/70 transition-colors hover:text-foreground shrink-0"
                   >
-                    <StackIcon name={techSkillIcon[tech]} className="flex" imgClassName="size-3.5 sm:size-4" />
+                    <StackIcon
+                      name={techSkillIcon[tech]}
+                      className="flex"
+                      imgClassName="size-3.5 sm:size-4"
+                    />
                   </span>
                 )
               })}
@@ -525,7 +546,7 @@ function ProjectModal({ project, onClose }: { project: ProjectItem; onClose: () 
     window.addEventListener('keydown', handleEsc)
     // Prevent scrolling of body when modal is open
     document.body.style.overflow = 'hidden'
-    
+
     return () => {
       window.removeEventListener('keydown', handleEsc)
       document.body.style.overflow = 'auto'
@@ -603,74 +624,110 @@ function ProjectModal({ project, onClose }: { project: ProjectItem; onClose: () 
               </div>
             )}
           </div>
-          
+
           {/* Content Section */}
           <div className="flex flex-col min-h-0 overflow-hidden flex-1">
             <div className="relative flex min-h-0 flex-1 flex-col">
-            <div ref={scrollRef} onScroll={updateScrollHint} className={cn(
-                'flex-1 overflow-y-auto p-4 sm:p-5 md:p-8 scrollbar-hide',
-                fade.top && fade.bottom && '[mask-image:linear-gradient(to_bottom,transparent,black_22%,black_78%,transparent)]',
-                !fade.top && fade.bottom && '[mask-image:linear-gradient(to_bottom,black_78%,transparent)]',
-                fade.top && !fade.bottom && '[mask-image:linear-gradient(to_bottom,transparent,black_22%)]',
-              )}
-            >
-              <div className="flex flex-col gap-4 sm:gap-5">
-                <div className="space-y-2">
-                  <h3 className="text-lg sm:text-xl md:text-2xl font-bold leading-tight tracking-tight text-foreground">{project.name}</h3>
-                  {project.date && (
-                    <div className="flex">
-                      <span className="text-xs text-muted-foreground">
-                        {project.date}
-                      </span>
-                    </div>
-                  )}
-                </div>
-
-                <div className="flex flex-wrap gap-1.5">
-                  {project.tags.map((tag) => (
-                    <Badge key={tag} variant="secondary" showHash={false} className="border-1 bg-foreground/10 text-foreground hover:bg-foreground/15">
-                      {tag}
-                    </Badge>
-                  ))}
-                </div>
-
-                <div className="flex flex-col gap-3">
-                  {(project.longDescription?.length ? project.longDescription : [project.description]).map((paragraph) => (
-                    <p key={paragraph} className="text-sm leading-relaxed text-muted-foreground">
-                      {paragraph}
-                    </p>
-                  ))}
-                </div>
-
-                {project.hasCaseStudy && (
-                  <a
-                    href={`/projects/${project.slug}`}
-                    className="group inline-flex w-fit items-center gap-2 text-sm font-medium text-foreground underline underline-offset-4 decoration-foreground/40 transition-colors hover:decoration-foreground"
-                  >
-                    Read the full story
-                    <ArrowRight size={14} className="shrink-0 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-                  </a>
+              <div
+                ref={scrollRef}
+                onScroll={updateScrollHint}
+                className={cn(
+                  'flex-1 overflow-y-auto p-4 sm:p-5 md:p-8 scrollbar-hide',
+                  fade.top &&
+                    fade.bottom &&
+                    '[mask-image:linear-gradient(to_bottom,transparent,black_22%,black_78%,transparent)]',
+                  !fade.top &&
+                    fade.bottom &&
+                    '[mask-image:linear-gradient(to_bottom,black_78%,transparent)]',
+                  fade.top &&
+                    !fade.bottom &&
+                    '[mask-image:linear-gradient(to_bottom,transparent,black_22%)]',
                 )}
-
-                {/* Tech Stack - Compact Grid */}
-                <div className="dashed-rule pt-4">
-                  <h4 className="text-xs font-bold text-muted-foreground/50 mb-2 sm:mb-3">Powered By</h4>
-                  <div className="grid grid-cols-2 gap-y-2 sm:gap-y-3 gap-x-4 sm:gap-x-6">
-                    {project.techStack?.filter((tech) => techSkillIcon[tech]).map((tech) => (
-                      <div key={tech} className="flex items-center gap-2 sm:gap-2.5 group">
-                        <StackIcon name={techSkillIcon[tech]} className="flex h-6 w-6 sm:h-7 sm:w-7 shrink-0" imgClassName="size-full" />
-                        <span className="text-xs sm:text-xs font-medium text-foreground/50 group-hover:text-foreground transition-colors truncate">{tech}</span>
+              >
+                <div className="flex flex-col gap-4 sm:gap-5">
+                  <div className="space-y-2">
+                    <h3 className="text-lg sm:text-xl md:text-2xl font-bold leading-tight tracking-tight text-foreground">
+                      {project.name}
+                    </h3>
+                    {project.date && (
+                      <div className="flex">
+                        <span className="text-xs text-muted-foreground">{project.date}</span>
                       </div>
+                    )}
+                  </div>
+
+                  <div className="flex flex-wrap gap-1.5">
+                    {project.tags.map((tag) => (
+                      <Badge
+                        key={tag}
+                        variant="secondary"
+                        showHash={false}
+                        className="border-1 bg-foreground/10 text-foreground hover:bg-foreground/15"
+                      >
+                        {tag}
+                      </Badge>
                     ))}
+                  </div>
+
+                  <div className="flex flex-col gap-3">
+                    {(project.longDescription?.length
+                      ? project.longDescription
+                      : [project.description]
+                    ).map((paragraph) => (
+                      <p key={paragraph} className="text-sm leading-relaxed text-muted-foreground">
+                        {paragraph}
+                      </p>
+                    ))}
+                  </div>
+
+                  {project.hasCaseStudy && (
+                    <a
+                      href={`/projects/${project.slug}`}
+                      className="group inline-flex w-fit items-center gap-2 text-sm font-medium text-foreground underline underline-offset-4 decoration-foreground/40 transition-colors hover:decoration-foreground"
+                    >
+                      Read the full story
+                      <ArrowRight
+                        size={14}
+                        className="shrink-0 transition-transform group-hover:translate-x-0.5"
+                        aria-hidden="true"
+                      />
+                    </a>
+                  )}
+
+                  {/* Tech Stack - Compact Grid */}
+                  <div className="dashed-rule pt-4">
+                    <h4 className="text-xs font-bold text-muted-foreground/50 mb-2 sm:mb-3">
+                      Powered By
+                    </h4>
+                    <div className="grid grid-cols-2 gap-y-2 sm:gap-y-3 gap-x-4 sm:gap-x-6">
+                      {project.techStack
+                        ?.filter((tech) => techSkillIcon[tech])
+                        .map((tech) => (
+                          <div key={tech} className="flex items-center gap-2 sm:gap-2.5 group">
+                            <StackIcon
+                              name={techSkillIcon[tech]}
+                              className="flex h-6 w-6 sm:h-7 sm:w-7 shrink-0"
+                              imgClassName="size-full"
+                            />
+                            <span className="text-xs sm:text-xs font-medium text-foreground/50 group-hover:text-foreground transition-colors truncate">
+                              {tech}
+                            </span>
+                          </div>
+                        ))}
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
               <button
                 type="button"
                 tabIndex={fade.bottom && !fade.top ? 0 : -1}
                 aria-hidden={!(fade.bottom && !fade.top)}
-                onClick={() => scrollRef.current?.scrollBy({ top: scrollRef.current.clientHeight * 0.8, behavior: 'smooth' })}
+                onClick={() =>
+                  scrollRef.current?.scrollBy({
+                    top: scrollRef.current.clientHeight * 0.8,
+                    behavior: 'smooth',
+                  })
+                }
                 className={cn(
                   'absolute bottom-3 left-1/2 flex -translate-x-1/2 cursor-pointer items-center gap-1 rounded-full border-1 glass-card [--border-glass:var(--foreground)_/_0.3] bg-foreground/10 px-3 py-2 text-xs font-medium text-foreground backdrop-blur-md transition-opacity duration-200 hover:bg-foreground/20',
                   fade.bottom && !fade.top ? 'opacity-100' : 'pointer-events-none opacity-0',
@@ -703,7 +760,10 @@ function ProjectModal({ project, onClose }: { project: ProjectItem; onClose: () 
                   href={project.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={cn(buttonVariants({ variant: 'default' }), 'gap-2 rounded-md h-9 px-5 text-xs font-bold shadow-1 active:scale-95 hover:bg-primary/85 flex items-center justify-center')}
+                  className={cn(
+                    buttonVariants({ variant: 'default' }),
+                    'gap-2 rounded-md h-9 px-5 text-xs font-bold shadow-1 active:scale-95 hover:bg-primary/85 flex items-center justify-center',
+                  )}
                 >
                   <ArrowUpRight size={16} aria-hidden="true" />
                   <span>Live Preview</span>

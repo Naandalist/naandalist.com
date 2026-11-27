@@ -58,7 +58,14 @@ export default function BirdsField({ className }: { className?: string }) {
     const pointer = { x: -9999, y: -9999 }
     const birds: Bird[] = Array.from({ length: BIRDS }, () => {
       const a = Math.random() * Math.PI * 2
-      return { x: 0, y: 0, vx: Math.cos(a), vy: Math.sin(a), phase: Math.random() * 6.28, mix: Math.random() }
+      return {
+        x: 0,
+        y: 0,
+        vx: Math.cos(a),
+        vy: Math.sin(a),
+        phase: Math.random() * 6.28,
+        mix: Math.random(),
+      }
     })
     let seeded = false
     // Swarm moment: k eases 0 -> 1 -> 0 over SWARM_MS. While it is above 0 the flock is drawn to a target that sweeps a dive.
@@ -106,7 +113,13 @@ export default function BirdsField({ className }: { className?: string }) {
       const limitSpeed = SPEED_LIMIT + k * 1.6
       const maxForce = MAX_FORCE + k * 0.06
       for (const b of birds) {
-        let sx = 0, sy = 0, ax = 0, ay = 0, cx = 0, cy = 0, n = 0
+        let sx = 0,
+          sy = 0,
+          ax = 0,
+          ay = 0,
+          cx = 0,
+          cy = 0,
+          n = 0
         for (const o of birds) {
           if (o === b) continue
           const dx = o.x - b.x

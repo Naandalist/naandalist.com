@@ -141,11 +141,7 @@ function createFluid() {
         for (let x = 1; x < FC - 1; x++) {
           d[fi(x, y)] =
             (s[fi(x, y)] +
-              a *
-                (d[fi(x - 1, y)] +
-                  d[fi(x + 1, y)] +
-                  d[fi(x, y - 1)] +
-                  d[fi(x, y + 1)])) /
+              a * (d[fi(x - 1, y)] + d[fi(x + 1, y)] + d[fi(x, y - 1)] + d[fi(x, y + 1)])) /
             (1 + 4 * a)
         }
       }
@@ -159,7 +155,7 @@ function createFluid() {
     d0: Float32Array,
     ux: Float32Array,
     uy: Float32Array,
-    dt: number
+    dt: number,
   ) => {
     const dtx = dt * FC * 1.4
     const dty = dt * FR * 1.4
@@ -188,8 +184,7 @@ function createFluid() {
       for (let x = 1; x < FC - 1; x++) {
         div[fi(x, y)] =
           -0.5 *
-          (hx * (ux[fi(x + 1, y)] - ux[fi(x - 1, y)]) +
-            hy * (uy[fi(x, y + 1)] - uy[fi(x, y - 1)]))
+          (hx * (ux[fi(x + 1, y)] - ux[fi(x - 1, y)]) + hy * (uy[fi(x, y + 1)] - uy[fi(x, y - 1)]))
         p[fi(x, y)] = 0
       }
     }
@@ -308,11 +303,7 @@ export default function MonochromeDitherCanvas({ className }: DitherCanvasProps)
       if (!buf) throw new Error('Buffer failed')
       buffers.push(buf)
       gl.bindBuffer(gl.ARRAY_BUFFER, buf)
-      gl.bufferData(
-        gl.ARRAY_BUFFER,
-        new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]),
-        gl.STATIC_DRAW
-      )
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW)
 
       const aPos = gl.getAttribLocation(prog, 'a_pos')
       gl.enableVertexAttribArray(aPos)
@@ -339,14 +330,7 @@ export default function MonochromeDitherCanvas({ className }: DitherCanvasProps)
       }
 
       mkTex(1)
-      gl.texImage2D(
-        gl.TEXTURE_2D,
-        0,
-        gl.RGBA,
-        gl.RGBA,
-        gl.UNSIGNED_BYTE,
-        atlasCanvas
-      )
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, atlasCanvas)
 
       gl.uniform1i(loc('uFluid'), 0)
       gl.uniform1i(loc('uAtlas'), 1)
@@ -470,7 +454,7 @@ export default function MonochromeDitherCanvas({ className }: DitherCanvasProps)
           0,
           webgl.RG,
           webgl.FLOAT,
-          fluidData
+          fluidData,
         )
 
         tpBuf.fill(0)
@@ -527,7 +511,7 @@ export default function MonochromeDitherCanvas({ className }: DitherCanvasProps)
       tabIndex={-1}
       className={cn(
         'pointer-events-none fixed inset-0 z-0 h-full w-full opacity-75 dark:opacity-60 transition-opacity duration-700',
-        className
+        className,
       )}
     />
   )

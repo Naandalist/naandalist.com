@@ -6,9 +6,12 @@
  */
 import { getCollection } from 'astro:content'
 
-const monthYear = (d: Date) => d.toLocaleString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' })
+const monthYear = (d: Date) =>
+  d.toLocaleString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' })
 
-const jobs = (await getCollection('work')).sort((a, b) => b.data.start.valueOf() - a.data.start.valueOf())
+const jobs = (await getCollection('work')).sort(
+  (a, b) => b.data.start.valueOf() - a.data.start.valueOf(),
+)
 
 // Horizontal timeline geometry, in percent of the axis width. "Present" ends at build time.
 const now = new Date()
@@ -27,7 +30,11 @@ const bars = [...jobs].reverse().map(({ data }, i) => {
   if (lane === -1) lane = laneEnds.length
   laneEnds[lane] = end
   // Past jobs alternate two greys so neighbours stay apart; current ones are solid.
-  const tone = data.end ? (i % 2 ? 'bg-muted-foreground/40' : 'bg-muted-foreground/70') : 'bg-foreground'
+  const tone = data.end
+    ? i % 2
+      ? 'bg-muted-foreground/40'
+      : 'bg-muted-foreground/70'
+    : 'bg-foreground'
   return { data, start, end, mid: (start + end) / 2, lane, tone }
 })
 
@@ -37,12 +44,18 @@ const bars = [...jobs].reverse().map(({ data }, i) => {
 // the fewest tiers, then the most centered labels, wins. Widths are estimates for a ~1000px axis.
 type Align = 'center' | 'end' | 'start'
 const box = (mid: number, w: number, align: Align): [number, number] =>
-  align === 'center' ? [mid - w / 2, mid + w / 2] : align === 'end' ? [mid - w, mid + 1] : [mid - 1, mid + w]
+  align === 'center'
+    ? [mid - w / 2, mid + w / 2]
+    : align === 'end'
+      ? [mid - w, mid + 1]
+      : [mid - 1, mid + w]
 const sized = [...bars]
   .sort((a, b) => a.mid - b.mid)
   .map((b) => ({ ...b, w: (Math.max(b.data.company.length * 8, b.data.role.length * 7) + 8) / 10 }))
 const ALIGNS: Align[] = ['center', 'end', 'start']
-let best: { score: number; placed: { align: Align; from: number; to: number; tier: number }[] } | undefined
+let best:
+  | { score: number; placed: { align: Align; from: number; to: number; tier: number }[] }
+  | undefined
 for (let combo = 0; combo < 3 ** sized.length; combo++) {
   const placed: { align: Align; from: number; to: number; tier: number; mid: number }[] = []
   let ok = true
@@ -53,16 +66,20 @@ for (let combo = 0; combo < 3 ** sized.length; combo++) {
     if (from < 0 || to > 100) ok = false
     const tier = [...Array(sized.length).keys()].find((t) =>
       placed.every((p) =>
-        p.tier === t ? p.to + 1.5 <= from || to + 1.5 <= p.from
-        : p.tier < t ? mid < p.from || mid > p.to
-        : p.mid < from || p.mid > to,
+        p.tier === t
+          ? p.to + 1.5 <= from || to + 1.5 <= p.from
+          : p.tier < t
+            ? mid < p.from || mid > p.to
+            : p.mid < from || p.mid > to,
       ),
     )
     if (tier === undefined) ok = false
     else placed.push({ align, from, to, tier, mid })
   }
   if (!ok) continue
-  const score = (Math.max(...placed.map((p) => p.tier)) + 1) * 100 + placed.filter((p) => p.align !== 'center').length
+  const score =
+    (Math.max(...placed.map((p) => p.tier)) + 1) * 100 +
+    placed.filter((p) => p.align !== 'center').length
   if (!best || score < best.score) best = { score, placed }
 }
 const labels = sized.map((b, i) => ({ ...b, ...best?.placed[i] }))

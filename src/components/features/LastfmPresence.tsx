@@ -169,7 +169,9 @@ const LastfmPresence = () => {
             Couldn't reach Last.fm. The API dropped the mic, check back later.
           </p>
         </div>
-        <div className={`${coverBox} flex items-center justify-center border-1 glass-card text-foreground`}>
+        <div
+          className={`${coverBox} flex items-center justify-center border-1 glass-card text-foreground`}
+        >
           <FaHeadphonesAlt size={36} />
         </div>
       </motion.div>
@@ -195,7 +197,11 @@ const LastfmPresence = () => {
     >
       <div className="flex min-w-0 flex-col gap-1">
         <span className="flex items-center gap-2 text-sm text-foreground">
-          {isPinned ? <FaSpotify size={14} className="shrink-0" /> : <FaLastfm size={14} className="shrink-0" />}
+          {isPinned ? (
+            <FaSpotify size={14} className="shrink-0" />
+          ) : (
+            <FaLastfm size={14} className="shrink-0" />
+          )}
           {isPinned ? 'Spotify' : 'Last.fm'}
           <span className="text-muted-foreground">· {status}</span>
           {isPlaying && (

@@ -9,15 +9,7 @@ interface Props {
   priority?: boolean
 }
 
-const {
-  src,
-  alt,
-  width,
-  height,
-  className = '',
-  loading = 'lazy',
-  priority = false,
-} = Astro.props
+const { src, alt, width, height, className = '', loading = 'lazy', priority = false } = Astro.props
 
 const aspectRatio = (height / width) * 100
 const hasLoadingEffect = !priority && loading === 'lazy'

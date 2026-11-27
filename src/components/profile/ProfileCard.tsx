@@ -27,7 +27,9 @@ interface Props {
 // Splits the role line so each matching text becomes a link. Text without a match stays plain.
 function renderRole(role: string, roleLinks: RoleLink[]) {
   if (roleLinks.length === 0) return role
-  const pattern = new RegExp(`(${roleLinks.map((l) => l.text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`)
+  const pattern = new RegExp(
+    `(${roleLinks.map((l) => l.text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`,
+  )
   return role.split(pattern).map((part) => {
     const link = roleLinks.find((l) => l.text === part)
     return link ? (
@@ -56,7 +58,14 @@ const ICONS = {
 
 // A static profile card on the same glass surface as the Wakatime card: no flip, no tilt.
 // The only hover flourish is the glint that travels once around the border (.glint in global.css).
-export default function ProfileCard({ name, role, roleLinks = [], pronunciation, avatar, links }: Props) {
+export default function ProfileCard({
+  name,
+  role,
+  roleLinks = [],
+  pronunciation,
+  avatar,
+  links,
+}: Props) {
   const [copied, setCopied] = React.useState(false)
 
   const copyMail = async (address: string) => {
@@ -87,10 +96,22 @@ export default function ProfileCard({ name, role, roleLinks = [], pronunciation,
         <div className="min-w-0 flex flex-col justify-between">
           <h1 className="flex items-center gap-2 font-title text-2xl max-sm:leading-tight sm:text-display-sm text-foreground">
             {name}
-            <img src="/assets/checklist_10629607.png" alt="Verified" title="Verified" width="512" height="512" className="inline-block size-5 shrink-0 select-none" draggable={false} />
+            <img
+              src="/assets/checklist_10629607.png"
+              alt="Verified"
+              title="Verified"
+              width="512"
+              height="512"
+              className="inline-block size-5 shrink-0 select-none"
+              draggable={false}
+            />
           </h1>
-          <p className="text-sm font-medium text-foreground sm:text-base">{renderRole(role, roleLinks)}</p>
-          {pronunciation && <p className="font-mono text-xs text-muted-foreground">{pronunciation}</p>}
+          <p className="text-sm font-medium text-foreground sm:text-base">
+            {renderRole(role, roleLinks)}
+          </p>
+          {pronunciation && (
+            <p className="font-mono text-xs text-muted-foreground">{pronunciation}</p>
+          )}
         </div>
       </div>
 
@@ -118,7 +139,11 @@ export default function ProfileCard({ name, role, roleLinks = [], pronunciation,
                   className="shrink-0 rounded-sm p-1 text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
                   aria-label={copied ? 'Email copied' : 'Copy email address'}
                 >
-                  {copied ? <Check className="size-4" aria-hidden="true" /> : <Copy className="size-4" aria-hidden="true" />}
+                  {copied ? (
+                    <Check className="size-4" aria-hidden="true" />
+                  ) : (
+                    <Copy className="size-4" aria-hidden="true" />
+                  )}
                 </button>
               )}
             </li>

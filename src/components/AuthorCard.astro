@@ -11,17 +11,7 @@ type Props = {
   linkDisabled?: boolean
 }
 const { author, linkDisabled = false } = Astro.props
-const {
-  name,
-  avatar,
-  bio,
-  pronouns,
-  github,
-  linkedin,
-  instagram,
-  website,
-  mail,
-} = author.data
+const { name, avatar, bio, pronouns, github, linkedin, instagram, website, mail } = author.data
 
 const socialLinks: SocialLink[] = [
   website && { href: website, label: 'Website' },

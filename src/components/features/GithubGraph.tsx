@@ -1,7 +1,14 @@
 import * as React from 'react'
 import { FaGithub } from 'react-icons/fa'
 import { Tooltip } from '@/components/ui/Tooltip'
-import { describeDay, levelFor, monthLabels, visibleWeeks, type Contributions, type Week } from '@/lib/github'
+import {
+  describeDay,
+  levelFor,
+  monthLabels,
+  visibleWeeks,
+  type Contributions,
+  type Week,
+} from '@/lib/github'
 
 interface Props {
   weeks: Week[]
@@ -18,11 +25,24 @@ const DEFAULT_WEEKS = 26
 /** Level 0 (no activity) stays neutral; active days ramp up the additive (green) token. */
 const EMPTY_ROWS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'] as const
 
-const LEVEL_CLASS = ['bg-foreground/10', 'bg-additive/30', 'bg-additive/55', 'bg-additive/80', 'bg-additive'] as const
+const LEVEL_CLASS = [
+  'bg-foreground/10',
+  'bg-additive/30',
+  'bg-additive/55',
+  'bg-additive/80',
+  'bg-additive',
+] as const
 
-export default function GithubGraph({ weeks: initialWeeks, total: initialTotal, profileUrl }: Props) {
+export default function GithubGraph({
+  weeks: initialWeeks,
+  total: initialTotal,
+  profileUrl,
+}: Props) {
   // Starts with the build-time data, then swaps in fresh data from /api/contributions after mount.
-  const [data, setData] = React.useState<Pick<Contributions, 'weeks' | 'total'>>({ weeks: initialWeeks, total: initialTotal })
+  const [data, setData] = React.useState<Pick<Contributions, 'weeks' | 'total'>>({
+    weeks: initialWeeks,
+    total: initialTotal,
+  })
   const { weeks, total } = data
   const wrapRef = React.useRef<HTMLDivElement>(null)
   const [count, setCount] = React.useState(DEFAULT_WEEKS)
@@ -58,7 +78,10 @@ export default function GithubGraph({ weeks: initialWeeks, total: initialTotal, 
   }, [isEmpty])
 
   const shown = React.useMemo(() => weeks.slice(-count), [weeks, count])
-  const max = React.useMemo(() => Math.max(0, ...shown.flatMap((w) => w.map((d) => d?.count ?? 0))), [shown])
+  const max = React.useMemo(
+    () => Math.max(0, ...shown.flatMap((w) => w.map((d) => d?.count ?? 0))),
+    [shown],
+  )
   const labels = React.useMemo(() => monthLabels(shown), [shown])
   const columns = ready ? shown : weeks
   const gridWidth = columns.length * STEP - GAP
@@ -72,7 +95,7 @@ export default function GithubGraph({ weeks: initialWeeks, total: initialTotal, 
         w = Math.min(Math.max(w, 0), shown.length - 1)
         d = Math.min(Math.max(d, 0), 6)
         // Skip padding cells that sit outside the data.
-        return shown[w]?.[d] ? { w, d } : a ?? { w, d: shown[w]?.findIndex(Boolean) ?? 0 }
+        return shown[w]?.[d] ? { w, d } : (a ?? { w, d: shown[w]?.findIndex(Boolean) ?? 0 })
       })
     }
     if (e.key === 'ArrowLeft') move(-1, 0)
@@ -89,19 +112,33 @@ export default function GithubGraph({ weeks: initialWeeks, total: initialTotal, 
     return (
       <div className="flex h-full flex-col gap-3">
         <div className="flex flex-col gap-1">
-          <a href={profileUrl} target="_blank" rel="noreferrer noopener" className="flex items-center gap-2 text-sm text-foreground">
+          <a
+            href={profileUrl}
+            target="_blank"
+            rel="noreferrer noopener"
+            className="flex items-center gap-2 text-sm text-foreground"
+          >
             <FaGithub size={14} className="shrink-0" />
             GitHub
           </a>
           <p className="text-sm text-muted-foreground">
             Contribution data is unavailable right now.{' '}
-            <a href={profileUrl} target="_blank" rel="noreferrer noopener" className="text-foreground underline underline-offset-4">
+            <a
+              href={profileUrl}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="text-foreground underline underline-offset-4"
+            >
               Open my GitHub profile
             </a>
           </p>
         </div>
 
-        <div ref={wrapRef} className="relative -m-1 flex min-w-0 flex-1 items-center justify-end overflow-hidden p-1" aria-hidden="true">
+        <div
+          ref={wrapRef}
+          className="relative -m-1 flex min-w-0 flex-1 items-center justify-end overflow-hidden p-1"
+          aria-hidden="true"
+        >
           <div className="flex shrink-0" style={{ gap: GAP, width: emptyWidth }}>
             {emptyColumns.map((col) => (
               <div key={col} className="flex flex-col" style={{ gap: GAP }}>
@@ -121,7 +158,12 @@ export default function GithubGraph({ weeks: initialWeeks, total: initialTotal, 
   return (
     <div className="flex h-full flex-col gap-3">
       <div className="flex flex-col gap-1">
-        <a href={profileUrl} target="_blank" rel="noreferrer noopener" className="flex items-center gap-2 text-sm text-foreground">
+        <a
+          href={profileUrl}
+          target="_blank"
+          rel="noreferrer noopener"
+          className="flex items-center gap-2 text-sm text-foreground"
+        >
           <FaGithub size={14} className="shrink-0" />
           GitHub
         </a>
@@ -131,7 +173,10 @@ export default function GithubGraph({ weeks: initialWeeks, total: initialTotal, 
         </p>
       </div>
 
-      <div ref={wrapRef} className="relative -m-1 flex min-w-0 flex-1 items-center justify-end overflow-hidden p-1">
+      <div
+        ref={wrapRef}
+        className="relative -m-1 flex min-w-0 flex-1 items-center justify-end overflow-hidden p-1"
+      >
         <div
           {...(ready
             ? {
@@ -148,7 +193,11 @@ export default function GithubGraph({ weeks: initialWeeks, total: initialTotal, 
         >
           <div className="relative mb-2 h-4 text-xs text-muted-foreground" aria-hidden="true">
             {(ready ? labels : []).map((l) => (
-              <span key={`${l.name}-${l.col}`} className="absolute top-0" style={{ left: l.col * STEP }}>
+              <span
+                key={`${l.name}-${l.col}`}
+                className="absolute top-0"
+                style={{ left: l.col * STEP }}
+              >
                 {l.name}
               </span>
             ))}
@@ -170,9 +219,17 @@ export default function GithubGraph({ weeks: initialWeeks, total: initialTotal, 
                 <div key={weekKey} className="flex flex-col" style={{ gap: GAP }}>
                   {cells.map(({ day, date, d }) =>
                     !ready ? (
-                      <span key={date} className="size-3 animate-pulse rounded-sm bg-foreground/10" aria-hidden="true" />
+                      <span
+                        key={date}
+                        className="size-3 animate-pulse rounded-sm bg-foreground/10"
+                        aria-hidden="true"
+                      />
                     ) : day ? (
-                      <Tooltip key={date} label={describeDay(day)} open={active?.w === w && active.d === d}>
+                      <Tooltip
+                        key={date}
+                        label={describeDay(day)}
+                        open={active?.w === w && active.d === d}
+                      >
                         <span
                           role="img"
                           aria-label={describeDay(day)}
@@ -190,11 +247,13 @@ export default function GithubGraph({ weeks: initialWeeks, total: initialTotal, 
               )
             })}
           </div>
-
         </div>
       </div>
 
-      <div className="flex h-6 items-center justify-end gap-2 text-xs text-muted-foreground" aria-hidden="true">
+      <div
+        className="flex h-6 items-center justify-end gap-2 text-xs text-muted-foreground"
+        aria-hidden="true"
+      >
         Less
         {LEVEL_CLASS.map((c) => (
           <span key={c} className={`size-3 rounded-sm ${c}`} />
