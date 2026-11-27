@@ -18,7 +18,9 @@
   text-decoration: none;
   cursor: pointer;
   border: 1px solid var(--btn-border, hsl(var(--border)));
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
 }
 
 .obsidian-arrow-fill-btn:hover {
@@ -43,7 +45,8 @@
   z-index: 2;
   background-color: var(--btn-fill-bg, hsl(var(--primary)));
   color: var(--btn-fill-text, hsl(var(--primary-foreground)));
-  transition: clip-path 0.26s cubic-bezier(0.785, 0.135, 0.15, 0.86),
+  transition:
+    clip-path 0.26s cubic-bezier(0.785, 0.135, 0.15, 0.86),
     background-color 0.26s cubic-bezier(0.785, 0.135, 0.15, 0.86),
     color 0.26s cubic-bezier(0.785, 0.135, 0.15, 0.86);
 }
@@ -77,15 +80,18 @@
   transform: translateX(-120%) scale(0);
 }
 
-.obsidian-arrow-fill-btn:is(:hover, :focus-visible):not(:disabled) .obsidian-arrow-fill-btn__path:first-child {
+.obsidian-arrow-fill-btn:is(:hover, :focus-visible):not(:disabled)
+  .obsidian-arrow-fill-btn__path:first-child {
   transform: translateX(0) scale(1);
 }
 
-.obsidian-arrow-fill-btn:is(:hover, :focus-visible):not(:disabled) .obsidian-arrow-fill-btn__path:last-child {
+.obsidian-arrow-fill-btn:is(:hover, :focus-visible):not(:disabled)
+  .obsidian-arrow-fill-btn__path:last-child {
   transform: translateX(120%) scale(0);
 }
 
-.obsidian-arrow-fill-btn:is(:hover, :focus-visible):not(:disabled) .obsidian-arrow-fill-btn__circle {
+.obsidian-arrow-fill-btn:is(:hover, :focus-visible):not(:disabled)
+  .obsidian-arrow-fill-btn__circle {
   clip-path: inset(0 round 9999px);
   background-color: var(--btn-fill-bg-hover, hsl(var(--primary)));
   color: var(--btn-fill-text-hover, hsl(var(--primary-foreground)));

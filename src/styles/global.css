@@ -1,10 +1,10 @@
-@import 'tailwindcss';
-@import 'tw-animate-css';
+@import "tailwindcss";
+@import "tw-animate-css";
 
-@plugin '@tailwindcss/typography';
+@plugin "@tailwindcss/typography";
 
 /* Marquee library ships its classes in JS; scan it so v4 generates them */
-@source '../../node_modules/@devnomic/marquee/dist';
+@source "../../node_modules/@devnomic/marquee/dist";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -54,11 +54,11 @@
 
 @theme inline {
   --font-sans:
-    'Geist', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
-    'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    "Geist", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
+    "Segoe UI Symbol", "Noto Color Emoji";
   --font-mono:
-    'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
-    'Liberation Mono', 'Courier New', monospace;
+    "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+    "Courier New", monospace;
 
   --default-border-width: 2px;
 
@@ -202,15 +202,7 @@
     Some third-party CSS (e.g. @devnomic/marquee) includes global rules that can
     override border colors. Force our intended border color for common bordered
     elements so the site visuals remain consistent. */
-    :where(
-        .border,
-        .rounded-sm,
-        .rounded-md,
-        .rounded-lg,
-        .card,
-        [data-has-border],
-        .badge
-      ) {
+    :where(.border, .rounded-sm, .rounded-md, .rounded-lg, .card, [data-has-border], .badge) {
       border-color: hsl(var(--border)) !important;
     }
 
@@ -228,7 +220,9 @@
     transition: border-color 0.35s ease;
   }
   @media (hover: hover) {
-    .glass-card:hover { border-color: hsl(var(--border-glass-hover)) !important; }
+    .glass-card:hover {
+      border-color: hsl(var(--border-glass-hover)) !important;
+    }
   }
 
   *,
@@ -382,60 +376,96 @@
 
 @layer base {
   /* Prevent iOS Safari from auto-zooming on form focus */
-  input, textarea, select {
+  input,
+  textarea,
+  select {
     font-size: max(1rem, 16px);
   }
 
   /* Smoother momentum scrolling on iOS */
-  .scroll-area, main, [data-scrollable] {
+  .scroll-area,
+  main,
+  [data-scrollable] {
     -webkit-overflow-scrolling: touch;
   }
 
   /* Safe-area inset CSS variables (only non-zero on notched devices) */
   :root {
-    --safe-top:    max(env(safe-area-inset-top),    0px);
+    --safe-top: max(env(safe-area-inset-top), 0px);
     --safe-bottom: max(env(safe-area-inset-bottom), 0px);
-    --safe-left:   max(env(safe-area-inset-left),   0px);
-    --safe-right:  max(env(safe-area-inset-right),  0px);
+    --safe-left: max(env(safe-area-inset-left), 0px);
+    --safe-right: max(env(safe-area-inset-right), 0px);
   }
 
   /* Fluid spacing tokens, the only clamp() allowed for padding (375px→1440px) */
   :root {
-    --space-sec:  clamp(3rem,    0.5rem  + 10vw,   7rem);
-    --space-card:   clamp(1rem,    0.5rem  + 2vw,    2rem);
-    --space-gutter: clamp(1rem,    0.75rem + 2vw,    2.5rem);
+    --space-sec: clamp(3rem, 0.5rem + 10vw, 7rem);
+    --space-card: clamp(1rem, 0.5rem + 2vw, 2rem);
+    --space-gutter: clamp(1rem, 0.75rem + 2vw, 2.5rem);
   }
 }
 
 @layer utilities {
   /* Dynamic viewport height (no URL-bar jumps on mobile) */
-  .h-dvh-safe     { height: calc(100dvh - (var(--safe-top) + var(--safe-bottom))); }
-  .min-h-dvh-safe { min-height: calc(100dvh - (var(--safe-top) + var(--safe-bottom))); }
-  .h-screen-safe  { height: calc(100vh - (var(--safe-top) + var(--safe-bottom))); }
+  .h-dvh-safe {
+    height: calc(100dvh - (var(--safe-top) + var(--safe-bottom)));
+  }
+  .min-h-dvh-safe {
+    min-height: calc(100dvh - (var(--safe-top) + var(--safe-bottom)));
+  }
+  .h-screen-safe {
+    height: calc(100vh - (var(--safe-top) + var(--safe-bottom)));
+  }
 
   /* Safe-area padding helpers */
-  .pt-safe { padding-top:    var(--safe-top); }
-  .pb-safe { padding-bottom: var(--safe-bottom); }
-  .pl-safe { padding-left:   var(--safe-left); }
-  .pr-safe { padding-right:  var(--safe-right); }
-  .px-safe { padding-left:   var(--safe-left); padding-right: var(--safe-right); }
-  .py-safe { padding-top:    var(--safe-top);  padding-bottom: var(--safe-bottom); }
+  .pt-safe {
+    padding-top: var(--safe-top);
+  }
+  .pb-safe {
+    padding-bottom: var(--safe-bottom);
+  }
+  .pl-safe {
+    padding-left: var(--safe-left);
+  }
+  .pr-safe {
+    padding-right: var(--safe-right);
+  }
+  .px-safe {
+    padding-left: var(--safe-left);
+    padding-right: var(--safe-right);
+  }
+  .py-safe {
+    padding-top: var(--safe-top);
+    padding-bottom: var(--safe-bottom);
+  }
 
   /* Section rhythm */
-  .py-section    { padding-top: var(--space-sec); padding-bottom: var(--space-sec); }
-  .py-section-sm { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+  .py-section {
+    padding-top: var(--space-sec);
+    padding-bottom: var(--space-sec);
+  }
+  .py-section-sm {
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+  }
 }
 
 /* Signature write-on: reveals left to right on every full page load. */
 @keyframes signature-write {
-  from { clip-path: inset(0 100% 0 0); }
-  to   { clip-path: inset(0 0 0 0); }
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
 }
 html[data-sign] .signature {
   animation: signature-write 1.4s cubic-bezier(0.65, 0, 0.35, 1) 0.15s both;
 }
 @media (prefers-reduced-motion: reduce) {
-  html[data-sign] .signature { animation: none; }
+  html[data-sign] .signature {
+    animation: none;
+  }
 }
 
 /* Fluid cloud background (FluidBackground.tsx): fades in once its first frame is drawn. */
@@ -443,32 +473,57 @@ html[data-sign] .signature {
   opacity: 0;
   transition: opacity 1.8s ease-out;
 }
-.fluid-bg.is-on { opacity: var(--fluid-opacity); }
+.fluid-bg.is-on {
+  opacity: var(--fluid-opacity);
+}
 /* Still stand-in when WebGL2 is not available or the GPU context is lost. */
 .fluid-bg.is-fallback {
-  background: radial-gradient(ellipse at 89% 46%, hsl(var(--fluid-haze)) 0%, hsl(var(--fluid-deep)) 35%, hsl(var(--background)) 75%);
+  background: radial-gradient(
+    ellipse at 89% 46%,
+    hsl(var(--fluid-haze)) 0%,
+    hsl(var(--fluid-deep)) 35%,
+    hsl(var(--background)) 75%
+  );
 }
 @media (prefers-reduced-motion: reduce) {
-  .fluid-bg { transition: none; }
+  .fluid-bg {
+    transition: none;
+  }
 }
 
 /* First visit: home blocks fade in top to bottom (opacity/transform only, no layout shift). */
 @keyframes reveal-up {
   /* Starts at 0.01, not 0, so the text still counts as a largest contentful paint candidate. */
-  from { opacity: 0.01; transform: translateY(8px); }
-  to   { opacity: 1; transform: none; }
+  from {
+    opacity: 0.01;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 html[data-reveal] .reveal-stack > * {
   /* "backwards", not "both": a forwards fill keeps a transform on the block, which traps position: fixed children such as the project modal. */
   animation: reveal-up 0.5s ease-out backwards;
   animation-delay: calc(var(--i, 0) * 70ms);
 }
-html[data-reveal] .reveal-stack > :nth-child(2) { --i: 1; }
-html[data-reveal] .reveal-stack > :nth-child(3) { --i: 2; }
-html[data-reveal] .reveal-stack > :nth-child(4) { --i: 3; }
-html[data-reveal] .reveal-stack > :nth-child(n + 5) { --i: 4; }
+html[data-reveal] .reveal-stack > :nth-child(2) {
+  --i: 1;
+}
+html[data-reveal] .reveal-stack > :nth-child(3) {
+  --i: 2;
+}
+html[data-reveal] .reveal-stack > :nth-child(4) {
+  --i: 3;
+}
+html[data-reveal] .reveal-stack > :nth-child(n + 5) {
+  --i: 4;
+}
 @media (prefers-reduced-motion: reduce) {
-  html[data-reveal] .reveal-stack > * { animation: none; }
+  html[data-reveal] .reveal-stack > * {
+    animation: none;
+  }
 }
 
 /* ── Brushed-metal surface and border glint ─────────────────────────────────── */
@@ -476,7 +531,12 @@ html[data-reveal] .reveal-stack > :nth-child(n + 5) { --i: 4; }
   overflow: hidden;
   background:
     radial-gradient(120% 55% at 50% 0%, hsl(var(--foreground) / 0.07), transparent 70%),
-    linear-gradient(165deg, hsl(var(--card) / 0.8), hsl(var(--foreground) / 0.05) 55%, hsl(var(--card) / 0.8));
+    linear-gradient(
+      165deg,
+      hsl(var(--card) / 0.8),
+      hsl(var(--foreground) / 0.05) 55%,
+      hsl(var(--card) / 0.8)
+    );
   box-shadow:
     inset 0 1px 0 hsl(var(--foreground) / 0.22),
     inset 0 -1px 0 hsl(var(--foreground) / 0.08),
@@ -492,50 +552,85 @@ html[data-reveal] .reveal-stack > :nth-child(n + 5) { --i: 4; }
   /* A hairline: half a CSS pixel is one device pixel on retina screens, and rounds up to 1px elsewhere. */
   border-width: 0.5px;
 }
-.metal.metal-button::after { padding: 0.5px; }
+.metal.metal-button::after {
+  padding: 0.5px;
+}
 /* On small screens the moving background behind the card hurts reading, so back the translucent gradient with a solid card colour. */
 @media (max-width: 639px) {
-  .metal { background-color: hsl(var(--card)); }
+  .metal {
+    background-color: hsl(var(--card));
+  }
 }
 /* On hover a bright arc travels once around the card edge. */
 @property --glint {
-  syntax: '<angle>';
+  syntax: "<angle>";
   inherits: false;
   initial-value: 0deg;
 }
 .metal::after,
 .glint::after {
-  content: '';
+  content: "";
   position: absolute;
   inset: 0;
   padding: 2px;
   border-radius: inherit;
-  background: conic-gradient(from var(--glint), transparent 0 62%, hsl(var(--foreground) / 0.85) 84%, transparent 100%);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  background: conic-gradient(
+    from var(--glint),
+    transparent 0 62%,
+    hsl(var(--foreground) / 0.85) 84%,
+    transparent 100%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
   mask-composite: exclude;
   opacity: 0;
   pointer-events: none;
 }
-.metal:hover::after { animation: metal-glint 1400ms ease-in-out 1; }
-.glint:hover::after { animation: metal-glint 1400ms ease-in-out 1; }
+.metal:hover::after {
+  animation: metal-glint 1400ms ease-in-out 1;
+}
+.glint:hover::after {
+  animation: metal-glint 1400ms ease-in-out 1;
+}
 @keyframes metal-glint {
-  0% { --glint: 0deg; opacity: 0; }
-  15%, 85% { opacity: 1; }
-  100% { --glint: 360deg; opacity: 0; }
+  0% {
+    --glint: 0deg;
+    opacity: 0;
+  }
+  15%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    --glint: 360deg;
+    opacity: 0;
+  }
 }
 /* Far to near: invisible at the left edge, solid toward the right, and fading out at the top. */
 .horizon-fade {
-  mask-image: linear-gradient(to right, transparent 0%, black 80%), linear-gradient(to top, black 70%, transparent);
+  mask-image:
+    linear-gradient(to right, transparent 0%, black 80%),
+    linear-gradient(to top, black 70%, transparent);
   mask-composite: intersect;
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 80%), linear-gradient(to top, black 70%, transparent);
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, black 80%),
+    linear-gradient(to top, black 70%, transparent);
   -webkit-mask-composite: source-in;
 }
-.dither-fade { mask-image: linear-gradient(to top, black 75%, transparent); -webkit-mask-image: linear-gradient(to top, black 75%, transparent); }
+.dither-fade {
+  mask-image: linear-gradient(to top, black 75%, transparent);
+  -webkit-mask-image: linear-gradient(to top, black 75%, transparent);
+}
 @media (prefers-reduced-motion: reduce) {
   .metal:hover::after,
-  .glint:hover::after { animation: none; }
+  .glint:hover::after {
+    animation: none;
+  }
 }
 
 /* Recharts focuses its surface on click; keep the ring for keyboard users only. */
@@ -551,16 +646,28 @@ html[data-reveal] .reveal-stack > :nth-child(n + 5) { --i: 4; }
   background: hsl(var(--surface-glass));
   box-shadow: var(--shadow-1);
   backdrop-filter: blur(12px);
-  transition: transform 0.15s ease-out, box-shadow 0.15s ease-out, border-color 0.35s ease;
+  transition:
+    transform 0.15s ease-out,
+    box-shadow 0.15s ease-out,
+    border-color 0.35s ease;
 }
-.about-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-2); }
+.about-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-2);
+}
 @media (hover: hover) {
-  .about-card:hover { border-color: hsl(var(--border-glass-hover)); }
+  .about-card:hover {
+    border-color: hsl(var(--border-glass-hover));
+  }
 }
 /* A 1px dashed rule on the top edge with wider gaps than a CSS dashed border (3px dash, 6px gap). The transparent border keeps the 1px a real border would take. */
 .dashed-rule {
   border-top: 1px solid transparent;
-  background-image: linear-gradient(to right, hsl(var(--foreground) / 0.25) 0 3px, transparent 3px 9px);
+  background-image: linear-gradient(
+    to right,
+    hsl(var(--foreground) / 0.25) 0 3px,
+    transparent 3px 9px
+  );
   background-size: 9px 1px;
   background-repeat: repeat-x;
   background-position: top left;
@@ -574,19 +681,30 @@ html[data-reveal] .reveal-stack > :nth-child(n + 5) { --i: 4; }
   height: 3.5rem;
   border-radius: 9999px;
   color: hsl(var(--background));
-  background: radial-gradient(circle at 30% 25%, hsl(var(--foreground) / 0.55), hsl(var(--foreground)) 70%);
-  box-shadow: inset 0 2px 4px hsl(var(--background) / 0.35), 0 8px 20px hsl(var(--foreground) / 0.2);
+  background: radial-gradient(
+    circle at 30% 25%,
+    hsl(var(--foreground) / 0.55),
+    hsl(var(--foreground)) 70%
+  );
+  box-shadow:
+    inset 0 2px 4px hsl(var(--background) / 0.35),
+    0 8px 20px hsl(var(--foreground) / 0.2);
   animation: orb-float 5s ease-in-out infinite;
   animation-delay: calc(var(--i, 0) * -1.2s);
 }
 @keyframes orb-float {
-  50% { transform: translateY(-4px); }
+  50% {
+    transform: translateY(-4px);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .orb { animation: none; }
-  .about-card { transition: none; }
+  .orb {
+    animation: none;
+  }
+  .about-card {
+    transition: none;
+  }
 }
-
 
 /* Image loading: blur-up + shimmer effect for lazy-loaded images */
 @keyframes shimmer-loading {
@@ -642,7 +760,9 @@ html[data-reveal] .reveal-stack > :nth-child(n + 5) { --i: 4; }
   max-width: 100%;
   padding: 0.25rem 0;
   border-radius: 9999px;
-  transition: max-width 0.5s cubic-bezier(0.4, 0, 0.2, 1), padding 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  transition:
+    max-width 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+    padding 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
 .site-header-bar::before {
   content: "";
@@ -657,7 +777,9 @@ html[data-reveal] .reveal-stack > :nth-child(n + 5) { --i: 4; }
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.4s ease-in-out, visibility 0s 0.4s;
+  transition:
+    opacity 0.4s ease-in-out,
+    visibility 0s 0.4s;
 }
 .site-header-bar.is-scrolled {
   max-width: 56rem;
@@ -666,9 +788,13 @@ html[data-reveal] .reveal-stack > :nth-child(n + 5) { --i: 4; }
 .site-header-bar.is-scrolled::before {
   opacity: 1;
   visibility: visible;
-  transition: opacity 0.4s ease-in-out, visibility 0s;
+  transition:
+    opacity 0.4s ease-in-out,
+    visibility 0s;
 }
 @media (prefers-reduced-motion: reduce) {
   .site-header-bar,
-  .site-header-bar::before { transition: none; }
+  .site-header-bar::before {
+    transition: none;
+  }
 }
