@@ -15,7 +15,8 @@
       "!!**/bun.lock",
       "!!**/public/scratch",
       "!!**/public/static/memories",
-      "!!**/*.svg"
+      "!!**/*.svg",
+      "!!**/*.md"
     ]
   },
   "formatter": {
@@ -36,6 +37,11 @@
       "quoteStyle": "single",
       "semicolons": "asNeeded",
       "trailingCommas": "all"
+    }
+  },
+  "css": {
+    "parser": {
+      "tailwindDirectives": true
     }
   },
   "assist": {
