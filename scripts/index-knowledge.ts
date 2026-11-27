@@ -74,11 +74,14 @@ async function parseWithLlamaParse(filePath: string, apiKey: string): Promise<st
     await new Promise((r) => setTimeout(r, 2000))
     attempts++
 
-    const statusRes = await fetch(`https://api.cloud.llamaindex.ai/api/v2/parse/${jobId}?expand=markdown`, {
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
+    const statusRes = await fetch(
+      `https://api.cloud.llamaindex.ai/api/v2/parse/${jobId}?expand=markdown`,
+      {
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+        },
       },
-    })
+    )
 
     if (!statusRes.ok) {
       continue
@@ -94,11 +97,13 @@ async function parseWithLlamaParse(filePath: string, apiKey: string): Promise<st
           .map((p: { markdown?: string }) => p.markdown || '')
           .join('\n\n')
       }
-      return typeof jobStatus.markdown === 'string' ? jobStatus.markdown : (jobStatus.text || '')
+      return typeof jobStatus.markdown === 'string' ? jobStatus.markdown : jobStatus.text || ''
     }
 
     if (status === 'ERROR' || status === 'FAILED') {
-      throw new Error(`LlamaParse job failed: ${JSON.stringify(jobStatus.job?.error_message || jobStatus.error)}`)
+      throw new Error(
+        `LlamaParse job failed: ${JSON.stringify(jobStatus.job?.error_message || jobStatus.error)}`,
+      )
     }
   }
 
@@ -112,7 +117,7 @@ async function parsePdfWithGemini(filePath: string): Promise<string> {
   const fileName = path.basename(filePath)
   console.log(`[Gemini Vision Fallback] Parsing ${fileName}...`)
   const fileData = fs.readFileSync(filePath)
-  
+
   const res = await generateText({
     model: google('gemini-3.5-flash-lite'),
     messages: [
@@ -184,7 +189,9 @@ async function main() {
       if (!parsed && ext === '.pdf' && googleKey) {
         try {
           const content = await parsePdfWithGemini(filePath)
-          console.log(`[Gemini Vision Fallback] Successfully extracted ${file} (${content.length} chars)`)
+          console.log(
+            `[Gemini Vision Fallback] Successfully extracted ${file} (${content.length} chars)`,
+          )
           documents.push({ name: file, content })
           parsed = true
         } catch (geminiErr) {
@@ -193,13 +200,17 @@ async function main() {
       }
 
       if (!parsed) {
-        console.warn(`[Warning] Could not parse ${file}. Ensure LLAMA_CLOUD_API_KEY or GOOGLE_GENERATIVE_AI_API_KEY is valid.`)
+        console.warn(
+          `[Warning] Could not parse ${file}. Ensure LLAMA_CLOUD_API_KEY or GOOGLE_GENERATIVE_AI_API_KEY is valid.`,
+        )
       }
     }
   }
 
   if (documents.length === 0) {
-    console.log('No documents found to index. Place .md, .txt, or .pdf files in the knowledge/ folder.')
+    console.log(
+      'No documents found to index. Place .md, .txt, or .pdf files in the knowledge/ folder.',
+    )
     return
   }
 

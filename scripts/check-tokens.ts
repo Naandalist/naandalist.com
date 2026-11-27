@@ -15,15 +15,36 @@ export interface Violation {
 const SIDES = '(?:t|b|l|r|tl|tr|bl|br|s|e)'
 
 const RULES: { rule: string; pattern: RegExp }[] = [
-  { rule: 'padding off the 2/4/8/12/16/20 grid', pattern: /\b(?:p|px|py|pt|pb|pl|pr|ps|pe)-(?:1\.5|2\.5|3\.5)\b/g },
+  {
+    rule: 'padding off the 2/4/8/12/16/20 grid',
+    pattern: /\b(?:p|px|py|pt|pb|pl|pr|ps|pe)-(?:1\.5|2\.5|3\.5)\b/g,
+  },
   // Safe-area insets are allowed because the notch is not part of our scale.
-  { rule: 'arbitrary padding', pattern: /\b(?:p|px|py|pt|pb|pl|pr)-\[(?![^\]]*safe-area)[^\]]+\]/g },
-  { rule: 'removed text class', pattern: /(?<![\w-])text-(?:h1|h2|h3|hero|body|md|fluid-[a-z0-9]+)(?![\w-])/g },
+  {
+    rule: 'arbitrary padding',
+    pattern: /\b(?:p|px|py|pt|pb|pl|pr)-\[(?![^\]]*safe-area)[^\]]+\]/g,
+  },
+  {
+    rule: 'removed text class',
+    pattern: /(?<![\w-])text-(?:h1|h2|h3|hero|body|md|fluid-[a-z0-9]+)(?![\w-])/g,
+  },
   { rule: 'arbitrary text size', pattern: /(?<![\w-])text-\[[^\]]+\]/g },
-  { rule: 'radius not in tokens', pattern: new RegExp(`(?<![\\w-])rounded(?:-${SIDES})?-(?:2xl|3xl|4xl)(?![\\w-])`, 'g') },
-  { rule: 'arbitrary radius', pattern: new RegExp(`(?<![\\w-])rounded(?:-${SIDES})?-\\[(?!inherit)[^\\]]+\\]`, 'g') },
-  { rule: 'radius without a size', pattern: new RegExp(`(?<![\\w-])rounded(?:-${SIDES})?(?![\\w-])`, 'g') },
-  { rule: 'shadow not in tokens', pattern: /(?<![\w-])shadow-(?:xs|sm|md|lg|xl|2xl|inner)(?![\w-])/g },
+  {
+    rule: 'radius not in tokens',
+    pattern: new RegExp(`(?<![\\w-])rounded(?:-${SIDES})?-(?:2xl|3xl|4xl)(?![\\w-])`, 'g'),
+  },
+  {
+    rule: 'arbitrary radius',
+    pattern: new RegExp(`(?<![\\w-])rounded(?:-${SIDES})?-\\[(?!inherit)[^\\]]+\\]`, 'g'),
+  },
+  {
+    rule: 'radius without a size',
+    pattern: new RegExp(`(?<![\\w-])rounded(?:-${SIDES})?(?![\\w-])`, 'g'),
+  },
+  {
+    rule: 'shadow not in tokens',
+    pattern: /(?<![\w-])shadow-(?:xs|sm|md|lg|xl|2xl|inner)(?![\w-])/g,
+  },
   { rule: 'shadow without a token', pattern: /(?<![\w-])shadow(?![\w[-])/g },
   { rule: 'arbitrary shadow', pattern: /(?<![\w-])shadow-\[[^\]]+\]/g },
 ]
@@ -51,7 +72,9 @@ export function findViolations(source: string): Violation[] {
       found.push({ token: m[0], line, rule, index: m.index ?? 0 })
     }
   }
-  return found.sort((a, b) => a.index - b.index).map(({ token, line, rule }) => ({ token, line, rule }))
+  return found
+    .sort((a, b) => a.index - b.index)
+    .map(({ token, line, rule }) => ({ token, line, rule }))
 }
 
 async function main() {
