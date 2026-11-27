@@ -8,18 +8,12 @@ const blog = defineCollection({
     z.object({
       title: z
         .string()
-        .max(
-          60,
-          'Title should be 60 characters or less for optimal Open Graph display.',
-        ),
+        .max(60, 'Title should be 60 characters or less for optimal Open Graph display.'),
       /** One-line deck shown under the title on the post page. */
       subtitle: z.string().optional(),
       description: z
         .string()
-        .max(
-          155,
-          'Description should be 155 characters or less for optimal Open Graph display.',
-        ),
+        .max(155, 'Description should be 155 characters or less for optimal Open Graph display.'),
       date: z.coerce.date(),
       /** Set when a post is edited after publishing. Feeds dateModified and the sitemap. */
       updated: z.coerce.date().optional(),

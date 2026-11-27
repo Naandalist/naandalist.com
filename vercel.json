@@ -11,7 +11,11 @@
     { "source": "/authors/", "destination": "/about", "permanent": true },
     { "source": "/sitemap.xml", "destination": "/sitemap-index.xml", "permanent": true },
     { "source": "/sitemap.xml/", "destination": "/sitemap-index.xml", "permanent": true },
-    { "source": "/resume", "destination": "/resume/Listiananda-Apriliawan-Frontend-Engineer.pdf", "permanent": false }
+    {
+      "source": "/resume",
+      "destination": "/resume/Listiananda-Apriliawan-Frontend-Engineer.pdf",
+      "permanent": false
+    }
   ],
   "headers": [
     {
@@ -24,11 +28,15 @@
     },
     {
       "source": "/(static|assets)/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }]
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }
+      ]
     },
     {
       "source": "/((?!_astro/|static/|assets/|fonts/|favicons/).*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate, no-transform" }]
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate, no-transform" }
+      ]
     }
   ]
 }

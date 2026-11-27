@@ -6,10 +6,7 @@ import tailwindcss from '@tailwindcss/vite'
 import vercel from '@astrojs/vercel'
 import sectionize from '@hbsnow/rehype-sectionize'
 import { transformerCopyButton } from '@rehype-pretty/transformers'
-import {
-  transformerMetaHighlight,
-  transformerNotationDiff,
-} from '@shikijs/transformers'
+import { transformerMetaHighlight, transformerNotationDiff } from '@shikijs/transformers'
 import { defineConfig } from 'astro/config'
 import { loadEnv } from 'vite'
 import icon from 'astro-icon'
@@ -24,8 +21,8 @@ import { unified } from '@astrojs/markdown-remark'
 // Astro dev only puts .env values on import.meta.env. Server code such as the API routes reads
 // process.env, so fill it here. Existing variables win, and on Vercel there is no .env file.
 const mode = process.env.NODE_ENV === 'production' ? 'production' : 'development'
-for (const [key, value] of Object.entries(loadEnv(mode, process.cwd(), ''))) process.env[key] ??= value
-
+for (const [key, value] of Object.entries(loadEnv(mode, process.cwd(), '')))
+  process.env[key] ??= value
 
 // https://astro.build/config
 export default defineConfig({
@@ -100,5 +97,5 @@ export default defineConfig({
   },
   devToolbar: {
     enabled: false,
-  }
+  },
 })
