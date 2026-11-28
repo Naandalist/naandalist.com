@@ -1,10 +1,10 @@
-import type { APIRoute } from 'astro'
-import { streamText } from 'ai'
 import { createGoogleGenerativeAI } from '@ai-sdk/google'
 import { createOpenAI } from '@ai-sdk/openai'
-import { checkRateLimit } from '@/lib/ratelimit'
+import { type LanguageModel, streamText } from 'ai'
+import type { APIRoute } from 'astro'
 import { sanitizeChatMessages } from '@/lib/chat-messages'
 import { searchKnowledge } from '@/lib/rag/pinecone'
+import { checkRateLimit } from '@/lib/ratelimit'
 
 export const prerender = false
 
@@ -23,7 +23,6 @@ export const POST: APIRoute = async ({ request }) => {
       })
     }
 
-    // Rate limiting with signed cookies (privacy-friendly, no IP stored)
     const rateLimit = checkRateLimit(request)
 
     if (!rateLimit.allowed) {
@@ -44,17 +43,19 @@ export const POST: APIRoute = async ({ request }) => {
       })
     }
 
-    // API Keys
     const googleApiKey =
       process.env.GOOGLE_GENERATIVE_AI_API_KEY ||
       import.meta.env.GOOGLE_GENERATIVE_AI_API_KEY ||
       process.env.GOOGLE_API_KEY
     const openaiApiKey = process.env.OPENAI_API_KEY || import.meta.env.OPENAI_API_KEY
-    const hcApiKey = process.env.HC_API_KEY || import.meta.env.HC_API_KEY
-    const hcBaseUrl = process.env.HC_BASE_URL || import.meta.env.HC_BASE_URL
-    const hcModel = process.env.HC_AI_MODEL || import.meta.env.HC_AI_MODEL || 'openai/gpt-4o-mini'
+    const kenariApiKey = process.env.KENARI_KEY || import.meta.env.KENARI_KEY
+    const kenariBaseUrl = (process.env.KENARI_URL || import.meta.env.KENARI_URL || '').replace(
+      /\/chat\/completions\/?$/,
+      '',
+    )
+    const kenariModel =
+      process.env.KENARI_MODEL || import.meta.env.KENARI_MODEL || 'glm-4-7-flash:free'
 
-    // Retrieve context from Pinecone (Integrated Inference or vector fallback)
     const lastUserMessage = messages[messages.length - 1]
     let contextText = ''
 
@@ -107,68 +108,97 @@ KNOWLEDGE BASE CONTEXT:
 ${contextText || 'No specific document context retrieved. Rely on core profile knowledge.'}
 `
 
-    // Already sanitized above: only user and assistant turns reach the model.
     const modelMessages = messages
 
-    // Provider order: HC, then Google Gemini, then OpenAI. The first one configured wins.
-    let resultStream: ReturnType<typeof streamText> | null = null
+    const providers: { name: string; model: () => LanguageModel; maxOutputTokens?: number }[] = []
 
-    if (hcApiKey && hcBaseUrl) {
-      // HC is an OpenAI-compatible proxy. It speaks Chat Completions, not the Responses API,
-      // so the model must come from .chat().
-      const hc = createOpenAI({ name: 'hc', apiKey: hcApiKey, baseURL: hcBaseUrl })
-      resultStream = streamText({
-        model: hc.chat(hcModel),
-        system: systemPrompt,
-        messages: modelMessages,
-        maxOutputTokens: 200,
+    if (kenariApiKey && kenariBaseUrl) {
+      providers.push({
+        name: 'kenari',
+        maxOutputTokens: 1500,
+        model: () =>
+          createOpenAI({ name: 'kenari', apiKey: kenariApiKey, baseURL: kenariBaseUrl }).chat(
+            kenariModel,
+          ),
+      })
+    }
+    if (googleApiKey) {
+      providers.push({
+        name: 'google',
+        model: () => createGoogleGenerativeAI({ apiKey: googleApiKey })('gemini-3.5-flash-lite'),
+      })
+    }
+    if (openaiApiKey) {
+      providers.push({
+        name: 'openai',
+        model: () => createOpenAI({ apiKey: openaiApiKey })('gpt-4o-mini'),
       })
     }
 
-    if (!resultStream && googleApiKey) {
-      try {
-        const googleProvider = createGoogleGenerativeAI({ apiKey: googleApiKey })
-        resultStream = streamText({
-          model: googleProvider('gemini-3.5-flash-lite'),
-          system: systemPrompt,
-          messages: modelMessages,
-          maxOutputTokens: 200,
-        })
-      } catch (geminiError) {
-        console.warn(
-          'Google Gemini chat initialization failed, falling back to OpenAI:',
-          geminiError,
-        )
-      }
-    }
-
-    if (!resultStream && openaiApiKey) {
-      const openaiProvider = createOpenAI({ apiKey: openaiApiKey })
-      resultStream = streamText({
-        model: openaiProvider('gpt-4o-mini'),
-        system: systemPrompt,
-        messages: modelMessages,
-        maxOutputTokens: 200,
-      })
-    }
-
-    if (!resultStream) {
+    if (providers.length === 0) {
       throw new Error(
-        'No available LLM provider. Configure HC_API_KEY with HC_BASE_URL, GOOGLE_GENERATIVE_AI_API_KEY or OPENAI_API_KEY.',
+        'No available LLM provider. Configure KENARI_KEY with KENARI_URL, GOOGLE_GENERATIVE_AI_API_KEY or OPENAI_API_KEY.',
       )
     }
 
-    // Stream out chunks in Vercel AI SDK text-delta protocol (consumed by ChatInterface.tsx)
+    let textStream: AsyncIterator<string> | null = null
+    let firstChunk = ''
+
+    for (const provider of providers) {
+      let providerError: unknown = null
+      try {
+        const result = streamText({
+          model: provider.model(),
+          system: systemPrompt,
+          messages: modelMessages,
+          maxOutputTokens: provider.maxOutputTokens ?? 200,
+          onError: ({ error }) => {
+            providerError = error
+          },
+        })
+        const iterator = result.textStream[Symbol.asyncIterator]()
+        const first = await iterator.next()
+        if (!first.done && first.value) {
+          textStream = iterator
+          firstChunk = first.value
+          break
+        }
+        console.error(`Chat provider "${provider.name}" returned no text:`, providerError)
+      } catch (err) {
+        console.error(`Chat provider "${provider.name}" failed:`, providerError ?? err)
+      }
+    }
+
+    if (!textStream) {
+      return new Response(
+        JSON.stringify({
+          error: 'chat_unavailable',
+          message: 'The chat is unavailable right now. Please try again later.',
+        }),
+        {
+          status: 503,
+          headers: {
+            'Content-Type': 'application/json',
+            'Set-Cookie': rateLimit.setCookie,
+          },
+        },
+      )
+    }
+
+    const stream = textStream
     const encoder = new TextEncoder()
+    const send = (controller: ReadableStreamDefaultController, textDelta: string) => {
+      const payload = JSON.stringify({ type: 'text-delta', textDelta })
+      controller.enqueue(encoder.encode(`0:${payload}\n`))
+    }
     const readableStream = new ReadableStream({
       async start(controller) {
         try {
-          for await (const textDelta of resultStream.textStream) {
-            const payload = JSON.stringify({
-              type: 'text-delta',
-              textDelta,
-            })
-            controller.enqueue(encoder.encode(`0:${payload}\n`))
+          send(controller, firstChunk)
+          while (true) {
+            const next = await stream.next()
+            if (next.done) break
+            send(controller, next.value)
           }
         } catch (streamError) {
           console.error('Error during streaming text output:', streamError)

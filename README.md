@@ -46,7 +46,7 @@ bun run dev
 
 Useful scripts: `bun run build` (type check and build), `bun run lint` (Biome), `bun run check:tokens` (design token lint), `bun test`, and `bun run index-knowledge` (rebuild the chatbot index).
 
-Environment variables go in `.env`. Names only, never commit values: `GITHUB_TOKEN` (optional, read-only), `LASTFM_API_KEY` (Last.fm read-only key for `/api/lastfm`), `PINECONE_API_KEY`, `PINECONE_INDEX`, `PINECONE_NAMESPACE`, `HC_API_KEY` and `HC_BASE_URL` (OpenAI-compatible chat provider, tried first), `HC_AI_MODEL` (optional, default `openai/gpt-4o-mini`), `GOOGLE_GENERATIVE_AI_API_KEY`, `OPENAI_API_KEY`, `RATE_LIMIT_SECRET`, `PUBLIC_WAKATIME_API_URL` (base URL for the Wakatime stats API, exposed to the client since `WakatimeBox` fetches it in the browser).
+Environment variables go in `.env`. Names only, never commit values: `GITHUB_TOKEN` (optional, read-only), `LASTFM_API_KEY` (Last.fm read-only key for `/api/lastfm`), `PINECONE_API_KEY`, `PINECONE_INDEX`, `PINECONE_NAMESPACE`, `KENARI_KEY`, `KENARI_URL` and `KENARI_MODEL` (optional, default `glm-4-7-flash:free`; OpenAI-compatible chat provider, tried first), `GOOGLE_GENERATIVE_AI_API_KEY`, `OPENAI_API_KEY`, `RATE_LIMIT_SECRET`, `PUBLIC_WAKATIME_API_URL` (base URL for the Wakatime stats API, exposed to the client since `WakatimeBox` fetches it in the browser).
 
 ---
 
