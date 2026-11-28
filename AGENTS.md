@@ -23,6 +23,7 @@ Personal site for naandalist. Astro (static output, Vercel adapter) with React i
 - Names say what changed. Never a plan label (`milestone-1`, `task-2`, `wip`, "finishing task") and never `(#N)`.
 - Never edit protected paths: `bun.lock`, `.env*`.
 - Touch only what the task needs. Do not add a dependency without asking.
+- Do not add comments to code. The commit message carries the intent. Keep comments that already exist unless the task removes the code they describe, and keep tool directives such as `token-ok` with a reason.
 
 ## Editing UI
 
