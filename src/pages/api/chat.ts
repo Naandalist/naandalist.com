@@ -1,6 +1,5 @@
-import { createGoogleGenerativeAI } from '@ai-sdk/google'
 import { createOpenAI } from '@ai-sdk/openai'
-import { type LanguageModel, streamText } from 'ai'
+import { streamText } from 'ai'
 import type { APIRoute } from 'astro'
 import { sanitizeChatMessages } from '@/lib/chat-messages'
 import { searchKnowledge } from '@/lib/rag/pinecone'
@@ -43,11 +42,6 @@ export const POST: APIRoute = async ({ request }) => {
       })
     }
 
-    const googleApiKey =
-      process.env.GOOGLE_GENERATIVE_AI_API_KEY ||
-      import.meta.env.GOOGLE_GENERATIVE_AI_API_KEY ||
-      process.env.GOOGLE_API_KEY
-    const openaiApiKey = process.env.OPENAI_API_KEY || import.meta.env.OPENAI_API_KEY
     const kenariApiKey = process.env.KENARI_KEY || import.meta.env.KENARI_KEY
     const kenariBaseUrl = (process.env.KENARI_URL || import.meta.env.KENARI_URL || '').replace(
       /\/chat\/completions\/?$/,
@@ -110,63 +104,35 @@ ${contextText || 'No specific document context retrieved. Rely on core profile k
 
     const modelMessages = messages
 
-    const providers: { name: string; model: () => LanguageModel; maxOutputTokens?: number }[] = []
-
-    if (kenariApiKey && kenariBaseUrl) {
-      providers.push({
-        name: 'kenari',
-        maxOutputTokens: 1500,
-        model: () =>
-          createOpenAI({ name: 'kenari', apiKey: kenariApiKey, baseURL: kenariBaseUrl }).chat(
-            kenariModel,
-          ),
-      })
-    }
-    if (googleApiKey) {
-      providers.push({
-        name: 'google',
-        model: () => createGoogleGenerativeAI({ apiKey: googleApiKey })('gemini-3.5-flash-lite'),
-      })
-    }
-    if (openaiApiKey) {
-      providers.push({
-        name: 'openai',
-        model: () => createOpenAI({ apiKey: openaiApiKey })('gpt-4o-mini'),
-      })
-    }
-
-    if (providers.length === 0) {
-      throw new Error(
-        'No available LLM provider. Configure KENARI_KEY with KENARI_URL, GOOGLE_GENERATIVE_AI_API_KEY or OPENAI_API_KEY.',
-      )
+    if (!kenariApiKey || !kenariBaseUrl) {
+      throw new Error('No available LLM provider. Configure KENARI_KEY with KENARI_URL.')
     }
 
     let textStream: AsyncIterator<string> | null = null
     let firstChunk = ''
+    let providerError: unknown = null
 
-    for (const provider of providers) {
-      let providerError: unknown = null
-      try {
-        const result = streamText({
-          model: provider.model(),
-          system: systemPrompt,
-          messages: modelMessages,
-          maxOutputTokens: provider.maxOutputTokens ?? 200,
-          onError: ({ error }) => {
-            providerError = error
-          },
-        })
-        const iterator = result.textStream[Symbol.asyncIterator]()
-        const first = await iterator.next()
-        if (!first.done && first.value) {
-          textStream = iterator
-          firstChunk = first.value
-          break
-        }
-        console.error(`Chat provider "${provider.name}" returned no text:`, providerError)
-      } catch (err) {
-        console.error(`Chat provider "${provider.name}" failed:`, providerError ?? err)
+    try {
+      const kenari = createOpenAI({ name: 'kenari', apiKey: kenariApiKey, baseURL: kenariBaseUrl })
+      const result = streamText({
+        model: kenari.chat(kenariModel),
+        system: systemPrompt,
+        messages: modelMessages,
+        maxOutputTokens: 1500,
+        onError: ({ error }) => {
+          providerError = error
+        },
+      })
+      const iterator = result.textStream[Symbol.asyncIterator]()
+      const first = await iterator.next()
+      if (!first.done && first.value) {
+        textStream = iterator
+        firstChunk = first.value
+      } else {
+        console.error('Chat provider "kenari" returned no text:', providerError)
       }
+    } catch (err) {
+      console.error('Chat provider "kenari" failed:', providerError ?? err)
     }
 
     if (!textStream) {
