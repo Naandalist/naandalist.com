@@ -9,7 +9,7 @@ Personal site for naandalist. Astro (static output, Vercel adapter) with React i
 
 ## Commands
 
-- Gate (run before every PR, same as CI): `bun run check && bun run lint && bun run check:tokens && bun test && bun run build`
+- Gate (run before every push, same as CI): `bun run check && bun run lint && bun run check:tokens && bun test && bun run build`
 - Dev: `bun install`, `bun run dev`
 - Type check: `bun run check`. Lint: `bun run lint` (Biome). Token lint: `bun run check:tokens`. Build: `bun run build`. Test: `bun test` (one file: `bun test tests/github.test.ts`)
 - Format with Biome locally: `bun run format`. Format is not in the gate yet; do not mass-reformat unless that is the task.
@@ -18,7 +18,7 @@ Personal site for naandalist. Astro (static output, Vercel adapter) with React i
 
 ## Workflow
 
-- Branch from `main`. One task is one branch and one PR.
+- Work directly on `main`. Solo project: no feature branches or PRs needed. Run the gate before pushing.
 - Commits are one line, `type(scope): summary`, no trailer. Types: `feat`, `fix`, `hotfix`, `docs`, `style`, `refactor`, `test`, `chore`, `perf`, `revert`, `ci`, `build`. Scope is required.
 - Names say what changed. Never a plan label (`milestone-1`, `task-2`, `wip`, "finishing task") and never `(#N)`.
 - Never edit protected paths: `bun.lock`, `.env*`.
