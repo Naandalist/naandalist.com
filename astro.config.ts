@@ -28,6 +28,10 @@ for (const [key, value] of Object.entries(loadEnv(mode, process.cwd(), '')))
 export default defineConfig({
   site: 'https://naandalist.com',
   output: 'static',
+  prefetch: {
+    prefetchAll: true,
+    defaultStrategy: 'hover',
+  },
   build: {
     inlineStylesheets: 'always',
   },

@@ -1,3 +1,4 @@
+import { prefetch } from 'astro:prefetch'
 import { Menu } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Button } from '@/components/ui/Button'
@@ -12,6 +13,11 @@ import { NAV_LINKS } from '@/consts'
 const MobileMenu = () => {
   const [isOpen, setIsOpen] = useState(false)
 
+  const handleOpenChange = (open: boolean) => {
+    setIsOpen(open)
+    if (open) for (const item of NAV_LINKS) prefetch(item.href)
+  }
+
   useEffect(() => {
     const handleViewTransitionStart = () => {
       setIsOpen(false)
@@ -25,7 +31,7 @@ const MobileMenu = () => {
   }, [])
 
   return (
-    <DropdownMenu open={isOpen} onOpenChange={setIsOpen} modal={false}>
+    <DropdownMenu open={isOpen} onOpenChange={handleOpenChange} modal={false}>
       <DropdownMenuTrigger asChild>
         <Button
           variant="outline"
