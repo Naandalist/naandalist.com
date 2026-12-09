@@ -96,6 +96,8 @@ Glass rules:
 - Override a glass border colour with the variable, for example `[--border-glass:var(--foreground)_/_0.25]`. Pin the hover colour with `[--border-glass-hover:...]`.
 - Do not fade edges with an opaque `from-background` gradient. Use a mask (`mask-x-from-[...]`, `mask-t-from-[...]`) so it works on glass.
 - Tech icons use the coloured files in `public/static/skills` (via `StackIcon`) first, and a mono icon only when none exists.
+- After adding or changing a file in `public/static/skills`, run `bun scripts/build-skill-sprite.ts`. `StackIcon` paints from the generated sprite sheets in `src/assets/skills`, and a test fails when the sprite is out of date.
+- New project covers in `public/static/projects` need `bun scripts/build-project-images.ts` for the 640 and 1080 wide copies used by `srcset`.
 
 Navbar: `.site-header-bar` in `global.css` is bare at the top. A script in `Header.astro` adds `is-scrolled` after 80px of scroll, which narrows the bar and fades in a glass pill on `::before`.
 
