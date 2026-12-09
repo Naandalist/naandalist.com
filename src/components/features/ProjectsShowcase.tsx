@@ -80,6 +80,11 @@ function isVideo(src: string) {
   return VIDEO_RE.test(src)
 }
 
+export function coverSrcSet(src: string) {
+  const base = src.match(/^(\/static\/projects\/[^/]+)\.webp$/)?.[1]
+  return base ? `${base}-640.webp 640w, ${base}-1080.webp 1080w, ${src} 1920w` : undefined
+}
+
 type Props = {
   projects: ProjectItem[]
 }
@@ -411,6 +416,10 @@ function ProjectCard({ project, onOpenModal }: { project: ProjectItem; onOpenMod
               if (el?.complete && el.naturalWidth > 0) setImgLoaded(true)
             }}
             src={assetSrc}
+            srcSet={coverSrcSet(assetSrc)}
+            sizes="(min-width: 1152px) 544px, (min-width: 640px) 50vw, 100vw"
+            width={640}
+            height={400}
             alt={project.name}
             loading="lazy"
             decoding="async"
@@ -623,6 +632,8 @@ function ProjectModal({ project, onClose }: { project: ProjectItem; onClose: () 
                   if (el?.complete && el.naturalWidth > 0) setImgLoaded(true)
                 }}
                 src={assetSrc}
+                srcSet={coverSrcSet(assetSrc)}
+                sizes="(min-width: 768px) 72vw, 100vw"
                 alt={project.name}
                 loading="lazy"
                 onLoad={() => setImgLoaded(true)}
