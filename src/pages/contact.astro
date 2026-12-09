@@ -4,6 +4,7 @@ import Container from '@/components/Container.astro'
 import Layout from '@/layouts/Layout.astro'
 import { contactPageLd, breadcrumbLd, personLd } from '@/lib/jsonld'
 import { getEntry } from 'astro:content'
+import { ArrowRight, ArrowUpRight, Briefcase, Bug, Copy, Laptop, Sparkles } from 'lucide-react'
 import { FaLinkedinIn } from 'react-icons/fa'
 import { PiEnvelope } from 'react-icons/pi'
 import {
@@ -19,47 +20,66 @@ import {
 
 const author = await getEntry('authors', 'naandalist')
 const mail = author?.data.mail ?? 'dev@naandalist.com'
+const linkedin = author?.data.linkedin ?? 'https://linkedin.com/in/naandalist'
+const timeZone = author?.data.home?.timeZone ?? 'Asia/Jakarta'
+const openToWork = Boolean(author?.data.home?.openToWork)
 
-const channels = [
-  { label: 'Email', value: mail, href: `mailto:${mail}`, Icon: PiEnvelope },
+const intents = [
   {
-    label: 'LinkedIn',
-    value: 'naandalist',
-    href: author?.data.linkedin ?? 'https://linkedin.com/in/naandalist',
-    Icon: FaLinkedinIn,
+    id: 'fulltime',
+    title: 'Full-time role',
+    text: 'A fullstack position with React Native or Next.js at the core.',
+    Icon: Briefcase,
+    subject: 'Full-time role',
+    body: 'Hi Nanda,\n\nCompany:\nRole:\nOnsite, remote, or hybrid:\nLink to the job post:\n\n',
   },
   {
-    label: 'GitHub',
-    value: 'naandalist',
-    href: author?.data.github ?? 'https://github.com/naandalist',
-    Icon: SiGithub,
+    id: 'freelance',
+    title: 'Freelance project',
+    text: 'A web app, mobile app, or backend built from a brief.',
+    Icon: Laptop,
+    subject: 'Freelance project',
+    body: 'Hi Nanda,\n\nWhat I want to build:\nWho it is for:\nTimeline:\nBudget range:\n\n',
   },
-  { label: 'X', value: '@nawndalist', href: 'https://x.com/nawndalist', Icon: SiX },
+  {
+    id: 'bugfix',
+    title: 'Bug fixing',
+    text: 'A production issue traced to its cause and fixed.',
+    Icon: Bug,
+    subject: 'Bug fixing',
+    body: "Hi Nanda,\n\nApp or repo:\nWhat is broken:\nSince when:\nStack:\n\n",
+  },
+  {
+    id: 'cleanup',
+    title: 'Vibe code cleanup',
+    text: 'AI-generated code made reliable and maintainable.',
+    Icon: Sparkles,
+    subject: 'Vibe code cleanup',
+    body: 'Hi Nanda,\n\nWhat the app does:\nHow it was built:\nWhat is not working:\n\n',
+  },
+]
+
+const elsewhere = [
+  { label: 'GitHub', href: author?.data.github ?? 'https://github.com/naandalist', Icon: SiGithub },
+  { label: 'X', href: 'https://x.com/nawndalist', Icon: SiX },
   {
     label: 'Instagram',
-    value: 'naandalist',
     href: author?.data.instagram ?? 'https://instagram.com/naandalist',
     Icon: SiInstagram,
   },
-  { label: 'Telegram', value: 'naandalist', href: 'https://t.me/naandalist', Icon: SiTelegram },
-  {
-    label: 'Facebook',
-    value: 'naandalist',
-    href: 'https://www.facebook.com/naandalist/',
-    Icon: SiFacebook,
-  },
-  { label: 'Medium', value: '@naandalist', href: 'https://medium.com/@naandalist', Icon: SiMedium },
-  { label: 'GitLab', value: 'Naandalist', href: 'https://gitlab.com/Naandalist', Icon: SiGitlab },
+  { label: 'Telegram', href: 'https://t.me/naandalist', Icon: SiTelegram },
+  { label: 'Facebook', href: 'https://www.facebook.com/naandalist/', Icon: SiFacebook },
+  { label: 'Medium', href: 'https://medium.com/@naandalist', Icon: SiMedium },
+  { label: 'GitLab', href: 'https://gitlab.com/Naandalist', Icon: SiGitlab },
   {
     label: 'Stack Overflow',
-    value: 'naandalist',
     href: 'https://stackoverflow.com/users/13633973/naandalist',
     Icon: SiStackoverflow,
   },
 ]
 
 const description =
-  'Ways to reach Naandalist for collaboration, freelance opportunities, or just to say hello.'
+  'Reach Naandalist by email or LinkedIn for full-time roles, freelance projects, bug fixing, or vibe code cleanup. Replies within 24 hours.'
 const siteUrl = new URL('/', Astro.site).href
 const contactUrl = new URL('/contact/', siteUrl).href
 const jsonLd = [
@@ -92,35 +112,179 @@ const jsonLd = [
 
     <header class="flex flex-col gap-3">
       <h1 class="font-title text-display-sm text-foreground">Let's connect</h1>
-      <p class="max-w-prose text-muted-foreground">{description}</p>
+      <p class="max-w-prose text-muted-foreground">
+        Email or LinkedIn is the best way to reach me. I read every message and reply within 24 hours.
+      </p>
+      <p class="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-muted-foreground">
+        {openToWork && (
+          <span class="flex items-center gap-2 text-foreground">
+            <span aria-hidden="true" class="relative flex size-2">
+              <span class="absolute inline-flex size-full animate-ping rounded-full bg-additive opacity-60 motion-reduce:hidden"></span>
+              <span class="status-blink relative inline-flex size-2 rounded-full bg-additive"></span>
+            </span>
+            Open to work
+          </span>
+        )}
+        {openToWork && <span aria-hidden="true">·</span>}
+        <span><time class="tabular-nums" data-local-time data-tz={timeZone}>--:--</time> in {timeZone.split('/')[1]}</span>
+        <span aria-hidden="true">·</span>
+        <span>Replies within 24 hours</span>
+      </p>
     </header>
 
-    <ul class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-      {
-        channels.map(({ label, value, href, Icon }) => (
+    <section class="flex flex-col gap-3" aria-labelledby="contact-need">
+      <div class="flex flex-col gap-1">
+        <h2 id="contact-need" class="font-title text-2xl max-sm:leading-tight sm:text-display-sm">What do you need?</h2>
+        <p class="text-sm text-muted-foreground">Pick one and your email starts with a short template. Or skip it and write freely.</p>
+      </div>
+      <ul class="grid grid-cols-1 gap-x-8 gap-y-5 sm:grid-cols-2">
+        {intents.map(({ id, title, text, Icon, subject, body }) => (
+          <li>
+            <button
+              type="button"
+              data-intent={id}
+              data-subject={subject}
+              data-body={body}
+              aria-pressed="false"
+              class="group flex size-full items-start gap-3 rounded-lg text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+            >
+              <span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-foreground/10 text-muted-foreground transition-colors group-hover:bg-foreground/20 group-hover:text-foreground group-aria-pressed:bg-primary group-aria-pressed:text-primary-foreground">
+                <Icon size={18} aria-hidden="true" />
+              </span>
+              <span class="flex min-w-0 flex-col gap-0.5">
+                <span class="font-medium text-foreground">{title}</span>
+                <span class="text-sm text-muted-foreground transition-colors group-aria-pressed:text-foreground/80">{text}</span>
+              </span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="grid grid-cols-1 gap-3 sm:grid-cols-3" aria-label="Contact channels">
+      <div class="glass-card glint relative flex flex-col gap-4 rounded-lg border-1 p-4 shadow-1 backdrop-blur-md sm:col-span-2 sm:p-6">
+        <div class="flex flex-col gap-1">
+          <span class="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-muted-foreground">
+            <PiEnvelope className="size-4 shrink-0" aria-hidden="true" />
+            Email
+            <span class="normal-case tracking-normal" data-intent-label></span>
+          </span>
+          <span class="break-all font-mono text-lg text-foreground sm:text-xl">{mail}</span>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <a
+            href={`mailto:${mail}`}
+            data-mailto
+            data-mail={mail}
+            class="group inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground shadow-2 transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          >
+            Write an email
+            <ArrowRight size={16} aria-hidden="true" class="transition-transform group-hover:translate-x-0.5" />
+          </a>
+          <button
+            type="button"
+            data-copy-email={mail}
+            class="inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-sm text-muted-foreground transition-colors hover:bg-foreground/10 hover:text-foreground"
+          >
+            <Copy size={14} aria-hidden="true" />
+            <span data-copy-label>Copy email address</span>
+          </button>
+        </div>
+      </div>
+
+      <a
+        href={linkedin}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="glass-card glint group relative flex flex-col justify-between gap-4 rounded-lg border-1 p-4 shadow-1 backdrop-blur-md transition-colors hover:bg-foreground/10 sm:p-6"
+      >
+        <span class="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-muted-foreground">
+          <FaLinkedinIn className="size-4 shrink-0" aria-hidden="true" />
+          LinkedIn
+        </span>
+        <span class="flex items-center justify-between gap-2 text-foreground">
+          Send me a message
+          <ArrowUpRight size={16} class="shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+        </span>
+      </a>
+    </section>
+
+    <footer class="flex flex-col gap-2 border-t-1 border-foreground/15 pt-4">
+      <span class="font-mono text-xs uppercase tracking-widest text-muted-foreground">Elsewhere</span>
+      <ul class="flex flex-wrap gap-1">
+        {elsewhere.map(({ label, href, Icon }) => (
           <li>
             <a
               href={href}
-              target={label === 'Email' ? undefined : '_blank'}
-              rel={label === 'Email' ? undefined : 'noopener noreferrer'}
-              class="glass-card glint relative flex items-center gap-3 rounded-lg border-1 backdrop-blur-md p-4 shadow-1 transition-colors hover:bg-foreground/10"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={label}
+              title={label}
+              class="flex size-9 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-foreground/10 hover:text-foreground"
             >
-              <Icon className="size-5 shrink-0 text-muted-foreground" aria-hidden="true" />
-              <span class="flex min-w-0 flex-col">
-                <span class="font-mono text-xs uppercase tracking-widest text-muted-foreground">{label}</span>
-                <span class="truncate text-foreground">{value}</span>
-              </span>
+              <Icon className="size-4" aria-hidden="true" />
             </a>
           </li>
-        ))
-      }
-    </ul>
-
-    <section class="flex flex-col gap-2">
-      <h2 class="font-title text-2xl max-sm:leading-tight sm:text-display-sm">Availability</h2>
-      <p class="max-w-prose text-muted-foreground">
-        I'm available for fullstack work: web apps with React and Next.js, cross-platform mobile apps with React Native, and the backend behind them with Django or Odoo. If you need a product built, a feature shipped, or a production issue traced to its cause, email me a short brief of what you need.
-      </p>
-    </section>
+        ))}
+      </ul>
+    </footer>
   </Container>
 </Layout>
+
+<script>
+  function setupContact() {
+    const mailto = document.querySelector<HTMLAnchorElement>('[data-mailto]')
+    if (!mailto) return
+    const mail = mailto.dataset.mail ?? ''
+    const label = document.querySelector<HTMLElement>('[data-intent-label]')
+    const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-intent]')]
+
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        const active = button.getAttribute('aria-pressed') === 'true'
+        for (const other of buttons) other.setAttribute('aria-pressed', 'false')
+        if (active) {
+          mailto.href = `mailto:${mail}`
+          if (label) label.textContent = ''
+          return
+        }
+        button.setAttribute('aria-pressed', 'true')
+        const subject = encodeURIComponent(button.dataset.subject ?? '')
+        const body = encodeURIComponent(button.dataset.body ?? '')
+        mailto.href = `mailto:${mail}?subject=${subject}&body=${body}`
+        if (label) label.textContent = `· ${button.dataset.subject}`
+      })
+    }
+
+    const copy = document.querySelector<HTMLButtonElement>('[data-copy-email]')
+    const copyLabel = copy?.querySelector<HTMLElement>('[data-copy-label]')
+    copy?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(copy.dataset.copyEmail ?? '')
+        if (copyLabel) copyLabel.textContent = 'Copied'
+      } catch {
+        if (copyLabel) copyLabel.textContent = 'Copy failed'
+      }
+      window.setTimeout(() => {
+        if (copyLabel) copyLabel.textContent = 'Copy email address'
+      }, 2000)
+    })
+
+    const time = document.querySelector<HTMLTimeElement>('[data-local-time]')
+    if (time) {
+      const format = new Intl.DateTimeFormat('en-GB', {
+        timeZone: time.dataset.tz,
+        hour: '2-digit',
+        minute: '2-digit',
+      })
+      const tick = () => {
+        time.textContent = format.format(new Date())
+      }
+      tick()
+      const id = window.setInterval(tick, 30_000)
+      document.addEventListener('astro:before-swap', () => window.clearInterval(id), { once: true })
+    }
+  }
+
+  document.addEventListener('astro:page-load', setupContact)
+</script>
