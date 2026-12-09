@@ -5,7 +5,7 @@ import Container from '@/components/Container.astro'
 import Link from '@/components/Link.astro'
 import ExperienceTimeline from '@/components/features/ExperienceTimeline.astro'
 import { ProjectsShowcase } from '@/components/features/ProjectsShowcase.tsx'
-import LastfmPresence from '@/components/features/LastfmPresence.tsx'
+import NowCard from '@/components/features/NowCard.astro'
 import TechStackSlider from '@/components/features/TechStackSlider.tsx'
 import WakatimeBox from '@/components/features/WakatimeBox.tsx'
 import ResumeButton from '@/components/features/ResumeButton.astro'
@@ -161,10 +161,12 @@ const jsonLd = [
         <WakatimeBox omitLanguages={['Other']} client:visible />
       </div>
 
-      <div role="region" aria-label="Last.fm Section"
-        class="lg:col-span-5 flex min-h-60 sm:min-h-72 w-full min-w-0 flex-col rounded-lg border-1 glass-card p-4 text-foreground shadow-1 backdrop-blur-md">
-        <LastfmPresence client:visible />
-      </div>
+      {home?.now?.length ? (
+        <div role="region" aria-label="Now and open to work"
+          class="lg:col-span-5 flex min-h-60 sm:min-h-72 w-full min-w-0 flex-col rounded-lg border-1 glass-card p-4 text-foreground shadow-1 backdrop-blur-md">
+          <NowCard now={home.now} openToWork={home.openToWork} />
+        </div>
+      ) : null}
 
       <div role="region" aria-label="GitHub contributions"
         class="flex min-h-60 sm:min-h-72 w-full min-w-0 flex-col rounded-lg border-1 glass-card p-4 text-foreground shadow-1 backdrop-blur-md lg:col-span-7">

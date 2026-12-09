@@ -108,7 +108,6 @@ export function clearAllCache(): void {
  */
 export const CACHE_TTL = {
   WAKATIME: 5 * 60 * 1000, // stats don't change frequently
-  LASTFM: 20 * 1000, // matches the 20s poll in LastfmPresence
   VIEW_COUNT: 30 * 1000, // for potential view count caching
 }
 
@@ -118,5 +117,4 @@ export const CACHE_TTL = {
 export const CACHE_KEYS = {
   // v2: last 7 days as { totalSeconds, languages }. The old key held an array for the chart.
   WAKATIME: 'wakatime_stats_v3',
-  LASTFM: 'lastfm_track',
 }
