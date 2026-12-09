@@ -20,9 +20,9 @@ home:
   tagline: >-
     I'm Nanda, a fullstack developer with 6+ years in production. My strongest ground is React Native and Next.js, and I take the product through to Django and Odoo backends, workers, and deployment. [See what I've built](/#projects) or [get in touch](/contact/).
   now:
-    - 'Building Django backend services for a beauty services business.'
+    - 'Revamping an existing beauty services product end to end with React Native apps for Android and iOS, a React and Vite e-commerce web app, and a Django backend.'
     - 'Fullstack Odoo work for a laboratory product distributor.'
-    - 'Side projects: Ringkaskata and Kamus KBBI VI.'
+    - 'Maintaining my side project apps published on the Play Store.'
   openToWork: >-
     Web apps with Next.js, mobile apps with React Native, and backends with Django or Odoo.
 about:
