@@ -25,8 +25,9 @@ interface Props {
   omitLanguages?: string[]
 }
 
-const ROWS = 5
+const ROWS = 8
 const BAR_LENGTH = 25
+const MOBILE_BAR_LENGTH = 15
 const BLOCKS = ['░', '▒', '▓', '█']
 
 /** Same shape as waka-readme: full blocks, one partial block for the remainder, light shade after. */
@@ -36,6 +37,10 @@ export function blockBar(percent: number, length = BAR_LENGTH): string {
   if (full >= length) return BLOCKS[3].repeat(length)
   const partial = BLOCKS[Math.round((filled - full) * (BLOCKS.length - 1))]
   return BLOCKS[3].repeat(full) + partial + BLOCKS[0].repeat(length - full - 1)
+}
+
+export function paddedPercent(percent: number): string {
+  return `${percent.toFixed(2).padStart(5, '0')} %`
 }
 
 /** "5 hrs 36 mins", "51 mins", "0 mins", like WakaTime. */
@@ -115,11 +120,11 @@ const WakatimeBox = ({ omitLanguages = [] }: Props) => {
       <div className={wrap}>
         {header('…')}
         <ul className="flex flex-col gap-2">
-          {(['sk-0', 'sk-1', 'sk-2', 'sk-3', 'sk-4'] as const).map((id, i) => (
+          {(['sk-0', 'sk-1', 'sk-2', 'sk-3', 'sk-4', 'sk-5', 'sk-6', 'sk-7'] as const).map((id, i) => (
             <li key={id} className={i < ROWS - 1 ? 'block' : 'hidden sm:block'}>
               <div
                 className="h-4 animate-pulse rounded-full bg-foreground/10"
-                style={{ width: `${90 - i * 12}%` }}
+                style={{ width: `${90 - i * 8}%` }}
               />
             </li>
           ))}
@@ -146,22 +151,18 @@ const WakatimeBox = ({ omitLanguages = [] }: Props) => {
       {stats.languages.length === 0 ? (
         <p className="text-sm text-muted-foreground">No coding activity yet.</p>
       ) : (
-        <ul className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 text-xs">
+        <ul className="grid grid-cols-[auto_auto_auto] justify-start gap-x-3 gap-y-1 font-mono text-xs whitespace-pre sm:grid-cols-[auto_auto_auto_auto] sm:gap-x-6 sm:text-sm">
           {stats.languages.map((lang, i) => (
             // The phone card is shorter, so it shows one row fewer.
             <li key={lang.name} className={i < ROWS - 1 ? 'contents' : 'hidden sm:contents'}>
-              <span className="truncate text-foreground">{lang.name}</span>
-              <span
-                aria-hidden="true"
-                className="h-3 overflow-hidden rounded-full bg-foreground/10"
-              >
-                <span
-                  className="block h-full rounded-full bg-foreground"
-                  style={{ width: `${Math.min(Math.max(lang.percent, 0), 100)}%` }}
-                />
+              <span className="text-foreground">{lang.name}</span>
+              <span className="hidden text-muted-foreground sm:inline">{humanTime(lang.seconds)}</span>
+              <span aria-hidden="true" className="text-foreground">
+                <span className="sm:hidden">{blockBar(lang.percent, MOBILE_BAR_LENGTH)}</span>
+                <span className="hidden sm:inline">{blockBar(lang.percent)}</span>
               </span>
               <span className="text-right tabular-nums text-muted-foreground">
-                {humanTime(lang.seconds)} · {lang.percent.toFixed(1)}%
+                {paddedPercent(lang.percent)}
               </span>
             </li>
           ))}
