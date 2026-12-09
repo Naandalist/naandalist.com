@@ -203,50 +203,60 @@ export default function GithubGraph({
             ))}
           </div>
 
-          <div className="flex" style={{ gap: GAP }}>
-            {columns.map((week, w) => {
-              const anchor = week.find((d): d is NonNullable<typeof d> => d != null)
-              const anchorDow = anchor ? new Date(`${anchor.date}T00:00:00Z`).getUTCDay() : 0
-              const cells = week.map((day, d) => {
-                if (day) return { day, date: day.date, d }
-                if (!anchor) return { day, date: `empty-${d}`, d }
-                const dt = new Date(`${anchor.date}T00:00:00Z`)
-                dt.setUTCDate(dt.getUTCDate() + (d - anchorDow))
-                return { day, date: dt.toISOString().slice(0, 10), d }
-              })
-              const weekKey = cells.map((c) => c.date).join('|')
-              return (
-                <div key={weekKey} className="flex flex-col" style={{ gap: GAP }}>
-                  {cells.map(({ day, date, d }) =>
-                    !ready ? (
-                      <span
-                        key={date}
-                        className="size-3 animate-pulse rounded-sm bg-foreground/10"
-                        aria-hidden="true"
-                      />
-                    ) : day ? (
-                      <Tooltip
-                        key={date}
-                        label={describeDay(day)}
-                        open={active?.w === w && active.d === d}
-                      >
-                        <span
-                          role="img"
-                          aria-label={describeDay(day)}
-                          onPointerEnter={() => setActive({ w, d })}
-                          className={`size-3 rounded-sm transition-transform hover:scale-125 ${LEVEL_CLASS[levelFor(day.count, max)]} ${
-                            active?.w === w && active.d === d ? 'ring-2 ring-ring' : ''
-                          }`}
-                        />
-                      </Tooltip>
-                    ) : (
-                      <span key={date} className="size-3" aria-hidden="true" />
-                    ),
-                  )}
-                </div>
-              )
-            })}
-          </div>
+          {!ready ? (
+            <svg
+              width={gridWidth}
+              height={7 * STEP - GAP}
+              className="block animate-pulse text-foreground/10"
+              aria-hidden="true"
+            >
+              <defs>
+                <pattern id="gh-skeleton" width={STEP} height={STEP} patternUnits="userSpaceOnUse">
+                  <rect width={CELL} height={CELL} rx={4} fill="currentColor" />
+                </pattern>
+              </defs>
+              <rect width="100%" height="100%" fill="url(#gh-skeleton)" />
+            </svg>
+          ) : (
+            <div className="flex" style={{ gap: GAP }}>
+              {columns.map((week, w) => {
+                const anchor = week.find((d): d is NonNullable<typeof d> => d != null)
+                const anchorDow = anchor ? new Date(`${anchor.date}T00:00:00Z`).getUTCDay() : 0
+                const cells = week.map((day, d) => {
+                  if (day) return { day, date: day.date, d }
+                  if (!anchor) return { day, date: `empty-${d}`, d }
+                  const dt = new Date(`${anchor.date}T00:00:00Z`)
+                  dt.setUTCDate(dt.getUTCDate() + (d - anchorDow))
+                  return { day, date: dt.toISOString().slice(0, 10), d }
+                })
+                const weekKey = cells.map((c) => c.date).join('|')
+                return (
+                  <div key={weekKey} className="flex flex-col" style={{ gap: GAP }}>
+                    {cells.map(({ day, date, d }) =>
+                      day ? (
+                        <Tooltip
+                          key={date}
+                          label={describeDay(day)}
+                          open={active?.w === w && active.d === d}
+                        >
+                          <span
+                            role="img"
+                            aria-label={describeDay(day)}
+                            onPointerEnter={() => setActive({ w, d })}
+                            className={`size-3 rounded-sm transition-transform hover:scale-125 ${LEVEL_CLASS[levelFor(day.count, max)]} ${
+                              active?.w === w && active.d === d ? 'ring-2 ring-ring' : ''
+                            }`}
+                          />
+                        </Tooltip>
+                      ) : (
+                        <span key={date} className="size-3" aria-hidden="true" />
+                      ),
+                    )}
+                  </div>
+                )
+              })}
+            </div>
+          )}
         </div>
       </div>
 
