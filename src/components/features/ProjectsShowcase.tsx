@@ -4,7 +4,6 @@ import {
   ArrowRight,
   ArrowUpRight,
   ChevronDown,
-  SlidersHorizontal,
   Link2,
   Check,
   X,
@@ -100,6 +99,9 @@ export function ProjectsShowcase({ projects }: Props) {
       .sort(),
   ]
 
+  const typeCounts: Record<string, number> = { All: projects.length }
+  for (const p of projects) for (const t of p.type) typeCounts[t] = (typeCounts[t] ?? 0) + 1
+
   const filtered =
     activeType === 'All' ? projects : projects.filter((p) => p.type.includes(activeType))
 
@@ -145,26 +147,35 @@ export function ProjectsShowcase({ projects }: Props) {
       </div>
 
       {/* Filter */}
-      <div className="flex items-center gap-2 overflow-x-auto scrollbar-hide -mx-4 px-4 md:mx-0 md:px-0">
-        <div className="flex items-center gap-1.5 text-sm text-muted-foreground shrink-0">
-          <SlidersHorizontal size={14} />
-        </div>
-        <div className="flex gap-1.5">
-          {allTypes.map((type) => (
-            <button
-              type="button"
-              key={type}
-              onClick={() => handleTypeChange(type)}
-              className={`h-7 shrink-0 rounded-full border-1 px-3 text-xs font-medium transition-colors duration-200 ${
-                activeType === type
-                  ? 'border-foreground bg-foreground text-background'
-                  : 'glass-card bg-foreground/10 text-foreground backdrop-blur-md [--border-glass:var(--foreground)_/_0.3] hover:bg-foreground/20'
-              }`}
-            >
-              {type}
-            </button>
-          ))}
-        </div>
+      <div className="-mx-4 overflow-x-auto px-4 scrollbar-hide md:mx-0 md:px-0">
+        <fieldset
+          aria-label="Filter projects by type"
+          className="glass-card inline-flex shrink-0 gap-0.5 rounded-full border-1 p-1 backdrop-blur-md sm:gap-1 [--border-glass:var(--foreground)_/_0.2]"
+        >
+          {allTypes.map((type) => {
+            const active = activeType === type
+            return (
+              <button
+                type="button"
+                key={type}
+                aria-pressed={active}
+                onClick={() => handleTypeChange(type)}
+                className={`flex h-7 shrink-0 items-center gap-1 rounded-full px-2 text-xs font-medium sm:gap-2 sm:px-3 transition-colors duration-200 ${
+                  active
+                    ? 'bg-foreground text-background'
+                    : 'text-foreground/80 hover:bg-foreground/10 hover:text-foreground'
+                }`}
+              >
+                {type}
+                <span
+                  className={`font-mono tabular-nums ${active ? 'text-background/70' : 'text-muted-foreground'}`}
+                >
+                  {typeCounts[type] ?? 0}
+                </span>
+              </button>
+            )
+          })}
+        </fieldset>
       </div>
 
       {/* Grid */}
