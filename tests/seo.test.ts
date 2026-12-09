@@ -7,6 +7,7 @@ import {
   newestPostDate,
   fallbackDate,
   lastmodFor,
+  PAGE_DATES,
 } from '../src/lib/lastmod'
 import {
   blogPostingLd,
@@ -118,7 +119,13 @@ suite('lastmod sources', () => {
     expect(fallbackDate('/projects/web-ringkaskata/')).toBeInstanceOf(Date)
     expect(fallbackDate('/npmjs/blobmascot/')).toBeInstanceOf(Date)
     expect(fallbackDate('/npmjs/')).toBeInstanceOf(Date)
-    expect(fallbackDate('/contact/')).toBeUndefined()
+    expect(fallbackDate('/unknown/')).toBeUndefined()
+  })
+  it('falls back to hand-kept dates for the fixed pages', () => {
+    for (const path of ['/about/', '/chat/', '/contact/', '/privacy/', '/terms/']) {
+      expect(fallbackDate(path)?.toISOString().slice(0, 10)).toBe(PAGE_DATES[path.slice(0, -1)])
+    }
+    expect(fallbackDate('/')?.valueOf()).toBeGreaterThanOrEqual(new Date(PAGE_DATES['/']).valueOf())
   })
   it('writes ISO lastmod dates that are not in the future', () => {
     const iso = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/

@@ -11,6 +11,15 @@ const CONTENT = 'src/content'
 const PAGES = 'src/pages'
 const DAY_MS = 86_400_000
 
+export const PAGE_DATES: Record<string, string> = {
+  '/': '2026-12-10',
+  '/about': '2026-12-10',
+  '/contact': '2026-12-10',
+  '/privacy': '2026-12-10',
+  '/chat': '2026-11-06',
+  '/terms': '2026-11-05',
+}
+
 /** Source files or folders whose change means the page at `pathname` changed. */
 export function sourcesFor(pathname: string): string[] {
   const path = pathname.replace(/\/+$/, '') || '/'
@@ -117,6 +126,7 @@ export function fallbackDate(pathname: string): Date | undefined {
   if (post && !/^\d+$/.test(post[1])) return frontmatterDate(sources)
   if (path === '/') {
     const dates = [
+      new Date(PAGE_DATES['/']),
       newestIn(`${CONTENT}/blog`),
       newestIn(`${CONTENT}/projects`),
       newestIn(`${CONTENT}/npmjs`),
@@ -127,6 +137,7 @@ export function fallbackDate(pathname: string): Date | undefined {
   if (path.match(/^\/projects\/[^/]+$/) || path.match(/^\/npmjs\/[^/]+$/))
     return frontmatterDate(sources)
   if (path === '/npmjs') return newestIn(`${CONTENT}/npmjs`)
+  if (PAGE_DATES[path]) return new Date(PAGE_DATES[path])
   return undefined
 }
 
