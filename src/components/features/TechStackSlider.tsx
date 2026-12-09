@@ -149,12 +149,12 @@ function StackTile({
         target="_blank"
         rel="noopener noreferrer"
         aria-label={stack.alt}
-        className="relative mx-1 sm:mx-2 flex h-12 w-14 cursor-pointer items-center justify-center rounded-md bg-linear-to-br from-[#ffffff] to-[#e6e6e6] glass-card dark:bg-none dark:bg-foreground/10 border-1 p-2 sm:p-2 shadow-2 dark:shadow-1"
+        className="stack-tile glass-card rounded-md border-1"
         onMouseEnter={onEnter}
         onMouseLeave={onLeave}
       >
-        <div className="absolute h-12 w-14 rounded-md border-2 border-b-0 border-r-0 border-white dark:hidden pointer-events-none" />
-        <span className="h-full w-full select-none flex items-center justify-center transition-all duration-150 text-neutral-900 dark:text-white">
+        <div className="stack-tile-edge rounded-md border-2" />
+        <span className="stack-tile-face">
           {hovered ? (
             <ExternalLink
               size="1.6em"

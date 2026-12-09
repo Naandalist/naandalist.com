@@ -1,0 +1,8 @@
+.skill-sprite {
+  background-image: url('./sprite-light.svg');
+  background-size: 1200% 900%;
+  background-repeat: no-repeat;
+}
+.dark .skill-sprite {
+  background-image: url('./sprite-dark.svg');
+}

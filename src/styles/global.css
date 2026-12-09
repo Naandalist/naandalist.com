@@ -251,6 +251,16 @@
 }
 
 @layer components {
+  .stack-tile {
+    @apply relative mx-1 sm:mx-2 flex h-12 w-14 cursor-pointer items-center justify-center bg-linear-to-br from-[#ffffff] to-[#e6e6e6] dark:bg-none dark:bg-foreground/10 p-2 shadow-2 dark:shadow-1;
+  }
+  .stack-tile-edge {
+    @apply absolute h-12 w-14 border-b-0 border-r-0 border-white dark:hidden pointer-events-none;
+  }
+  .stack-tile-face {
+    @apply h-full w-full select-none flex items-center justify-center transition-all duration-150 text-neutral-900 dark:text-white;
+  }
+
   article {
     @apply prose-headings:scroll-mt-20 prose-headings:wrap-break-word first:prose-headings:mt-0 prose-p:wrap-break-word prose-a:wrap-break-word! prose-a:decoration-muted-foreground! prose-a:underline-offset-[3px] prose-a:transition-colors hover:prose-a:decoration-foreground! prose-pre:px-0! prose-img:mx-auto;
 
