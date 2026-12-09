@@ -14,8 +14,10 @@ describe('blog cards', () => {
   it('keeps list pages as editorial rows', async () => {
     const card = await read('src/components/BlogCard.astro')
     expect(card).toContain("layout = 'row'")
-    expect(card).toContain('sm:grid-cols-[8rem_minmax(0,1fr)]')
-    expect(await read('src/pages/blog/[...page].astro')).toContain('<BlogCard entry={post} />')
+    expect(card).toContain('sm:grid-cols-[minmax(0,15rem)_minmax(0,1fr)]')
+    const blog = await read('src/pages/blog/[...page].astro')
+    expect(blog).toContain('<BlogCard entry={post} />')
+    expect(blog).toContain('<BlogCard entry={featured} layout="feature" />')
     expect(await read('src/pages/tags/[...id].astro')).toContain('<BlogCard entry={post} />')
     expect(await read('src/pages/authors/[...id].astro')).toContain('<BlogCard entry={post} />')
   })
