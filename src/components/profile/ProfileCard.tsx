@@ -160,29 +160,30 @@ export default function ProfileCard({
           const Icon = ICONS[link.kind]
           const internal = link.kind === 'mail' || link.kind === 'chat'
           return (
-            <li
-              key={link.href}
-              className="group/link relative flex min-w-0 items-center gap-2 border-l-2 border-foreground/15 pl-3 transition-colors hover:border-foreground/60 focus-within:border-foreground/60"
-            >
+            <li key={link.href} className="group/link relative flex min-w-0">
               <a
                 href={link.href}
                 target={internal ? undefined : '_blank'}
                 rel={internal ? undefined : 'noreferrer noopener'}
                 title={link.label}
-                className="flex min-w-0 flex-1 flex-col gap-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                className="flex min-w-0 flex-1 items-center gap-3 rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               >
-                <span className="flex items-center gap-1 font-mono text-xs uppercase tracking-widest text-muted-foreground">
-                  <Icon className="size-3 shrink-0" aria-hidden="true" />
-                  {LABELS[link.kind]}
-                  {!internal && (
-                    <ArrowUpRight
-                      className="size-3 shrink-0 opacity-0 transition-opacity group-hover/link:opacity-100"
-                      aria-hidden="true"
-                    />
-                  )}
+                <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-foreground/10 text-foreground/80 transition-colors group-hover/link:bg-primary group-hover/link:text-primary-foreground">
+                  <Icon className="size-4" aria-hidden="true" />
                 </span>
-                <span className="truncate text-sm text-foreground/80 transition-colors group-hover/link:text-foreground">
-                  {link.label}
+                <span className="flex min-w-0 flex-col gap-0.5">
+                  <span className="flex items-center gap-1 font-mono text-xs uppercase tracking-widest text-muted-foreground">
+                    {LABELS[link.kind]}
+                    {!internal && (
+                      <ArrowUpRight
+                        className="size-3 shrink-0 opacity-0 transition-opacity group-hover/link:opacity-100"
+                        aria-hidden="true"
+                      />
+                    )}
+                  </span>
+                  <span className="truncate text-sm text-foreground/80 transition-colors group-hover/link:text-foreground">
+                    {link.label}
+                  </span>
                 </span>
               </a>
             </li>
