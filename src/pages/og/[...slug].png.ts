@@ -9,7 +9,7 @@ const longDate = (d: Date) =>
 /** Cards for the fixed pages. Content pages are added below from their collections. */
 const PAGES: Record<string, OgCard> = {
   home: {
-    eyebrow: 'Product engineer',
+    eyebrow: 'Fullstack developer',
     title: 'Listiananda Apriliawan',
     description: SITE.DESCRIPTION,
   },

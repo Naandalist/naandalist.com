@@ -14,7 +14,7 @@ export async function loadLlmsInput(site: URL | string | undefined): Promise<Llm
   return {
     site: base,
     name: a?.name ?? SITE.TITLE,
-    summary: a?.home?.tagline ?? SITE.DESCRIPTION,
+    summary: SITE.DESCRIPTION,
     role: a?.home?.role ?? a?.role,
     location: a?.location,
     aboutIntro: a?.about?.intro,

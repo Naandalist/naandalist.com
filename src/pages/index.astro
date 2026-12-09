@@ -19,6 +19,7 @@ import Layout from '@/layouts/Layout.astro'
 import { getImage } from 'astro:assets'
 import { getCollection, getEntry } from 'astro:content'
 import { describe, personLd, websiteLd } from '@/lib/jsonld'
+import { renderInline } from '@/lib/inline-markup'
 import { readdirSync } from 'node:fs'
 import { join } from 'node:path'
 
@@ -87,7 +88,7 @@ const skillIcons = [
 ]
 
 const siteUrl = new URL('/', Astro.site).href
-const homeDescription = describe(author?.data.home?.tagline ?? SITE.DESCRIPTION)
+const homeDescription = describe(SITE.DESCRIPTION)
 const jsonLd = [
   websiteLd({
     name: SITE.TITLE,
@@ -119,8 +120,8 @@ const jsonLd = [
 <Layout
   title="Home"
   description={homeDescription}
-  fullTitle="Listiananda Apriliawan, Product Engineer"
-  imageAlt="Listiananda Apriliawan, product engineer working on web and mobile apps"
+  fullTitle="Listiananda Apriliawan, Fullstack Developer"
+  imageAlt="Listiananda Apriliawan, fullstack developer working on web, mobile, and backend"
   jsonLd={jsonLd}
 >
   <Container class="flex flex-col gap-y-6 reveal-stack">
@@ -133,22 +134,21 @@ const jsonLd = [
           { text: 'ZOG', href: 'https://zero-one-group.com/' },
           { text: 'Dicoding', href: 'https://www.dicoding.com/' },
         ]}
-        pronunciation={home?.pronunciation}
+        location={author?.data.location}
+        timeZone={home?.timeZone}
         avatar={avatarSrc}
         links={[
           { kind: 'mail', label: author?.data.mail ?? SITE.EMAIL, href: `mailto:${author?.data.mail ?? SITE.EMAIL}` },
           { kind: 'linkedin', label: 'naandalist', href: author?.data.linkedin ?? 'https://linkedin.com/in/naandalist' },
           { kind: 'github', label: 'naandalist', href: author?.data.github ?? 'https://github.com/naandalist' },
           ...(home?.galleryUrl ? [{ kind: 'photo' as const, label: home.galleryLabel ?? home.galleryUrl, href: home.galleryUrl }] : []),
-          { kind: 'chat', label: 'Ask my assistant', href: '/chat' },
+          { kind: 'chat', label: 'Ask my assistant', href: '/chat/' },
         ]}
       />
       <div class="flex flex-col gap-4 rounded-lg border border-border/60 p-(--space-card) lg:border-0 shadow-1">
         <p class="font-mono text-xs uppercase tracking-widest text-muted-foreground">{home?.eyebrow}</p>
         <h2 class="font-title text-2xl max-sm:leading-tight sm:text-display-sm text-foreground">{home?.headline}</h2>
-        <p class="max-w-md text-sm text-muted-foreground">
-          {home?.tagline}
-        </p>
+        <p class="max-w-md text-sm text-muted-foreground" set:html={renderInline(home?.tagline ?? '')} />
         <div class="shrink-0">
           <ResumeButton resumeUrl={author?.data.resume} />
         </div>
