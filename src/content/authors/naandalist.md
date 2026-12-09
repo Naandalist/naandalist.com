@@ -48,15 +48,15 @@ about:
   buildLabel: 'How I work'
   buildTitle: 'Team players build better products, and the client comes first.'
   buildBody: >-
-    I have worked onsite, remote, and hybrid, across a software house, a corporate, and a startup. Outside of work I give back to edtech as a code reviewer, and I contribute to open source too: fixing Snyk security issues in other people's packages and adding features when they are missing. Across all of it I try to work as part of the team, think about the product and not only the ticket, and keep the client's real goal in view. That is why I speak up early, ask why before building, and ship what actually helps the people using it.
+    I have worked onsite, remote, and hybrid, across a software house, a corporate, and a startup. Outside of my main role, I review code for an edtech platform and contribute to open source, fixing Snyk security issues in other people's packages and adding features when they are missing. In every setting, I work as part of the team, think beyond the ticket to the product, and keep the client's real goal in view. That means raising concerns early, asking why before building, and shipping what actually helps the people who use it. I also use AI agents to help deliver tasks accurately, and I review every output myself to keep it aligned with the task's criteria.
   highlights:
     - icon: 'lucide:smartphone'
-      title: 'Mobile and web'
+      title: 'Frontend and mobile'
       text: 'React Native apps on Android and iOS, and React, Next.js, and Astro on the web.'
-    - icon: 'lucide:bug'
-      title: 'Root cause first'
-      text: 'I follow production issues through Sentry and logs until the real cause is fixed, not just the symptom.'
+    - icon: 'lucide:server'
+      title: 'Backend and services'
+      text: 'Django, Node.js, Bun, and Hono services on PostgreSQL, with background workers, Temporal workflows, and Odoo.'
     - icon: 'lucide:rocket'
-      title: 'Release ready'
-      text: 'End-to-end tests with Maestro, Fastlane, and CI/CD pipelines that keep releases boring.'
+      title: 'End-to-end ownership'
+      text: 'Root cause fixes through Sentry and logs, end-to-end tests with Maestro, and CI/CD with Fastlane that keeps releases boring.'
 ---
