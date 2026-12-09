@@ -82,7 +82,7 @@ export function AuthorCardClient({
               />
             ) : (
               <motion.a
-                href={`/authors/${id}`}
+                href={`/authors/${id}/`}
                 whileHover={{ scale: 1.03 }}
                 transition={{ type: 'spring', stiffness: 300, damping: 20 }}
                 className="block"

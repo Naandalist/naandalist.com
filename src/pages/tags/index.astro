@@ -40,7 +40,7 @@ const tags = [...tagCounts.keys()].sort((a, b) => {
         {
           tags.map((tag) => (
             <Link
-              href={`/tags/${tag}`}
+              href={`/tags/${tag}/`}
               class={badgeVariants({ variant: 'secondary' })}
             >
               {tag}

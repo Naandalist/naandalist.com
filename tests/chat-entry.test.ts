@@ -11,7 +11,7 @@ describe('chat entry points', () => {
   it('keeps chat reachable from the profile card links and from the nav', async () => {
     const card = await read('src/pages/index.astro')
     expect(card).toContain("kind: 'chat'")
-    expect(card).toContain("href: '/chat'")
+    expect(card).toContain("href: '/chat/'")
     expect(await read('src/consts.ts')).toContain('/chat')
   })
 })

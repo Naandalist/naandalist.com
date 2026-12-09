@@ -7,7 +7,8 @@ import Signature from '@/components/Signature.astro'
 import { NAV_LINKS } from '@/consts'
 
 const path = Astro.url.pathname
-const isActive = (href: string) => path === href || path.startsWith(`${href}/`)
+const trim = (p: string) => p.replace(/\/$/, '') || '/'
+const isActive = (href: string) => trim(path) === trim(href) || trim(path).startsWith(`${trim(href)}/`)
 ---
 
 <header
@@ -60,7 +61,7 @@ const isActive = (href: string) => path === href || path.startsWith(`${href}/`)
   const mark = () => {
     const path = location.pathname.replace(/\/$/, '') || '/'
     for (const a of document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]')) {
-      const href = a.getAttribute('href') ?? ''
+      const href = (a.getAttribute('href') ?? '').replace(/\/$/, '') || '/'
       if (path === href || path.startsWith(`${href}/`)) a.setAttribute('aria-current', 'page')
       else a.removeAttribute('aria-current')
     }

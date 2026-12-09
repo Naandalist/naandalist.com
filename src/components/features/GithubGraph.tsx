@@ -52,7 +52,7 @@ export default function GithubGraph({
   const [active, setActive] = React.useState<{ w: number; d: number } | null>(null)
 
   React.useEffect(() => {
-    fetch('/api/contributions')
+    fetch('/api/contributions/')
       .then((res) => (res.ok ? (res.json() as Promise<Contributions>) : null))
       .then((fresh) => {
         if (fresh?.weeks.length) setData({ weeks: fresh.weeks, total: fresh.total })

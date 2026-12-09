@@ -114,7 +114,7 @@ const PaginationComponent: React.FC<PaginationProps> = ({ currentPage, totalPage
 
   const getPageUrl = (page: number) => {
     if (page === 1) return baseUrl
-    return `${baseUrl}${page}`
+    return `${baseUrl}${page}/`
   }
 
   return (

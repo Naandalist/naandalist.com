@@ -196,14 +196,14 @@ const jsonLd = [
       </ExperienceTimeline>
     </section>
 
-    <section class="flex flex-col gap-y-4">
+    <section id="projects" class="flex scroll-mt-24 flex-col gap-y-4">
       <ProjectsShowcase projects={projectsData} client:load />
     </section>
 
     <section class="flex flex-col gap-y-4">
       <div class="flex items-center justify-between gap-4">
         <h2 class="shrink-0 font-title text-2xl max-sm:leading-tight sm:text-display-sm">Latest posts</h2>
-        <Link href="/blog" class="group inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-sm text-foreground/80 transition-colors hover:text-foreground">
+        <Link href="/blog/" class="group inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-sm text-foreground/80 transition-colors hover:text-foreground">
           See all <ArrowRight size={14} class="shrink-0 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
         </Link>
       </div>
@@ -221,7 +221,7 @@ const jsonLd = [
     <section class="flex flex-col gap-y-4">
       <div class="flex items-center justify-between gap-4 pt-8">
         <h2 class="shrink-0 font-title text-2xl max-sm:leading-tight sm:text-display-sm">Open source contributions</h2>
-        <Link href="/npmjs" class="group inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-sm text-foreground/80 transition-colors hover:text-foreground">
+        <Link href="/npmjs/" class="group inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-sm text-foreground/80 transition-colors hover:text-foreground">
           See all <ArrowRight size={14} class="shrink-0 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
         </Link>
       </div>

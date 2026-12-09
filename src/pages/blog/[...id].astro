@@ -85,7 +85,7 @@ const jsonLd = [
   <div class="mx-auto max-w-6xl px-(--space-gutter) flex flex-col gap-y-6">
     <Breadcrumbs
       items={[
-        { href: '/blog', label: 'Blog', icon: 'lucide:archive' },
+        { href: '/blog/', label: 'Blog', icon: 'lucide:archive' },
         { label: post.data.title, icon: 'lucide:file-text' },
       ]}
     />
@@ -125,7 +125,7 @@ const jsonLd = [
                       />
                       {author.isRegistered ? (
                         <Link
-                          href={`/authors/${author.id}`}
+                          href={`/authors/${author.id}/`}
                           underline
                           class="text-foreground"
                         >

@@ -704,7 +704,7 @@ function ProjectModal({ project, onClose }: { project: ProjectItem; onClose: () 
 
                   {project.hasCaseStudy && (
                     <a
-                      href={`/projects/${project.slug}`}
+                      href={`/projects/${project.slug}/`}
                       className="group inline-flex w-fit items-center gap-2 text-sm font-medium text-foreground underline underline-offset-4 decoration-foreground/40 transition-colors hover:decoration-foreground"
                     >
                       Read the full story

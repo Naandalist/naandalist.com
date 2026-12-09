@@ -1,21 +1,24 @@
 {
+  "trailingSlash": true,
   "redirects": [
-    { "source": "/posts", "destination": "/blog", "permanent": true },
+    { "source": "/posts", "destination": "/blog/", "permanent": true },
+    { "source": "/posts/", "destination": "/blog/", "permanent": true },
     { "source": "/posts/:slug*", "destination": "/blog/:slug*", "permanent": true },
     { "source": "/projects", "destination": "/", "permanent": true },
     { "source": "/projects/", "destination": "/", "permanent": true },
-    { "source": "/work", "destination": "/about#experience", "permanent": true },
+    { "source": "/work", "destination": "/about/#experience", "permanent": true },
+    { "source": "/work/", "destination": "/about/#experience", "permanent": true },
     { "source": "/id", "destination": "/", "permanent": true },
-    { "source": "/id/contact", "destination": "/about", "permanent": true },
-    { "source": "/authors", "destination": "/about", "permanent": true },
-    { "source": "/authors/", "destination": "/about", "permanent": true },
+    { "source": "/id/", "destination": "/", "permanent": true },
+    { "source": "/id/contact", "destination": "/about/", "permanent": true },
+    { "source": "/id/contact/", "destination": "/about/", "permanent": true },
+    { "source": "/authors", "destination": "/about/", "permanent": true },
+    { "source": "/authors/", "destination": "/about/", "permanent": true },
     { "source": "/sitemap.xml", "destination": "/sitemap-index.xml", "permanent": true },
     { "source": "/sitemap.xml/", "destination": "/sitemap-index.xml", "permanent": true },
-    {
-      "source": "/resume",
-      "destination": "/resume/Listiananda-Apriliawan-Frontend-Engineer.pdf",
-      "permanent": false
-    }
+    { "source": "/resume", "destination": "/resume/Listiananda-Apriliawan-Fullstack-Developer.pdf", "permanent": false },
+    { "source": "/resume/", "destination": "/resume/Listiananda-Apriliawan-Fullstack-Developer.pdf", "permanent": false },
+    { "source": "/resume/Listiananda-Apriliawan-Frontend-Engineer.pdf", "destination": "/resume/Listiananda-Apriliawan-Fullstack-Developer.pdf", "permanent": true }
   ],
   "headers": [
     {

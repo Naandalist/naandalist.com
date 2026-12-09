@@ -34,7 +34,7 @@ const recent = (await getCollection('blog'))
         {recent.map((p) => (
           <li class="flex items-center gap-2">
             <Icon name="lucide:file-text" class="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
-            <Link href={`/blog/${p.id}`} class="text-foreground underline underline-offset-4">{p.data.title}</Link>
+            <Link href={`/blog/${p.id}/`} class="text-foreground underline underline-offset-4">{p.data.title}</Link>
           </li>
         ))}
       </ul>

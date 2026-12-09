@@ -25,11 +25,11 @@ export const SITE: Site = {
 }
 
 export const NAV_LINKS: Link[] = [
-  { href: '/about', label: 'about' },
-  { href: '/blog', label: 'blog' },
-  { href: '/npmjs', label: 'packages' },
-  { href: '/chat', label: 'chat' },
-  { href: '/contact', label: 'contact' },
+  { href: '/about/', label: 'about' },
+  { href: '/blog/', label: 'blog' },
+  { href: '/npmjs/', label: 'packages' },
+  { href: '/chat/', label: 'chat' },
+  { href: '/contact/', label: 'contact' },
 ]
 
 export const SOCIAL_LINKS: Link[] = [
