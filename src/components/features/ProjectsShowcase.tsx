@@ -479,12 +479,12 @@ function ProjectCard({ project, onOpenModal }: { project: ProjectItem; onOpenMod
                   <span
                     key={tech}
                     title={tech}
-                    className="flex text-foreground/70 transition-colors hover:text-foreground shrink-0"
+                    className="flex shrink-0 overflow-hidden rounded-md shadow-1 ring-1 ring-foreground/20 transition-transform hover:-translate-y-0.5"
                   >
                     <StackIcon
                       name={techSkillIcon[tech]}
                       className="flex"
-                      imgClassName="size-3.5 sm:size-4"
+                      imgClassName="size-5 sm:size-6"
                     />
                   </span>
                 )
