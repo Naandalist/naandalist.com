@@ -6,7 +6,9 @@ import { cn } from '@/lib/utils'
 // Same look as the Vanta "birds" effect, without three.js.
 
 const BIRDS = 28
-const SPEED_LIMIT = 1.6
+const SPEED_LIMIT = 2.4
+const MIN_SPEED = 1.1
+const FRAME_MS = 1000 / 60
 const MAX_FORCE = 0.04
 const VIEW = 70
 const SEPARATION = 26
@@ -92,7 +94,7 @@ export default function BirdsField({ className }: { className?: string }) {
       }
     }
 
-    const step = (now: number) => {
+    const step = (now: number, dt = 1) => {
       if (swarmStart < 0 && now > nextSwarm) {
         swarmStart = now
         dir = Math.random() < 0.5 ? 1 : -1
@@ -158,23 +160,23 @@ export default function BirdsField({ className }: { className?: string }) {
           fx = (fx / f) * maxForce
           fy = (fy / f) * maxForce
         }
-        b.vx += fx
-        b.vy += fy
+        b.vx += fx * dt
+        b.vy += fy * dt
         limit(b, limitSpeed)
         // Keep a minimum cruise speed so the flock never stalls.
         const s = Math.hypot(b.vx, b.vy)
-        if (s < 0.7 && s > 0) {
-          b.vx = (b.vx / s) * 0.7
-          b.vy = (b.vy / s) * 0.7
+        if (s < MIN_SPEED && s > 0) {
+          b.vx = (b.vx / s) * MIN_SPEED
+          b.vy = (b.vy / s) * MIN_SPEED
         }
-        b.x += b.vx
-        b.y += b.vy
+        b.x += b.vx * dt
+        b.y += b.vy * dt
         // Wrap with a margin so birds glide out one side and in from the other.
         if (b.x < -20) b.x = w + 20
         else if (b.x > w + 20) b.x = -20
         if (b.y < -20) b.y = h + 20
         else if (b.y > h + 20) b.y = -20
-        b.phase += 0.12 + s * 0.06
+        b.phase += (0.12 + s * 0.06) * dt
       }
     }
 
@@ -237,13 +239,17 @@ export default function BirdsField({ className }: { className?: string }) {
 
     let raf = 0
     let visible = true
+    let last = 0
     const tick = (now: number) => {
-      step(now)
+      const dt = last ? Math.min((now - last) / FRAME_MS, 3) : 1
+      last = now
+      step(now, dt)
       draw()
       raf = requestAnimationFrame(tick)
     }
     const sync = () => {
       cancelAnimationFrame(raf)
+      last = 0
       if (visible && !document.hidden) raf = requestAnimationFrame(tick)
     }
     const io = new IntersectionObserver(([e]) => {
