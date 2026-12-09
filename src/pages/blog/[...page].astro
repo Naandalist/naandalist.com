@@ -19,7 +19,10 @@ export async function getStaticPaths({ paginate }: { paginate: PaginateFunction 
 
 const { page } = Astro.props
 
-const postsByYear = page.data.reduce((acc: Record<string, CollectionEntry<'blog'>[]>, post) => {
+const featured = page.currentPage === 1 ? page.data[0] : undefined
+const rest = featured ? page.data.slice(1) : page.data
+
+const postsByYear = rest.reduce((acc: Record<string, CollectionEntry<'blog'>[]>, post) => {
   const year = post.data.date.getFullYear().toString()
   if (!acc[year]) acc[year] = []
   acc[year].push(post)
@@ -75,11 +78,16 @@ const jsonLd = [
       <p class="max-w-prose text-muted-foreground">{pageDescription}</p>
     </header>
 
-    <div class="flex flex-col gap-y-8">
+    {featured && <BlogCard entry={featured} layout="feature" />}
+
+    <div class="flex flex-col gap-y-10">
       {
         years.map((year) => (
-          <section class="flex flex-col gap-y-4">
-            <h2 class="font-semibold">{year}</h2>
+          <section class="flex flex-col gap-y-4" aria-labelledby={`year-${year}`}>
+            <h2 id={`year-${year}`} class="flex items-center gap-4 font-mono text-xs uppercase tracking-widest text-muted-foreground">
+              {year}
+              <span aria-hidden="true" class="h-px flex-1 bg-foreground/15"></span>
+            </h2>
             <ul class="not-prose flex flex-col gap-4">
               {postsByYear[year].map((post) => (
                 <li>

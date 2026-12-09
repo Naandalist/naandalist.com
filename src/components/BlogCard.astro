@@ -1,36 +1,110 @@
 ---
 import type { CollectionEntry } from 'astro:content'
+import { Image } from 'astro:assets'
 import Link from '@/components/Link.astro'
 import { formatDate, readingTime } from '@/lib/utils'
 
 const { entry, layout = 'row' } = Astro.props as {
   entry: CollectionEntry<'blog'>
-  layout?: 'row' | 'stack'
+  layout?: 'row' | 'stack' | 'feature'
 }
 
-const stacked = layout === 'stack'
+const href = `/${entry.collection}/${entry.id}/`
 const formattedDate = formatDate(entry.data.date)
 const readTime = readingTime(entry.body ?? '')
+const tags = (entry.data.tags ?? []).slice(0, 3)
+const cover = entry.data.image
 ---
 
-<article class:list={['glass-card glint not-prose relative rounded-lg border-1 p-(--space-card) shadow-1 backdrop-blur-md', stacked && 'h-full']}>
-  <Link
-    href={`/${entry.collection}/${entry.id}/`}
-    class:list={[
-      'group',
-      stacked
-        ? 'flex h-full flex-col gap-3'
-        : 'grid gap-4 sm:grid-cols-[8rem_minmax(0,1fr)]',
-    ]}
-  >
-    <div class:list={['flex gap-3 text-xs text-muted-foreground', !stacked && 'sm:flex-col sm:gap-2']}>
-      <time datetime={entry.data.date.toISOString()} class="font-mono">{formattedDate}</time>
-      <span>{readTime}</span>
-    </div>
-    <div class:list={['min-w-0', stacked && 'flex flex-1 flex-col']}>
-      <h3 class:list={['font-semibold leading-snug decoration-border underline-offset-4 group-hover:underline', stacked ? 'text-xl' : 'text-xl sm:text-2xl']}>{entry.data.title}</h3>
-      <p class:list={['text-sm leading-relaxed text-muted-foreground', stacked ? 'mt-2 line-clamp-3' : 'mt-3']}>{entry.data.description}</p>
-      <span class:list={['inline-block text-xs font-medium', stacked ? 'mt-auto pt-4' : 'mt-4']}>Read article <span aria-hidden="true">↗</span></span>
-    </div>
-  </Link>
-</article>
+{
+  layout === 'stack' && (
+    <article class="glass-card glint not-prose relative h-full rounded-lg border-1 p-(--space-card) shadow-1 backdrop-blur-md">
+      <Link href={href} class="group flex h-full flex-col gap-3">
+        <div class="flex gap-3 text-xs text-muted-foreground">
+          <time datetime={entry.data.date.toISOString()} class="font-mono">{formattedDate}</time>
+          <span>{readTime}</span>
+        </div>
+        <div class="flex min-w-0 flex-1 flex-col">
+          <h3 class="text-xl font-semibold leading-snug decoration-border underline-offset-4 group-hover:underline">{entry.data.title}</h3>
+          <p class="mt-2 line-clamp-3 text-sm leading-relaxed text-muted-foreground">{entry.data.description}</p>
+          <span class="mt-auto inline-block pt-4 text-xs font-medium">Read article <span aria-hidden="true">↗</span></span>
+        </div>
+      </Link>
+    </article>
+  )
+}
+
+{
+  layout !== 'stack' && (
+    <article class="glass-card glint not-prose relative overflow-hidden rounded-lg border-1 shadow-1 backdrop-blur-md transition-colors hover:bg-foreground/5">
+      <Link
+        href={href}
+        class:list={[
+          'group grid',
+          layout === 'feature'
+            ? 'md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]'
+            : 'grid-cols-[minmax(0,6rem)_minmax(0,1fr)] sm:grid-cols-[minmax(0,15rem)_minmax(0,1fr)]',
+        ]}
+      >
+        <div class:list={['relative overflow-hidden bg-muted', layout === 'feature' ? 'aspect-16/10 md:aspect-auto md:min-h-80' : 'min-h-28 sm:min-h-44']}>
+          {cover && (
+            <Image
+              src={cover}
+              alt=""
+              width={layout === 'feature' ? 960 : 480}
+              height={layout === 'feature' ? 600 : 300}
+              format="webp"
+              loading={layout === 'feature' ? 'eager' : 'lazy'}
+              class="absolute inset-0 size-full object-cover transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transition-none"
+            />
+          )}
+        </div>
+
+        <div class:list={['flex min-w-0 flex-col', layout === 'feature' ? 'gap-4 p-6 sm:p-8' : 'gap-2 p-4 sm:gap-3 sm:p-(--space-card)']}>
+          <p class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs uppercase tracking-widest text-muted-foreground">
+            {layout === 'feature' && (
+              <>
+                <span class="text-foreground">Latest</span>
+                <span aria-hidden="true">·</span>
+              </>
+            )}
+            <time datetime={entry.data.date.toISOString()}>{formattedDate}</time>
+            <span aria-hidden="true">·</span>
+            <span>{readTime}</span>
+          </p>
+
+          <h3
+            class:list={[
+              'font-semibold leading-tight text-foreground decoration-foreground/30 underline-offset-4 group-hover:underline',
+              layout === 'feature' ? 'text-2xl sm:text-3xl' : 'text-base sm:text-xl',
+            ]}
+          >
+            {entry.data.title}
+          </h3>
+
+          <p class:list={['text-sm leading-relaxed text-muted-foreground', layout === 'feature' ? 'line-clamp-4 sm:text-base' : 'hidden line-clamp-2 sm:block']}>
+            {entry.data.description}
+          </p>
+
+          <div class:list={['mt-auto items-center justify-between gap-3 pt-2', layout === 'feature' ? 'flex' : 'hidden sm:flex']}>
+            {tags.length > 0 ? (
+              <ul class="flex min-w-0 flex-wrap gap-1.5" aria-label="Tags">
+                {tags.map((tag) => (
+                  <li class="rounded-full bg-foreground/10 px-2 py-0.5 font-mono text-xs text-muted-foreground">
+                    {tag}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <span />
+            )}
+            <span class="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-muted-foreground transition-colors group-hover:text-foreground">
+              Read
+              <span aria-hidden="true" class="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
+            </span>
+          </div>
+        </div>
+      </Link>
+    </article>
+  )
+}
