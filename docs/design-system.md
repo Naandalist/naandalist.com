@@ -98,6 +98,7 @@ Glass rules:
 - Tech icons use the coloured files in `public/static/skills` (via `StackIcon`) first, and a mono icon only when none exists.
 - After adding or changing a file in `public/static/skills`, run `bun scripts/build-skill-sprite.ts`. `StackIcon` paints from the generated sprite sheets in `src/assets/skills`, and a test fails when the sprite is out of date.
 - New project covers in `public/static/projects` need `bun scripts/build-project-images.ts` for the 640 and 1080 wide copies used by `srcset`.
+- Blog covers are drawn with satori by `bun scripts/build-blog-covers.ts`: a coloured gradient with a faint dot grid and one centred flat illustration of the post's topic, with no text. Each post has its own palette. A new post needs its own entry in `COVERS`, keyed by the post folder name. Keep the illustration centred, because list thumbnails crop to the middle.
 
 Navbar: `.site-header-bar` in `global.css` is bare at the top. A script in `Header.astro` adds `is-scrolled` after 80px of scroll, which narrows the bar and fades in a glass pill on `::before`.
 
