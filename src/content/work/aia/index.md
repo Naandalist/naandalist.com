@@ -1,5 +1,5 @@
 ---
-company: 'AIA Singapore, Pte.Ltd'
+company: 'AIA Singapore Pte. Ltd.'
 role: 'Senior Developer'
 logo: './logo.png'
 start: 2023-02-01
