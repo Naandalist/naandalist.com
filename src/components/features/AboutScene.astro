@@ -13,6 +13,7 @@ interface Props {
   /** Baby's breath stands still by default. A dandelion has no horizon, so it is drawn flat. */
   plant?: 'babys-breath' | 'dandelion' | 'city'
   animate?: boolean
+  stars?: boolean
 }
 
 const {
@@ -22,8 +23,22 @@ const {
   class: className,
   plant = 'babys-breath',
   animate = false,
+  stars = false,
 } = Astro.props
 const dandelion = plant === 'dandelion'
+
+let seed = 7
+const rand = () => {
+  seed = (seed * 16807) % 2147483647
+  return seed / 2147483647
+}
+const sky = Array.from({ length: 140 }, () => {
+  const x = rand() * 100
+  const y = rand() ** 1.6 * 62
+  return { x, y, big: rand() < 0.18, opacity: 0.2 + rand() * 0.6, twinkle: rand() < 0.12, delay: rand() * 4 }
+})
+  .filter((s) => !(s.x > 40 && s.y < 18))
+  .slice(0, 90)
 ---
 
 <div
@@ -32,6 +47,23 @@ const dandelion = plant === 'dandelion'
   role="group"
   aria-label={`${label} ${nickname}`}
 >
+  {stars && (
+    <svg class="scene-sky absolute inset-0 hidden size-full text-foreground lg:block" aria-hidden="true" focusable="false">
+      {sky.map((s) => (
+        <rect
+          class:list={[s.twinkle && 'scene-star']}
+          x={`${s.x.toFixed(2)}%`}
+          y={`${s.y.toFixed(2)}%`}
+          width={s.big ? 2 : 1.5}
+          height={s.big ? 2 : 1.5}
+          fill="currentColor"
+          opacity={s.opacity.toFixed(2)}
+          style={s.twinkle ? `animation-delay:${s.delay.toFixed(2)}s` : undefined}
+        />
+      ))}
+    </svg>
+  )}
+
   {plant === 'city' ? (
     <BabysBreathField client:visible scene="city" animate={animate} perspective={0.25} className="horizon-fade absolute inset-x-0 bottom-0 h-3/5 w-full text-foreground/60" />
   ) : dandelion ? (
@@ -88,6 +120,11 @@ const dandelion = plant === 'dandelion'
   .scene-body path { fill-opacity: 0; stroke-opacity: 0.55; transition: fill-opacity 0.2s ease, stroke-opacity 0.2s ease; }
   .scene-arm { stroke: hsl(var(--foreground) / 0.55); transition: stroke 0.2s ease; }
   .scene-idle { transition: opacity 0.15s ease; }
+  .scene-sky { transition: opacity 0.2s ease; }
+  .scene-star { animation: scene-twinkle 4s ease-in-out infinite; }
+  @keyframes scene-twinkle { 50% { opacity: 0.1; } }
+  .scene:hover .scene-sky,
+  .scene:focus-within .scene-sky { opacity: 0.35; }
   .scene-bubble {
     position: relative;
     opacity: 0;
@@ -127,6 +164,7 @@ const dandelion = plant === 'dandelion'
     transition-delay: calc(var(--i) * 70ms + 40ms);
   }
   @media (prefers-reduced-motion: reduce) {
-    .scene-person, .scene-ink, .scene-ring, .scene-body path, .scene-idle, .scene-bubble { transition: none; }
+    .scene-person, .scene-ink, .scene-ring, .scene-body path, .scene-idle, .scene-bubble, .scene-sky { transition: none; }
+    .scene-star { animation: none; }
   }
 </style>
