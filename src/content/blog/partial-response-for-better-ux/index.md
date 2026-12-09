@@ -1,5 +1,5 @@
 ---
-image: ./cover.jpg
+image: ./cover.webp
 title: 'Partial API Responses for Better UX'
 subtitle: 'UX First, Purity Second'
 description: 'A field-tested API contract for shipping core product data fast while slower fields complete asynchronously without blocking the full screen.'

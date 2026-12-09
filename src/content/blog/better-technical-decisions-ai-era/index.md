@@ -1,5 +1,5 @@
 ---
-image: ./cover.jpg
+image: ./cover.webp
 title: 'Better Engineering Decisions in the AI Era'
 subtitle: 'Better technical decisions matter more than generating more code.'
 description: 'Why engineering judgment, project constraints, verification, and maintainability matter more than coding speed or chasing new technology in the AI era.'

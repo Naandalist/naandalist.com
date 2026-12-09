@@ -1,5 +1,5 @@
 ---
-image: ./cover.jpg
+image: ./cover.webp
 title: 'Testing How LinkedIn Detects Content Credentials'
 subtitle: 'A small experiment with C2PA metadata and LinkedIn''s Content Credentials badge'
 description: 'A hands-on experiment exploring how LinkedIn displays C2PA Content Credentials and what happens after an image''s embedded metadata is removed.'

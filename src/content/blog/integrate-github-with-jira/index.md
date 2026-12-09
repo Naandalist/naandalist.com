@@ -1,5 +1,5 @@
 ---
-image: ./cover.jpg
+image: ./cover.webp
 title: 'Integrate GitHub with Jira'
 subtitle: 'Make Work Traceable from Issue to PR'
 description: 'A field-tested guide to connecting GitHub Enterprise Server with Jira, avoiding network and permission failures, and making issue keys stick.'

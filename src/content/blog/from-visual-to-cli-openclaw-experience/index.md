@@ -1,5 +1,5 @@
 ---
-image: ./cover.png
+image: ./cover.webp
 title: 'From Visual to CLI: My Experience Using OpenClaw'
 subtitle: 'How OpenClaw TUI made VPS operations feel interactive.'
 description: 'A practical field note on using OpenClaw TUI and clawbot to manage CLI-only VPS workflows in a more conversational and actionable way.'

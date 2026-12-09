@@ -1,5 +1,5 @@
 ---
-image: ./cover.jpg
+image: ./cover.webp
 title: 'Hardening React Native Apps Beyond JailMonkey'
 subtitle: 'A field-tested security playbook from a Senior Mobile Engineer'
 description: 'How we moved React Native security from fragile client checks to server-verified controls: attestation, transport hardening, and replay protection.'
