@@ -3,8 +3,7 @@
   "short_name": "Naandalist",
   "icons": [
     { "src": "/favicons/android-icon-192x192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "/favicons/android-icon-144x144.png", "sizes": "144x144", "type": "image/png" },
-    { "src": "/favicons/android-icon-96x96.png", "sizes": "96x96", "type": "image/png" }
+    { "src": "/favicons/favicon-96x96.png", "sizes": "96x96", "type": "image/png" }
   ],
   "theme_color": "#121212",
   "background_color": "#121212",
