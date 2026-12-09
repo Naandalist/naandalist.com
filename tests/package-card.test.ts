@@ -15,6 +15,8 @@ describe('package cards', () => {
     const card = await read('src/components/PackageCard.astro')
     expect(card).toContain("layout = 'row'")
     expect(card).toContain('sm:grid-cols-[8rem_minmax(0,1fr)]')
-    expect(await read('src/pages/npmjs/index.astro')).toContain('<PackageCard entry={entry} />')
+    expect(await read('src/pages/npmjs/index.astro')).toContain(
+      '<PackageCard entry={entry} headingLevel={2} />',
+    )
   })
 })

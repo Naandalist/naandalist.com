@@ -5,17 +5,19 @@ import Link from '@/components/Link.astro'
 import { formatDate } from '@/lib/utils'
 import { Icon } from 'astro-icon/components'
 
-const { entry, layout = 'row' } = Astro.props as {
+const { entry, layout = 'row', headingLevel = 3 } = Astro.props as {
   entry: CollectionEntry<'npmjs'>
   layout?: 'row' | 'stack'
+  headingLevel?: 2 | 3
 }
+const Heading = headingLevel === 2 ? 'h2' : 'h3'
 const stacked = layout === 'stack'
 const { name, description, version, license, date, updated } = entry.data
 ---
 
 <article class:list={['glass-card glint not-prose relative rounded-lg border-1 p-(--space-card) shadow-1 backdrop-blur-md', stacked && 'h-full']}>
   <Link
-    href={`/npmjs/${entry.id}`}
+    href={`/npmjs/${entry.id}/`}
     class:list={[
       'group',
       stacked
@@ -28,10 +30,10 @@ const { name, description, version, license, date, updated } = entry.data
       <span class="font-mono">v{version} · {license}</span>
     </div>
     <div class:list={['min-w-0', stacked && 'flex flex-1 flex-col']}>
-      <h3 class:list={['font-mono font-semibold leading-snug decoration-border underline-offset-4 group-hover:underline', stacked ? 'flex flex-col items-start gap-2 text-xl' : 'flex items-center gap-2 text-xl sm:text-2xl']}>
+      <Heading class:list={['font-mono font-semibold leading-snug decoration-border underline-offset-4 group-hover:underline', stacked ? 'flex flex-col items-start gap-2 text-xl' : 'flex items-center gap-2 text-xl sm:text-2xl']}>
         <Icon name="lucide:package" class="size-5 shrink-0 text-muted-foreground" aria-hidden="true" />
         <span class="min-w-0 break-words">{name}</span>
-      </h3>
+      </Heading>
       <p class:list={['text-sm leading-relaxed text-muted-foreground', stacked ? 'mt-2 line-clamp-3' : 'mt-3']}>{description}</p>
       <span class:list={['inline-block text-xs font-medium', stacked ? 'mt-auto pt-4' : 'mt-4']}>View package <span aria-hidden="true">↗</span></span>
     </div>

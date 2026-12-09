@@ -56,7 +56,7 @@ const marqueeItems = [...half, ...half]
           <div class="relative w-full aspect-3/2 overflow-hidden rounded-md border-1 glass-card [--border-glass:var(--foreground)_/_0.2] [--border-glass-hover:var(--foreground)_/_0.2] image-loading-shimmer">
             <img
               src={item.src}
-              alt={i >= half.length ? '' : item.caption}
+              alt={item.caption}
               width={600}
               height={400}
               loading="lazy"
@@ -85,7 +85,10 @@ const marqueeItems = [...half, ...half]
   >
     <figure class="flex max-w-5xl flex-col items-center gap-3">
       <img
-        alt=""
+        src={photos[0]?.src}
+        alt={photos[0]?.caption ?? ''}
+        loading="lazy"
+        decoding="async"
         class="max-h-[80dvh] w-auto max-w-full cursor-zoom-out rounded-lg border border-border/60 object-contain shadow-3"
       />
       <figcaption class="max-w-prose text-center text-sm text-white/90"></figcaption>

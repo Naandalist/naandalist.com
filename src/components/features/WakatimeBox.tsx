@@ -96,7 +96,7 @@ const WakatimeBox = ({ omitLanguages = [] }: Props) => {
         rel="noreferrer noopener"
         className="flex items-center gap-2 text-sm text-foreground"
       >
-        <SiWakatime size={14} className="shrink-0" />
+        <SiWakatime size={14} className="shrink-0" aria-hidden="true" />
         WakaTime
       </a>
       <p className="text-lg font-bold leading-tight text-foreground">
