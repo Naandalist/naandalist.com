@@ -45,10 +45,12 @@ const authors = defineCollection({
     home: z
       .object({
         role: z.string(),
-        pronunciation: z.string().optional(),
+        timeZone: z.string().optional(),
         eyebrow: z.string(),
         headline: z.string(),
         tagline: z.string(),
+        now: z.array(z.string()).optional(),
+        openToWork: z.string().optional(),
         galleryLabel: z.string().optional(),
         galleryUrl: z.url().optional(),
       })

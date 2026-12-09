@@ -1,4 +1,4 @@
-import { Camera, Check, Copy, Mail, MessageCircle } from 'lucide-react'
+import { ArrowUpRight, Camera, Mail, MessageCircle } from 'lucide-react'
 import * as React from 'react'
 import { FaGithub, FaLinkedinIn } from 'react-icons/fa'
 import BirdsField from '@/components/profile/BirdsField'
@@ -19,7 +19,8 @@ interface Props {
   name: string
   role: string
   roleLinks?: RoleLink[]
-  pronunciation?: string
+  location?: string
+  timeZone?: string
   avatar: string
   links: ProfileLink[]
 }
@@ -48,6 +49,29 @@ function renderRole(role: string, roleLinks: RoleLink[]) {
   })
 }
 
+const LABELS = {
+  mail: 'Email',
+  linkedin: 'LinkedIn',
+  github: 'GitHub',
+  photo: 'Photos',
+  chat: 'Chat',
+} as const
+
+function localTime(timeZone: string) {
+  const now = new Date()
+  const time = new Intl.DateTimeFormat('en-GB', {
+    timeZone,
+    hour: '2-digit',
+    minute: '2-digit',
+  }).format(now)
+  const offset =
+    new Intl.DateTimeFormat('en-US', { timeZone, timeZoneName: 'shortOffset' })
+      .formatToParts(now)
+      .find((p) => p.type === 'timeZoneName')
+      ?.value.replace('GMT', 'UTC') ?? ''
+  return `${time} ${offset}`
+}
+
 const ICONS = {
   mail: Mail,
   linkedin: FaLinkedinIn,
@@ -62,21 +86,20 @@ export default function ProfileCard({
   name,
   role,
   roleLinks = [],
-  pronunciation,
+  location,
+  timeZone,
   avatar,
   links,
 }: Props) {
-  const [copied, setCopied] = React.useState(false)
+  const [time, setTime] = React.useState<string | null>(null)
 
-  const copyMail = async (address: string) => {
-    try {
-      await navigator.clipboard.writeText(address)
-      setCopied(true)
-      window.setTimeout(() => setCopied(false), 1800)
-    } catch {
-      // Clipboard can be blocked. The mailto link still works.
-    }
-  }
+  React.useEffect(() => {
+    if (!timeZone) return
+    const tick = () => setTime(localTime(timeZone))
+    tick()
+    const id = window.setInterval(tick, 30_000)
+    return () => window.clearInterval(id)
+  }, [timeZone])
 
   return (
     <section
@@ -109,49 +132,67 @@ export default function ProfileCard({
           <p className="text-sm font-medium text-foreground sm:text-base">
             {renderRole(role, roleLinks)}
           </p>
-          {pronunciation && (
-            <p className="font-mono text-xs text-muted-foreground">{pronunciation}</p>
+          {location && (
+            <p
+              className="flex min-w-0 items-center gap-1 font-mono text-xs text-muted-foreground"
+              title={location}
+            >
+              <span className="truncate">
+                {timeZone && (
+                  <>
+                    <time className="tabular-nums" suppressHydrationWarning>
+                      {time ?? localTime(timeZone).replace(/^\d\d:\d\d/, '--:--')}
+                    </time>
+                    {' · '}
+                  </>
+                )}
+                {location}
+              </span>
+            </p>
           )}
         </div>
       </div>
 
       <div className="relative z-10 my-3 h-px bg-border" />
 
-      <ul className="relative z-10 grid grid-cols-1 gap-x-6 gap-y-2 font-mono text-sm sm:grid-cols-2">
+      <ul className="relative z-10 grid grid-cols-2 gap-x-4 gap-y-3">
         {links.map((link) => {
           const Icon = ICONS[link.kind]
           const internal = link.kind === 'mail' || link.kind === 'chat'
           return (
-            <li key={link.href} className="flex min-w-0 items-center gap-2">
-              <Icon className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+            <li
+              key={link.href}
+              className="group/link relative flex min-w-0 items-center gap-2 border-l-2 border-foreground/15 pl-3 transition-colors hover:border-foreground/60 focus-within:border-foreground/60"
+            >
               <a
                 href={link.href}
                 target={internal ? undefined : '_blank'}
                 rel={internal ? undefined : 'noreferrer noopener'}
-                className="truncate text-foreground/80 transition-colors hover:text-foreground"
+                title={link.label}
+                className="flex min-w-0 flex-1 flex-col gap-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               >
-                {link.label}
-              </a>
-              {link.kind === 'mail' && (
-                <button
-                  type="button"
-                  onClick={() => copyMail(link.label)}
-                  className="shrink-0 rounded-sm p-1 text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
-                  aria-label={copied ? 'Email copied' : 'Copy email address'}
-                >
-                  {copied ? (
-                    <Check className="size-4" aria-hidden="true" />
-                  ) : (
-                    <Copy className="size-4" aria-hidden="true" />
+                <span className="flex items-center gap-1 font-mono text-xs uppercase tracking-widest text-muted-foreground">
+                  <Icon className="size-3 shrink-0" aria-hidden="true" />
+                  {LABELS[link.kind]}
+                  {!internal && (
+                    <ArrowUpRight
+                      className="size-3 shrink-0 opacity-0 transition-opacity group-hover/link:opacity-100"
+                      aria-hidden="true"
+                    />
                   )}
-                </button>
-              )}
+                </span>
+                <span className="truncate text-sm text-foreground/80 transition-colors group-hover/link:text-foreground">
+                  {link.label}
+                </span>
+              </a>
             </li>
           )
         })}
       </ul>
 
-      <BirdsField className="absolute inset-x-0 bottom-0 z-0 h-1/3 w-full mask-t-from-[60%] sm:h-40" />
+      <div className="relative -mx-4 -mb-4 mt-3 min-h-0 flex-1 sm:-mx-6 sm:-mb-6" aria-hidden="true">
+        <BirdsField className="absolute inset-0 size-full mask-t-from-[60%]" />
+      </div>
     </section>
   )
 }
