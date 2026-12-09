@@ -68,7 +68,9 @@ const jsonLd = [
         <article class="about-card flex flex-col gap-4 p-6 lg:col-span-7">
           <p class="font-mono text-xs uppercase tracking-widest text-muted-foreground">{about.whoLabel}</p>
           <h2 class="font-title text-2xl max-sm:leading-tight sm:text-display-sm text-foreground">{about.greeting}</h2>
-          <p class="text-base text-muted-foreground" set:html={renderInline(about.intro)} />
+          {about.intro.split(/\n\s*\n/).map((para) => (
+            <p class="text-base text-muted-foreground" set:html={renderInline(para)} />
+          ))}
         </article>
 
         <AboutScene class="lg:col-span-5" label={about.sceneLabel} nickname={about.nickname} bubbles={about.bubbles} plant="city" animate />

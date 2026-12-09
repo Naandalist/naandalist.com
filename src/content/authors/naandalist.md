@@ -28,8 +28,16 @@ home:
 about:
   whoLabel: 'Who I am'
   greeting: "Hello, I'm Nanda."
-  intro: >-
-    I'm a **Fullstack Developer with 6+ years of experience**. Frontend and mobile are my core: cross-platform apps with React Native, and the web with React, Next.js, and Astro. On the backend I build services with Django and Odoo, background workers, and Temporal workflows. Today I work as a **Product Engineer 3** at [Zero One Group](https://www.zero-one-group.com/) and review student code at [Dicoding](https://www.dicoding.com). I enjoy **tracing production issues to their root cause** and fixing the actual problem.
+  intro: |-
+    **Fullstack Developer with 6+ years of experience** building production-grade web and mobile applications, with a strong frontend and mobile background in the JavaScript and TypeScript ecosystem.
+
+    I specialize in React Native for iOS and Android, with strong experience in React, Next.js, and modern frontend architecture. In recent projects, my work has grown beyond the frontend.
+
+    I now also deliver backend features and services using Django, Python, Node.js, Bun, Hono, Express, PostgreSQL, and REST APIs, and I work with background workers and Temporal workflows. I also build fullstack solutions on Odoo.
+
+    I have hands-on experience owning features end-to-end, from UI implementation and API development to automated testing, production debugging, performance optimization, CI/CD, and application releases. I regularly collaborate across frontend, backend, product, design, QA, DevOps, and security teams in large-scale production environments.
+
+    I'm particularly interested in roles where I can take ownership of complex features across the stack, improve developer experience, performance, and reliability, and contribute to technical decisions that help teams build and ship better products at scale.
   sceneLabel: 'Online I prefer to go by'
   nickname: '"Naandalist"'
   bubbles:
