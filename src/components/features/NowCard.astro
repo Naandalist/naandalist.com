@@ -39,10 +39,10 @@ const { now, openToWork } = Astro.props
         </p>
         <a
           href="/contact/"
-          class="glass-card inline-flex h-8 shrink-0 items-center gap-2 rounded-full border-1 bg-foreground/10 px-3 text-sm font-medium text-foreground backdrop-blur-md transition-colors [--border-glass:var(--foreground)_/_0.3] hover:bg-foreground/20"
+          class="group inline-flex shrink-0 items-center gap-1 font-mono text-xs uppercase tracking-widest text-muted-foreground transition-colors hover:text-foreground focus-visible:text-foreground"
         >
-          Contact me
-          <ArrowRight size={14} aria-hidden="true" />
+          Get in touch
+          <ArrowRight size={12} aria-hidden="true" class="transition-transform group-hover:translate-x-0.5" />
         </a>
       </div>
       <p class="text-sm text-muted-foreground">{openToWork}</p>
