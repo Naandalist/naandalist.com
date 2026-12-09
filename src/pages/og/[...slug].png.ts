@@ -33,6 +33,11 @@ const PAGES: Record<string, OgCard> = {
     title: 'Ask my assistant',
     description: 'Questions about experience, projects, and packages.',
   },
+  tags: {
+    eyebrow: 'Tags',
+    title: 'Posts by topic',
+    description: 'Browse blog posts by topic: React Native, AI, tooling, security, UX, and more.',
+  },
   contact: {
     eyebrow: 'Contact',
     title: "Let's connect",
@@ -79,6 +84,20 @@ export const getStaticPaths = (async () => {
         meta: `v${p.data.version} · ${p.data.license}`,
       },
     ]),
+    ...[...new Set(posts.flatMap((p) => p.data.tags ?? []))].map(
+      (tag): [string, OgCard] => {
+        const count = posts.filter((p) => p.data.tags?.includes(tag)).length
+        return [
+          `tags/${tag}`,
+          {
+            eyebrow: 'Tag',
+            title: `#${tag}`,
+            description: `Articles and notes tagged "${tag}" on naandalist.com.`,
+            meta: `${count} ${count === 1 ? 'post' : 'posts'}`,
+          },
+        ]
+      },
+    ),
   ]
   return cards.map(([slug, card]) => ({ params: { slug }, props: { card } }))
 }) satisfies GetStaticPaths
