@@ -716,6 +716,20 @@ html[data-reveal] .reveal-stack > :nth-child(n + 5) {
   }
 }
 
+.status-blink {
+  animation: status-blink 1.4s ease-in-out infinite;
+}
+@keyframes status-blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .status-blink {
+    animation: none;
+  }
+}
+
 /* Image loading: blur-up + shimmer effect for lazy-loaded images */
 @keyframes shimmer-loading {
   0% {
