@@ -56,6 +56,11 @@ const techSkillIcon: Record<string, string> = {
   'React Query': 'react-query',
   'Google Gemini': 'gemini',
   jsDelivr: 'jsdelivr',
+  Kotlin: 'kotlin',
+  'Android Studio': 'androidstudio',
+  Gradle: 'gradle',
+  Odoo: 'odoo',
+  'GitHub Actions': 'githubactions',
 }
 
 export type ProjectItem = {
