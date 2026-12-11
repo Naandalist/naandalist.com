@@ -25,5 +25,5 @@ export function renderInline(text: string): string {
       return match
     },
   )
-  return bold(withLinks)
+  return bold(withLinks).replace(/\n/g, '<br />')
 }

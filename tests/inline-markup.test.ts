@@ -28,4 +28,10 @@ describe('renderInline', () => {
       'href="https://a.com/?q=&quot;1&quot;"',
     )
   })
+
+  it('turns a newline into a line break', () => {
+    expect(renderInline('one\n[two](/two)')).toBe(
+      'one<br /><a href="/two" class="text-foreground underline decoration-muted-foreground underline-offset-[3px] hover:decoration-foreground">two</a>',
+    )
+  })
 })

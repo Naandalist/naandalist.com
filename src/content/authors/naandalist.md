@@ -18,7 +18,9 @@ home:
   headline: >-
     I build web and mobile apps, and the backend that keeps them running.
   tagline: >-
-    I'm Nanda, a fullstack developer with 6+ years in production. My strongest ground is React Native and Next.js, and I take the product through to Django and Odoo backends, workers, and deployment. [See what I've built](/#projects) or [get in touch](/contact/).
+    I'm Nanda, a fullstack developer with 6+ years in production. My strongest ground is React Native and Next.js, and I take the product all the way through backends, fullstack Odoo, workers, CI/CD automation, and deployment.
+
+    [See what I've built](/#projects) or [get in touch](/contact/).
   now:
     - 'Revamping an existing beauty services product end to end with React Native apps for Android and iOS, a React and Vite e-commerce web app, and a Django backend.'
     - 'Fullstack Odoo work for a laboratory product distributor.'
