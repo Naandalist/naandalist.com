@@ -1,27 +1,27 @@
 ---
-import BlogCard from '@/components/BlogCard.astro'
-import PackageCard from '@/components/PackageCard.astro'
-import Container from '@/components/Container.astro'
-import Link from '@/components/Link.astro'
-import ExperienceTimeline from '@/components/features/ExperienceTimeline.astro'
-import { ProjectsShowcase } from '@/components/features/ProjectsShowcase.tsx'
-import NowCard from '@/components/features/NowCard.astro'
-import TechStackSlider from '@/components/features/TechStackSlider.tsx'
-import WakatimeBox from '@/components/features/WakatimeBox.tsx'
-import ResumeButton from '@/components/features/ResumeButton.astro'
-import ProfileCard from '@/components/profile/ProfileCard.tsx'
-import GithubGraph from '@/components/features/GithubGraph.tsx'
-import { ArrowRight, Layers } from 'lucide-react'
-import { SITE } from '@/consts'
-import { loadContributions } from '@/lib/github'
-import { memo, withTimeout } from '@/lib/memo'
-import Layout from '@/layouts/Layout.astro'
 import { getImage } from 'astro:assets'
 import { getCollection, getEntry } from 'astro:content'
-import { describe, personLd, websiteLd } from '@/lib/jsonld'
-import { renderInline } from '@/lib/inline-markup'
 import { readdirSync } from 'node:fs'
 import { join } from 'node:path'
+import { ArrowRight, Layers } from 'lucide-react'
+import BlogCard from '@/components/BlogCard.astro'
+import Container from '@/components/Container.astro'
+import ExperienceTimeline from '@/components/features/ExperienceTimeline.astro'
+import GithubGraph from '@/components/features/GithubGraph.tsx'
+import NowCard from '@/components/features/NowCard.astro'
+import { ProjectsShowcase } from '@/components/features/ProjectsShowcase.tsx'
+import ResumeButton from '@/components/features/ResumeButton.astro'
+import TechStackSlider from '@/components/features/TechStackSlider.tsx'
+import WakatimeBox from '@/components/features/WakatimeBox.tsx'
+import Link from '@/components/Link.astro'
+import PackageCard from '@/components/PackageCard.astro'
+import ProfileCard from '@/components/profile/ProfileCard.tsx'
+import { SITE } from '@/consts'
+import Layout from '@/layouts/Layout.astro'
+import { loadContributions } from '@/lib/github'
+import { renderInline } from '@/lib/inline-markup'
+import { describe, personLd, websiteLd } from '@/lib/jsonld'
+import { memo, withTimeout } from '@/lib/memo'
 
 const author = await getEntry('authors', 'naandalist')
 const home = author?.data.home
@@ -201,7 +201,7 @@ const jsonLd = [
     </section>
 
     <section class="flex flex-col gap-y-4">
-      <div class="flex items-center justify-between gap-4">
+      <div class="flex items-center justify-between gap-4 pt-8">
         <h2 class="shrink-0 font-title text-2xl max-sm:leading-tight sm:text-display-sm">Latest posts</h2>
         <Link href="/blog/" class="group inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-sm text-foreground/80 transition-colors hover:text-foreground">
           See all <ArrowRight size={14} class="shrink-0 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
