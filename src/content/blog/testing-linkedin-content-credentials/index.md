@@ -17,7 +17,7 @@ Hovering over the badge opened a Content Credentials panel. It said AI was used 
 That made me curious: how did LinkedIn know?
 
 <div align="center">
-  <img src="/static/blog/testing-linkedin-content-credentials/linkedin-post-with-cr-badge_b9cb0y.webp" alt="LinkedIn post screenshot showing the CR badge" />
+  <img src="/static/blog/testing-linkedin-content-credentials/linkedin-post-with-cr-badge_b9cb0y.webp" alt="LinkedIn post screenshot showing the CR badge" width="1080" height="1080" />
   <p style="font-size: 0.875rem;"><em>LinkedIn post screenshot showing the CR badge</em></p>
 </div>
 
@@ -30,7 +30,7 @@ LinkedIn uses the [C2PA standard](https://www.linkedin.com/help/linkedin/answer/
 The signature makes the provenance claim verifiable. It does not prove that every detail inside the image is true, and the absence of a credential does not prove that an image was created without AI.
 
 <div align="center">
-  <img src="/static/blog/testing-linkedin-content-credentials/linkedin_post_with_cr_badge_expanded_popzos.webp" alt="Expanded Content Credentials panel screenshot" />
+  <img src="/static/blog/testing-linkedin-content-credentials/linkedin_post_with_cr_badge_expanded_popzos.webp" alt="Expanded Content Credentials panel screenshot" width="1080" height="1080" />
   <p style="font-size: 0.875rem;"><em>LinkedIn post screenshot showing expanded Content Credentials panel screenshot</em></p>
 </div>
 
@@ -74,7 +74,7 @@ The image still uploaded and displayed normally, but the **CR badge no longer ap
 In this test, removing the attached metadata also removed the provenance signal LinkedIn had used to render the Content Credentials interface.
 
 <div align="center">
-  <img src="/static/blog/testing-linkedin-content-credentials/Screenshot_2026-08-17_at_10.46.51_eudxby.png" alt="Before-and-after comparison of the two LinkedIn uploads" />
+  <img src="/static/blog/testing-linkedin-content-credentials/Screenshot_2026-08-17_at_10.46.51_eudxby.png" alt="Before-and-after comparison of the two LinkedIn uploads" width="1134" height="998" />
   <p style="font-size: 0.875rem;"><em>Before-and-after comparison of the two LinkedIn uploads</em></p>
 </div>
 

@@ -195,6 +195,8 @@ export default function ChatInterface() {
                       <img
                         src={AVATAR}
                         alt="Naandalist"
+                        width={28}
+                        height={28}
                         className="h-6 w-6 sm:h-7 sm:w-7 rounded-full object-cover shrink-0"
                       />
                     ) : (
@@ -238,6 +240,8 @@ export default function ChatInterface() {
                     <img
                       src={AVATAR}
                       alt="Naandalist"
+                      width={24}
+                      height={24}
                       className="h-5 w-5 sm:h-6 sm:w-6 rounded-full object-cover"
                     />
                     <div className="flex space-x-1 text-muted-foreground">

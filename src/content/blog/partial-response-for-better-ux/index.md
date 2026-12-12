@@ -70,7 +70,7 @@ This state must not be treated as "still loading." In our implementation, we sto
 ### Flow Diagram
 
 <div align="center">
-  <img src="/static/blog/partial-response-for-better-ux/Untitled_diagram-2025-11-15-163928_ym4pao.svg" alt="Partial Response Flow Diagram" />
+  <img src="/static/blog/partial-response-for-better-ux/Untitled_diagram-2025-11-15-163928_ym4pao.svg" alt="Partial Response Flow Diagram" width="1151" height="1583" />
   <p style="font-size: 0.875rem;"><em>Flow diagram showing the partial response pattern</em></p>
 </div>
 
