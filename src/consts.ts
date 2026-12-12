@@ -16,7 +16,7 @@ export type Link = {
 export const SITE: Site = {
   TITLE: 'Listiananda Apriliawan',
   DESCRIPTION:
-    'Listiananda Apriliawan, fullstack developer building web and mobile apps with React Native, Next.js, and TypeScript, plus Django and Odoo backends.',
+    'Listiananda Apriliawan, fullstack developer building web and mobile apps with React Native, Next.js, and TypeScript, and the backends behind them.',
   EMAIL: 'dev@naandalist.com',
   NUM_POSTS_ON_HOMEPAGE: 6,
   NUM_PACKAGES_ON_HOMEPAGE: 6,
