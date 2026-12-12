@@ -1,6 +1,6 @@
 ---
 name: 'Ringkaskata.com'
-description: 'An independent platform for publishing positive Indonesian stories.'
+description: 'An independent Indonesian platform where freelance writers publish positive, useful, and verified stories.'
 longDescription:
   - 'Ringkaskata is an independent Indonesian publishing platform I co-founded with a journalism graduate. It gives freelance writers a place to publish useful, positive, and verified stories, work that often struggled to pass verification on larger platforms, amid the noise of online misinformation.'
   - 'I built it end-to-end as the technical co-founder and sole full-stack developer: a public Next.js site, a custom admin dashboard with guest, admin, and superadmin roles, a TipTap writing flow, and passwordless sign-in through Resend. SEO tooling and a move to Vercel after a hosting incident keep it discoverable and resilient.'
