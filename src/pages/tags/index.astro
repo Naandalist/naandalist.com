@@ -4,6 +4,7 @@ import Container from '@/components/Container.astro'
 import Link from '@/components/Link.astro'
 import { badgeVariants } from '@/components/ui/Badge'
 import Layout from '@/layouts/Layout.astro'
+import { breadcrumbLd, collectionPageLd } from '@/lib/jsonld'
 import { getCollection } from 'astro:content'
 
 const blog = (await getCollection('blog')).filter((post) => !post.data.draft)
@@ -19,12 +20,24 @@ const tags = [...tagCounts.keys()].sort((a, b) => {
   const countDiff = (tagCounts.get(b) ?? 0) - (tagCounts.get(a) ?? 0)
   return countDiff !== 0 ? countDiff : a.localeCompare(b)
 })
+const siteUrl = new URL('/', Astro.site).href
+const tagsUrl = new URL('/tags/', siteUrl).href
+const tagsDescription = 'Browse blog posts by topic: React Native, AI, tooling, security, UX, and more.'
+const jsonLd = [
+  collectionPageLd({
+    url: tagsUrl,
+    name: 'Tags',
+    description: tagsDescription,
+    items: tags.map((tag) => ({ name: tag, url: new URL(`/tags/${tag}/`, siteUrl).href })),
+  }),
+  breadcrumbLd([
+    { name: 'Home', url: siteUrl },
+    { name: 'Tags', url: tagsUrl },
+  ]),
+]
 ---
 
-<Layout
-  title="Tags"
-  description="Browse blog posts by topic: React Native, AI, tooling, security, UX, and more."
->
+<Layout title="Tags" description={tagsDescription} jsonLd={jsonLd}>
   <Container class="flex flex-col gap-y-6">
     <Breadcrumbs items={[{ label: 'Tags', icon: 'lucide:tags' }]} />
 

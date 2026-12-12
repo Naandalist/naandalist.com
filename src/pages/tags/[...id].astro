@@ -3,6 +3,7 @@ import BlogCard from '@/components/BlogCard.astro'
 import Breadcrumbs from '@/components/Breadcrumbs.astro'
 import Container from '@/components/Container.astro'
 import Layout from '@/layouts/Layout.astro'
+import { breadcrumbLd, collectionPageLd } from '@/lib/jsonld'
 import { type CollectionEntry, getCollection } from 'astro:content'
 
 type BlogPost = CollectionEntry<'blog'>
@@ -29,12 +30,29 @@ export async function getStaticPaths() {
     },
   }))
 }
+const siteUrl = new URL('/', Astro.site).href
+const tagUrl = new URL(`/tags/${tag}/`, siteUrl).href
+const tagTitle = `Posts tagged with "${tag}"`
+const tagDescription = `Articles and notes tagged "${tag}" on naandalist.com: frontend, mobile, and shipping software.`
+const jsonLd = [
+  collectionPageLd({
+    url: tagUrl,
+    name: tagTitle,
+    description: tagDescription,
+    items: posts.map((post) => ({
+      name: post.data.title,
+      url: new URL(`/blog/${post.id}/`, siteUrl).href,
+    })),
+  }),
+  breadcrumbLd([
+    { name: 'Home', url: siteUrl },
+    { name: 'Tags', url: new URL('/tags/', siteUrl).href },
+    { name: tag, url: tagUrl },
+  ]),
+]
 ---
 
-<Layout
-  title={`Posts tagged with "${tag}"`}
-  description={`Articles and notes tagged "${tag}" on naandalist.com: frontend, mobile, and shipping software.`}
->
+<Layout title={tagTitle} description={tagDescription} jsonLd={jsonLd}>
   <Container class="flex flex-col gap-y-6">
     <Breadcrumbs
       items={[

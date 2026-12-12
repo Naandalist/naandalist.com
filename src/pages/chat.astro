@@ -2,11 +2,25 @@
 import Container from '@/components/Container.astro'
 import Layout from '@/layouts/Layout.astro'
 import ChatInterface from '@/components/chat/ChatInterface.tsx'
+import { breadcrumbLd, webPageLd } from '@/lib/jsonld'
+
+const siteUrl = new URL('/', Astro.site).href
+const chatUrl = new URL('/chat/', siteUrl).href
+const chatDescription =
+  "Ask Naandalist's assistant about experience, projects, packages, and how I ship web and mobile software."
+const jsonLd = [
+  webPageLd({ url: chatUrl, name: 'Chat with me', description: chatDescription }),
+  breadcrumbLd([
+    { name: 'Home', url: siteUrl },
+    { name: 'Chat', url: chatUrl },
+  ]),
+]
 ---
 
 <Layout
   title="Chat with me"
-  description="Ask Naandalist's assistant about experience, projects, packages, and how I ship web and mobile software."
+  description={chatDescription}
+  jsonLd={jsonLd}
 >
   <Container class="chat-page flex min-h-0 w-full flex-1 flex-col">
     <h1 class="sr-only">Chat with Naandalist</h1>

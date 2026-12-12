@@ -3,6 +3,7 @@
 import Breadcrumbs from '@/components/Breadcrumbs.astro'
 import Container from '@/components/Container.astro'
 import Layout from '@/layouts/Layout.astro'
+import { breadcrumbLd, webPageLd } from '@/lib/jsonld'
 import { formatDate } from '@/lib/utils'
 
 interface Props {
@@ -11,9 +12,18 @@ interface Props {
 
 const { title, description, effective, icon } = Astro.props.frontmatter
 const effectiveDate = new Date(effective)
+const siteUrl = new URL('/', Astro.site).href
+const pageUrl = new URL(Astro.url.pathname, siteUrl).href
+const jsonLd = [
+  webPageLd({ url: pageUrl, name: title, description, modified: effectiveDate }),
+  breadcrumbLd([
+    { name: 'Home', url: siteUrl },
+    { name: title, url: pageUrl },
+  ]),
+]
 ---
 
-<Layout title={title} description={description} modified={effectiveDate}>
+<Layout title={title} description={description} modified={effectiveDate} jsonLd={jsonLd}>
   <Container class="flex flex-col gap-y-6">
     <Breadcrumbs items={[{ label: title, icon }]} />
     <header class="flex flex-col gap-2">
