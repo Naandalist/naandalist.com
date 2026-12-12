@@ -31,8 +31,10 @@ const postsByYear = rest.reduce((acc: Record<string, CollectionEntry<'blog'>[]>,
 
 const years = Object.keys(postsByYear).sort((a, b) => parseInt(b, 10) - parseInt(a, 10))
 const pageTitle = page.currentPage > 1 ? `Blog · Page ${page.currentPage}` : 'Blog'
-const pageDescription =
+const blogDescription =
   'Notes on frontend, mobile, React Native, tooling, and shipping software that holds up in production.'
+const pageDescription =
+  page.currentPage > 1 ? `Page ${page.currentPage} of the archive. ${blogDescription}` : blogDescription
 
 const siteUrl = new URL('/', Astro.site).href
 const blogUrl = new URL('/blog/', siteUrl).href
@@ -78,7 +80,7 @@ const jsonLd = [
       <p class="max-w-prose text-muted-foreground">{pageDescription}</p>
     </header>
 
-    {featured && <BlogCard entry={featured} layout="feature" />}
+    {featured && <BlogCard entry={featured} layout="feature" heading="h2" />}
 
     <div class="flex flex-col gap-y-10">
       {

@@ -4,9 +4,10 @@ import { Image } from 'astro:assets'
 import Link from '@/components/Link.astro'
 import { formatDate, readingTime } from '@/lib/utils'
 
-const { entry, layout = 'row' } = Astro.props as {
+const { entry, layout = 'row', heading: Heading = 'h3' } = Astro.props as {
   entry: CollectionEntry<'blog'>
   layout?: 'row' | 'stack' | 'feature'
+  heading?: 'h2' | 'h3'
 }
 
 const href = `/${entry.collection}/${entry.id}/`
@@ -25,7 +26,7 @@ const cover = entry.data.image
           <span>{readTime}</span>
         </div>
         <div class="flex min-w-0 flex-1 flex-col">
-          <h3 class="text-xl font-semibold leading-snug decoration-border underline-offset-4 group-hover:underline">{entry.data.title}</h3>
+          <Heading class="text-xl font-semibold leading-snug decoration-border underline-offset-4 group-hover:underline">{entry.data.title}</Heading>
           <p class="mt-2 line-clamp-3 text-sm leading-relaxed text-muted-foreground">{entry.data.description}</p>
           <span class="mt-auto inline-block pt-4 text-xs font-medium">Read article <span aria-hidden="true">↗</span></span>
         </div>
@@ -73,14 +74,14 @@ const cover = entry.data.image
             <span>{readTime}</span>
           </p>
 
-          <h3
+          <Heading
             class:list={[
               'font-semibold leading-tight text-foreground decoration-foreground/30 underline-offset-4 group-hover:underline',
               layout === 'feature' ? 'text-2xl sm:text-3xl' : 'text-base sm:text-xl',
             ]}
           >
             {entry.data.title}
-          </h3>
+          </Heading>
 
           <p class:list={['text-sm leading-relaxed text-muted-foreground', layout === 'feature' ? 'line-clamp-4 sm:text-base' : 'hidden line-clamp-2 sm:block']}>
             {entry.data.description}
