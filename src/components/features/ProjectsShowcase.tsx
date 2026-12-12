@@ -3,6 +3,7 @@
 import {
   ArrowRight,
   ArrowUpRight,
+  BookOpen,
   ChevronDown,
   Link2,
   Check,
@@ -500,6 +501,17 @@ function ProjectCard({ project, onOpenModal }: { project: ProjectItem; onOpenMod
           {/* Action buttons */}
           <div className="flex items-center gap-1.5 shrink-0">
             <CopyLinkButton slug={project.slug} glass />
+            {project.hasCaseStudy && (
+              <a
+                href={`/projects/${project.slug}/`}
+                aria-label={`Read the ${project.name} case study`}
+                title="Case study"
+                onClick={(e) => e.stopPropagation()}
+                className="flex h-7 w-7 items-center justify-center rounded-full border-1 glass-card [--border-glass:var(--foreground)_/_0.3] bg-foreground/10 text-foreground backdrop-blur-md hover:bg-foreground/20 transition-colors"
+              >
+                <BookOpen size={14} aria-hidden="true" />
+              </a>
+            )}
             {project.github && (
               <a
                 href={project.github}
