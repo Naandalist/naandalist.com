@@ -4,6 +4,7 @@ import Head from '@/components/Head.astro'
 import Header from '@/components/Header.astro'
 import FluidBackground from '@/components/background/FluidBackground.tsx'
 import { SITE } from '@/consts'
+import { pageTitle } from '@/lib/jsonld'
 import SpeedInsights from '@vercel/speed-insights/astro'
 
 type Props = {
@@ -40,7 +41,7 @@ const {
 <html lang="en" class="scroll-smooth">
   <head>
     <Head
-      title={fullTitle ?? `${title} | ${SITE.TITLE}`}
+      title={fullTitle ?? pageTitle(title, SITE.TITLE)}
       description={description}
       image={image}
       imageAlt={imageAlt}

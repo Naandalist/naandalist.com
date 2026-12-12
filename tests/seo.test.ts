@@ -15,10 +15,12 @@ import {
   collectionPageLd,
   creativeWorkLd,
   describe,
+  pageTitle,
   softwareSourceCodeLd,
   personLd,
   plainText,
   serializeLd,
+  webPageLd,
 } from '../src/lib/jsonld'
 import { llmsFullTxt, llmsTxt, stripMdx, type LlmsInput } from '../src/lib/llms'
 
@@ -262,5 +264,23 @@ suite('llms', () => {
     expect(t).toContain('Body text.')
     expect(t).not.toContain('import X')
     expect(stripMdx("import a from 'a'\nhi")).toBe('hi')
+  })
+})
+
+suite('page title', () => {
+  it('adds the site name when the title fits', () => {
+    expect(pageTitle('About', 'Listiananda Apriliawan')).toBe('About | Listiananda Apriliawan')
+  })
+  it('drops the site name when the full title is too long', () => {
+    const long = 'Hardening React Native Apps Beyond JailMonkey'
+    expect(pageTitle(long, 'Listiananda Apriliawan')).toBe(long)
+  })
+})
+
+suite('webPageLd', () => {
+  it('describes a plain page and skips an empty modified date', () => {
+    const ld = webPageLd({ url: 'https://x.test/chat/', name: 'Chat', description: 'Ask' })
+    expect(ld['@type']).toBe('WebPage')
+    expect('dateModified' in ld).toBe(false)
   })
 })

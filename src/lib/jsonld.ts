@@ -235,3 +235,30 @@ export function describe(text: string, max = 155): string {
   const cut = t.slice(0, max - 1).replace(/\s+\S*$/, '')
   return `${cut}…`
 }
+
+export function webPageLd(p: {
+  url: string
+  name: string
+  description: string
+  modified?: Date
+}) {
+  return {
+    '@context': CONTEXT,
+    ...clean({
+      '@type': 'WebPage',
+      '@id': `${p.url}#webpage`,
+      url: p.url,
+      name: p.name,
+      description: p.description,
+      inLanguage: 'en',
+      dateModified: p.modified?.toISOString(),
+    }),
+  }
+}
+
+export const TITLE_MAX = 60
+
+export function pageTitle(title: string, siteTitle: string, max = TITLE_MAX): string {
+  const full = `${title} | ${siteTitle}`
+  return full.length > max ? title : full
+}
